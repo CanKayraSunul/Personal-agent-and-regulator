@@ -1,0 +1,9 @@
+# Ortam değişkenleri ve gizli API anahtarları
+.env
+.env.local
+
+# Python önbellekleri
+__pycache__/
+*.py[cod]
+.venv/
+venv/

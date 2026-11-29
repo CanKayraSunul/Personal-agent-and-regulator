@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0f11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kişisel Ajan" />
+  <meta name="description" content="iOS 18 ve Windows 11 Fluent Design estetiğinde akıllı planlayıcı, teknoloji radarı ve fırsat takip ajanı." />
+  <title>Kişisel Ajan — Akıllı Planlayıcı &amp; Radar</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%230f0f11'/%3E%3Crect x='8' y='8' width='112' height='112' rx='24' fill='%231c1c1e' stroke='rgba(255,255,255,0.14)' stroke-width='3'/%3E%3Ccircle cx='44' cy='46' r='11' fill='%230a84ff'/%3E%3Ccircle cx='84' cy='46' r='11' fill='%23ff453a'/%3E%3Ccircle cx='44' cy='84' r='11' fill='%23bf5af2'/%3E%3Ccircle cx='84' cy='84' r='11' fill='%2330d158'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- WINDOWS 11 FLUENT NAVIGATION VIEW (PC >= 900px) -->
+    <aside class="win11-sidebar" aria-label="Masaüstü Navigasyon Menüsü">
+      <div class="sidebar-brand">
+        <div class="brand-logo-box">
+          <i data-lucide="sparkles" class="icon-brand"></i>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-name">Kişisel Ajan</span>
+          <span class="brand-date" id="pc-current-date">Yükleniyor...</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-new-task-pc" id="open-modal-pc-btn">
+        <i data-lucide="plus"></i>
+        <span>Yeni Görev / Rutin</span>
+      </button>
+
+      <div class="sidebar-section">
+        <span class="sidebar-section-label">Modüller</span>
+        <nav class="sidebar-nav" aria-label="Ana Sekmeler">
+          <button type="button" class="win11-nav-btn active" data-tab="planner">
+            <span class="accent-bar"></span>
+            <i data-lucide="calendar-check-2"></i>
+            <span>Planlayıcı</span>
+            <span class="nav-count" id="nav-count-planner">0</span>
+          </button>
+          <button type="button" class="win11-nav-btn" data-tab="tech">
+            <span class="accent-bar"></span>
+            <i data-lucide="cpu"></i>
+            <span>Tech &amp; AI</span>
+            <span class="nav-badge-dot"></span>
+          </button>
+          <button type="button" class="win11-nav-btn" data-tab="turkey">
+            <span class="accent-bar"></span>
+            <i data-lucide="Compass"></i>
+            <span>Türkiye</span>
+          </button>
+          <button type="button" class="win11-nav-btn" data-tab="opportunities">
+            <span class="accent-bar"></span>
+            <i data-lucide="rocket"></i>
+            <span>Fırsatlar</span>
+            <span class="nav-count nav-count-highlight" id="nav-count-opp">0</span>
+          </button>
+          <button type="button" class="win11-nav-btn" data-tab="notes">
+            <span class="accent-bar"></span>
+            <i data-lucide="file-text"></i>
+            <span>Notlarım</span>
+            <span class="nav-count" id="nav-count-notes">0</span>
+          </button>
+          <button type="button" class="win11-nav-btn" data-tab="taste">
+            <span class="accent-bar"></span>
+            <i data-lucide="clapperboard"></i>
+            <span>Film &amp; Yemek</span>
+            <span class="nav-count" id="nav-count-taste">0</span>
+          </button>
+          <button type="button" class="win11-nav-btn" data-tab="wishlist">
+            <span class="accent-bar"></span>
+            <i data-lucide="shopping-bag"></i>
+            <span>Alınacaklar</span>
+            <span class="nav-count" id="nav-count-wishlist">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section" id="sidebar-category-section">
+        <div class="sidebar-section-header">
+          <span class="sidebar-section-label">Hızlı Kategoriler</span>
+          <button type="button" class="sidebar-reset-filter" id="reset-category-pc" title="Filtreyi Sıfırla">Tümü</button>
+        </div>
+        <div class="sidebar-categories" id="pc-category-list">
+          <button type="button" class="win11-cat-btn active" data-category="Tümü">
+            <span class="cat-dot cat-dot-all"></span>
+            <span class="cat-name">Tüm Liste</span>
+          </button>
+          <button type="button" class="win11-cat-btn" data-category="İş/Ders">
+            <span class="cat-dot" style="--cat-color: #0a84ff"></span>
+            <span class="cat-name">İş / Ders</span>
+          </button>
+          <button type="button" class="win11-cat-btn" data-category="Ödev/Sunum">
+            <span class="cat-dot" style="--cat-color: #ff9f0a"></span>
+            <span class="cat-name">Ödev / Sunum</span>
+          </button>
+          <button type="button" class="win11-cat-btn" data-category="İlaç">
+            <span class="cat-dot" style="--cat-color: #ff453a"></span>
+            <span class="cat-name">İlaç &amp; Sağlık</span>
+          </button>
+          <button type="button" class="win11-cat-btn" data-category="Spor">
+            <span class="cat-dot" style="--cat-color: #30d158"></span>
+            <span class="cat-name">Spor &amp; Antrenman</span>
+          </button>
+          <button type="button" class="win11-cat-btn" data-category="Kişisel">
+            <span class="cat-dot" style="--cat-color: #bf5af2"></span>
+            <span class="cat-name">Kişisel</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="agent-status-card">
+          <div class="status-dot-live"></div>
+          <div class="status-texts">
+            <span class="status-title">Ajan Senkronize</span>
+            <span class="status-sub">Çevrimdışı PWA &amp; .ics Hazır</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ANA İÇERİK KABUĞU -->
+    <div class="workspace-area">
+      <!-- ÜST BAR (Mobilde iOS 18 Büyük Başlık, PC'de Fluent Komut Barı) -->
+      <header class="top-header">
+        <div class="header-left">
+          <div class="mobile-status-row">
+            <span class="live-indicator-dot"></span>
+            <span id="mobile-current-date" class="header-date-text">Yükleniyor...</span>
+          </div>
+          <h1 id="active-page-title" class="page-main-title">Planlayıcı</h1>
+        </div>
+        <div class="header-actions">
+          <div class="last-updated-pill" id="last-updated-badge" title="AI Ajanı Son Veri Güncellemesi">
+            <i data-lucide="sparkles"></i>
+            <span id="last-updated-text">Yedek Veri</span>
+          </div>
+          <button type="button" class="glass-icon-btn" id="today-jump-btn" title="Bugüne Git">
+            <i data-lucide="calendar-clock"></i>
+            <span class="btn-hide-mobile">Bugün</span>
+          </button>
+          <button type="button" class="btn-add-mobile" id="open-modal-mobile-btn" aria-label="Yeni Görev Ekle">
+            <i data-lucide="plus"></i>
+            <span>Yeni Ekle</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- GÜNLÜK AI AJAN SABAH BRİFİNGİ KARTI (daily_briefing) -->
+        <aside class="daily-briefing-card glass-panel" id="daily-briefing-card" aria-label="Günlük Ajan Brifingi">
+          <div class="briefing-icon-box">
+            <i data-lucide="bot"></i>
+          </div>
+          <div class="briefing-content">
+            <div class="briefing-top-row">
+              <span class="briefing-tag">GÜNLÜK AI BRİFİNGİ</span>
+              <span class="briefing-timestamp" id="briefing-updated-time">Canlı Özet</span>
+            </div>
+            <p class="briefing-text" id="daily-briefing-text">
+              Günün teknoloji gelişmeleri, Türkiye gündemi ve açık fırsatlar yükleniyor...
+            </p>
+          </div>
+        </aside>
+        <!-- ==========================================
+             SEKME 1: PLANLAYICI (Anımsatıcılar + Takvim)
+             ========================================== -->
+        <section id="view-planner" class="tab-panel active">
+          <!-- iOS Anımsatıcılar / Fluent Bento 4'lü Özet Kartları (Mobilde 2x2, PC'de 4x1) -->
+          <div class="summary-bento-grid" role="tablist" aria-label="Planlayıcı Özet Filtreleri">
+            <button type="button" class="summary-card active" data-summary-filter="today">
+              <div class="summary-card-top">
+                <div class="summary-icon-circle bg-ios-blue">
+                  <i data-lucide="calendar"></i>
+                </div>
+                <span class="summary-count" id="count-today">0</span>
+              </div>
+              <div class="summary-card-bottom">
+                <span class="summary-label">Bugün</span>
+                <span class="summary-sublabel">Günlük Akış</span>
+              </div>
+            </button>
+
+            <button type="button" class="summary-card" data-summary-filter="scheduled">
+              <div class="summary-card-top">
+                <div class="summary-icon-circle bg-ios-red">
+                  <i data-lucide="clock-4"></i>
+                </div>
+                <span class="summary-count" id="count-scheduled">0</span>
+              </div>
+              <div class="summary-card-bottom">
+                <span class="summary-label">Zamanlanmış</span>
+                <span class="summary-sublabel">Tüm Planlar</span>
+              </div>
+            </button>
+
+            <button type="button" class="summary-card" data-summary-filter="routines">
+              <div class="summary-card-top">
+                <div class="summary-icon-circle bg-ios-purple">
+                  <i data-lucide="repeat"></i>
+                </div>
+                <span class="summary-count" id="count-routines">0</span>
+              </div>
+              <div class="summary-card-bottom">
+                <span class="summary-label">Rutinler</span>
+                <span class="summary-sublabel">Tekrarlayan</span>
+              </div>
+            </button>
+
+            <button type="button" class="summary-card" data-summary-filter="completed">
+              <div class="summary-card-top">
+                <div class="summary-icon-circle bg-ios-green">
+                  <i data-lucide="check-circle-2"></i>
+                </div>
+                <span class="summary-count" id="count-completed">0</span>
+              </div>
+              <div class="summary-card-bottom">
+                <span class="summary-label">Tamamlanan</span>
+                <span class="summary-sublabel">Arşivlenen</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Mobil Kategori Filtre Şeridi (PC'de Sol Menüde) -->
+          <div class="mobile-category-strip" id="mobile-category-list" aria-label="Kategori Filtreleri">
+            <button type="button" class="ios-cat-pill active" data-category="Tümü">Tümü</button>
+            <button type="button" class="ios-cat-pill" data-category="İş/Ders">
+              <span class="pill-dot" style="background:#0a84ff"></span>İş/Ders
+            </button>
+            <button type="button" class="ios-cat-pill" data-category="Ödev/Sunum">
+              <span class="pill-dot" style="background:#ff9f0a"></span>Ödev/Sunum
+            </button>
+            <button type="button" class="ios-cat-pill" data-category="İlaç">
+              <span class="pill-dot" style="background:#ff453a"></span>İlaç
+            </button>
+            <button type="button" class="ios-cat-pill" data-category="Spor">
+              <span class="pill-dot" style="background:#30d158"></span>Spor
+            </button>
+            <button type="button" class="ios-cat-pill" data-category="Kişisel">
+              <span class="pill-dot" style="background:#bf5af2"></span>Kişisel
+            </button>
+          </div>
+
+          <!-- PC'de 2 Sütunlu Split-View / Mobilde Akıcı Tek Sütun -->
+          <div class="planner-split-view">
+            <!-- SOL SÜTUN: İnteraktif Takvim & Görünüm Seçici -->
+            <div class="calendar-pane glass-panel">
+              <div class="calendar-toolbar">
+                <div class="segmented-control" id="calendar-mode-switcher" role="tablist" aria-label="Takvim Görünümü">
+                  <button type="button" class="seg-btn active" data-cal-mode="daily">Günlük</button>
+                  <button type="button" class="seg-btn" data-cal-mode="weekly">Haftalık</button>
+                  <button type="button" class="seg-btn" data-cal-mode="monthly">Aylık</button>
+                </div>
+
+                <div class="calendar-nav-controls">
+                  <button type="button" class="cal-nav-btn" id="cal-prev-btn" aria-label="Önceki Dönem">
+                    <i data-lucide="chevron-left"></i>
+                  </button>
+                  <span class="cal-current-label" id="cal-header-label">Kasım 2026</span>
+                  <button type="button" class="cal-nav-btn" id="cal-next-btn" aria-label="Sonraki Dönem">
+                    <i data-lucide="chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dinamik Takvim Alanı (Günlük Şerit / Haftalık Akış / Aylık Izgara) -->
+              <div id="calendar-render-area" class="calendar-render-area"></div>
+            </div>
+
+            <!-- SAĞ SÜTUN: Seçili Gün veya Filtreye Ait Görev & Rutin Listesi -->
+            <div class="tasks-pane glass-panel">
+              <div class="tasks-pane-header">
+                <div>
+                  <h2 class="tasks-pane-title" id="tasks-list-heading">Bugünün Planı</h2>
+                  <p class="tasks-pane-subtitle" id="tasks-list-subheading">Seçili gündeki görevler ve aktif rutinler</p>
+                </div>
+                <button type="button" class="btn-clear-done" id="clear-completed-btn" hidden>
+                  <i data-lucide="trash-2"></i>
+                  <span>Tamamlananları Sil</span>
+                </button>
+              </div>
+
+              <div id="tasks-list-container" class="tasks-list-container" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             SEKME 2: TECH & AI
+             ========================================== -->
+        <section id="view-tech" class="tab-panel" hidden>
+          <div class="section-banner glass-panel">
+            <div class="banner-info">
+              <span class="banner-eyebrow">YAPAY ZEKA &amp; GELİŞTİRİCİ RADARI</span>
+              <h2 class="banner-title">Tech &amp; AI Bülteni</h2>
+              <p class="banner-desc">Otonom ajanlar, büyük dil modelleri ve modern yazılım mimarilerindeki son gelişmeler.</p>
+            </div>
+            <div class="banner-meta-pill">
+              <i data-lucide="database"></i>
+              <span>JSON Beslemesi Hazır</span>
+            </div>
+          </div>
+          <div id="tech-grid" class="dashboard-cards-grid"></div>
+        </section>
+
+        <!-- ==========================================
+             SEKME 3: TÜRKİYE
+             ========================================== -->
+        <section id="view-turkey" class="tab-panel" hidden>
+          <div class="section-banner glass-panel">
+            <div class="banner-info">
+              <span class="banner-eyebrow">YEREL EKOSİSTEM &amp; EKONOMİ</span>
+              <h2 class="banner-title">Türkiye Gündem Özeti</h2>
+              <p class="banner-desc">Teknoloji girişimleri, finansal dijitalleşme ve günün öne çıkan başlıkları.</p>
+            </div>
+            <div class="banner-meta-pill">
+              <i data-lucide="radio"></i>
+              <span>Canlı Özet Akışı</span>
+            </div>
+          </div>
+          <div id="turkey-grid" class="dashboard-cards-grid"></div>
+        </section>
+
+        <!-- ==========================================
+             SEKME 4: FIRSATLAR
+             ========================================== -->
+        <section id="view-opportunities" class="tab-panel" hidden>
+          <div class="section-banner glass-panel">
+            <div class="banner-info">
+              <span class="banner-eyebrow">İSTANBUL FİZİKSEL • TR &amp; GLOBAL ONLINE</span>
+              <h2 class="banner-title">Fırsat Radarı (İstanbul &amp; Online)</h2>
+              <p class="banner-desc">İstanbul içi fiziksel etkinlikler ile Türkiye ve dünyadan ücretsiz online sertifika, bootcamp ve hackathonlar.</p>
+            </div>
+            <div class="banner-meta-pill">
+              <i data-lucide="calendar-plus"></i>
+              <span>.ics Takvim Destekli</span>
+            </div>
+          </div>
+          <div id="opportunities-grid" class="dashboard-cards-grid"></div>
+        </section>
+
+        <!-- ==========================================
+             SEKME 5: NOTLARIM
+             ========================================== -->
+        <section id="view-notes" class="tab-panel" hidden>
+          <!-- Hızlı Not Yazma & Düzenleme Kartı -->
+          <div class="note-composer-card glass-panel">
+            <div class="note-composer-header">
+              <div class="note-composer-title-group">
+                <div class="note-composer-icon">
+                  <i data-lucide="file-Edit"></i>
+                </div>
+                <div>
+                  <h2 class="note-composer-title" id="note-form-heading">Hızlı Not Ekle</h2>
+                  <p class="note-composer-sub">Başlık boş bırakılırsa otomatik bugünün tarihi başlık olur</p>
+                </div>
+              </div>
+              <span class="badge-edit-mode" id="note-edit-indicator" hidden>Düzenleme Modu</span>
+            </div>
+
+            <form id="note-form" autocomplete="off">
+              <input type="hidden" id="note-edit-id" value="" />
+              <div class="note-form-top-row">
+                <div class="form-field">
+                  <label for="note-title-input" class="form-label">Başlık (İsteğe Bağlı)</label>
+                  <input
+                    type="text"
+                    id="note-title-input"
+                    class="fluent-input"
+                    placeholder="Örn: Toplantı Notları veya Proje Fikri (Boş bırakılabilir)"
+                    maxlength="120"
+                  />
+                </div>
+
+                <div class="form-field note-category-field">
+                  <label for="note-category-select" class="form-label">Kategori / Etiket</label>
+                  <select id="note-category-select" class="fluent-input" required>
+                    <option value="Günlük">Günlük</option>
+                    <option value="Fikir">Fikir</option>
+                    <option value="Ders / İş">Ders / İş</option>
+                    <option value="Genel">Genel</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="note-content-input" class="form-label">Not İçeriği</label>
+                <textarea
+                  id="note-content-input"
+                  class="fluent-input note-textarea"
+                  rows="4"
+                  placeholder="Notunuzu, fikirlerinizi veya önemli bağlantıları buraya yazın..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="note-form-actions">
+                <button type="button" class="btn-dialog-secondary" id="note-cancel-edit-btn" hidden>
+                  Vazgeç
+                </button>
+                <button type="submit" class="btn-dialog-primary" id="note-submit-btn">
+                  <i data-lucide="save"></i>
+                  <span id="note-submit-label">Notu Kaydet</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Arama ve Kategori Filtreleme Barı -->
+          <div class="notes-toolbar glass-panel">
+            <div class="note-search-box">
+              <i data-lucide="search" class="note-search-icon"></i>
+              <input
+                type="text"
+                id="note-search-input"
+                class="note-search-input"
+                placeholder="Notlarda başlık veya içerik ara..."
+              />
+            </div>
+
+            <div class="note-filter-pills" id="note-category-filters" role="tablist" aria-label="Not Kategori Filtresi">
+              <button type="button" class="ios-cat-pill active" data-note-cat="Tümü">Tümü</button>
+              <button type="button" class="ios-cat-pill" data-note-cat="Günlük">
+                <span class="pill-dot" style="background:#0a84ff"></span>Günlük
+              </button>
+              <button type="button" class="ios-cat-pill" data-note-cat="Fikir">
+                <span class="pill-dot" style="background:#bf5af2"></span>Fikir
+              </button>
+              <button type="button" class="ios-cat-pill" data-note-cat="Ders / İş">
+                <span class="pill-dot" style="background:#ff9f0a"></span>Ders / İş
+              </button>
+              <button type="button" class="ios-cat-pill" data-note-cat="Genel">
+                <span class="pill-dot" style="background:#30d158"></span>Genel
+              </button>
+            </div>
+          </div>
+
+          <!-- Not Kartları Izgarası -->
+          <div id="notes-grid" class="dashboard-cards-grid notes-cards-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- ==========================================
+             SEKME 6: FİLM & YEMEK (Slotlu & / 100 Puanlamalı)
+             ========================================== -->
+        <section id="view-taste" class="tab-panel" hidden>
+          <!-- Üst Kontrol & Filtre Barı -->
+          <div class="taste-toolbar glass-panel">
+            <div class="taste-subtabs" id="taste-subtab-switcher" role="tablist" aria-label="Film ve Yemek Görünümü">
+              <button type="button" class="ios-cat-pill active" data-taste-view="both">
+                <i data-lucide="columns-2"></i>
+                <span>Tümü (İki Sütun)</span>
+              </button>
+              <button type="button" class="ios-cat-pill" data-taste-view="food">
+                <i data-lucide="utensils"></i>
+                <span>Yemek / Mekan Listesi</span>
+              </button>
+              <button type="button" class="ios-cat-pill" data-taste-view="media">
+                <i data-lucide="film"></i>
+                <span>Film / Dizi Listesi</span>
+              </button>
+            </div>
+
+            <div class="taste-controls-right">
+              <div class="note-search-box taste-search-box">
+                <i data-lucide="search" class="note-search-icon"></i>
+                <input
+                  type="text"
+                  id="taste-search-input"
+                  class="note-search-input"
+                  placeholder="Mekan, film veya not ara..."
+                />
+              </div>
+
+              <select id="taste-sort-select" class="fluent-input taste-sort-select" aria-label="Puana Göre Sıralama">
+                <option value="score_desc">En Yüksek Puan (/100)</option>
+                <option value="newest">En Yeni Eklenen</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Yan Yana İki Sütun: Yemek/Mekan & Film/Dizi -->
+          <div class="taste-columns-grid" id="taste-columns-grid">
+            <!-- SÜTUN 1: YEMEK / MEKAN LİSTESİ -->
+            <div class="taste-column glass-panel" id="taste-col-food">
+              <div class="taste-col-header">
+                <div class="taste-col-title-group">
+                  <div class="taste-col-icon icon-food">
+                    <i data-lucide="utensils"></i>
+                  </div>
+                  <div>
+                    <h2 class="taste-col-title">Yemek / Mekan Listesi</h2>
+                    <p class="taste-col-sub" id="taste-food-stats">0 kayıt • Ortalama: — / 100</p>
+                  </div>
+                </div>
+                <button type="button" class="btn-add-slot" data-taste-add-slot="food">
+                  <i data-lucide="plus"></i>
+                  <span>Yeni Slot Ekle</span>
+                </button>
+              </div>
+
+              <!-- Hızlı Yeni Slot Giriş Satırı (Enter ile ekler) -->
+              <form class="quick-slot-form" data-taste-quick-form="food" autocomplete="off">
+                <input
+                  type="text"
+                  name="name"
+                  class="slot-inline-input slot-quick-name"
+                  placeholder="Yeni mekan / yemek yazıp Enter'a basın (Örn: Ranchero)..."
+                  required
+                />
+                <div class="score-100-box">
+                  <input
+                    type="number"
+                    name="score"
+                    class="slot-score-input"
+                    min="0"
+                    max="100"
+                    placeholder="90"
+                  />
+                  <span class="score-100-suffix">/ 100</span>
+                </div>
+                <input
+                  type="text"
+                  name="note"
+                  class="slot-inline-input slot-quick-note"
+                  placeholder="Kısa not (Örn: Taco çok iyiydi)"
+                />
+                <button type="submit" class="btn-slot-quick-submit" title="Slota Ekle">
+                  <i data-lucide="corner-down-left"></i>
+                </button>
+              </form>
+
+              <div id="taste-food-slots" class="slots-stack" aria-live="polite"></div>
+            </div>
+
+            <!-- SÜTUN 2: FİLM / DİZİ LİSTESİ -->
+            <div class="taste-column glass-panel" id="taste-col-media">
+              <div class="taste-col-header">
+                <div class="taste-col-title-group">
+                  <div class="taste-col-icon icon-media">
+                    <i data-lucide="clapperboard"></i>
+                  </div>
+                  <div>
+                    <h2 class="taste-col-title">Film / Dizi Listesi</h2>
+                    <p class="taste-col-sub" id="taste-media-stats">0 kayıt • Ortalama: — / 100</p>
+                  </div>
+                </div>
+                <button type="button" class="btn-add-slot" data-taste-add-slot="media">
+                  <i data-lucide="plus"></i>
+                  <span>Yeni Slot Ekle</span>
+                </button>
+              </div>
+
+              <!-- Hızlı Yeni Slot Giriş Satırı (Enter ile ekler) -->
+              <form class="quick-slot-form" data-taste-quick-form="media" autocomplete="off">
+                <input
+                  type="text"
+                  name="name"
+                  class="slot-inline-input slot-quick-name"
+                  placeholder="Yeni film / dizi yazıp Enter'a basın (Örn: Interstellar)..."
+                  required
+                />
+                <div class="score-100-box">
+                  <input
+                    type="number"
+                    name="score"
+                    class="slot-score-input"
+                    min="0"
+                    max="100"
+                    placeholder="95"
+                  />
+                  <span class="score-100-suffix">/ 100</span>
+                </div>
+                <input
+                  type="text"
+                  name="note"
+                  class="slot-inline-input slot-quick-note"
+                  placeholder="Kısa not (Örn: IMAX'te izlendi)"
+                />
+                <button type="submit" class="btn-slot-quick-submit" title="Slota Ekle">
+                  <i data-lucide="corner-down-left"></i>
+                </button>
+              </form>
+
+              <div id="taste-media-slots" class="slots-stack" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             SEKME 7: ALINACAKLAR (Kategorili Slot Yapısı)
+             ========================================== -->
+        <section id="view-wishlist" class="tab-panel" hidden>
+          <!-- Üst Özet Bandı (Kategorilere Göre Kalan Ürün ve Toplam Tahmini Tutar ₺) -->
+          <div class="wishlist-summary-band" id="wishlist-summary-band"></div>
+
+          <!-- Kategori Filtre Sekmeleri -->
+          <div class="wishlist-toolbar glass-panel">
+            <div class="note-filter-pills" id="wishlist-category-tabs" role="tablist" aria-label="Alınacaklar Kategorileri">
+              <button type="button" class="ios-cat-pill active" data-wish-cat="Tümü">
+                <i data-lucide="layout-grid"></i>
+                <span>Tüm Kategoriler</span>
+              </button>
+              <button type="button" class="ios-cat-pill" data-wish-cat="Ev">
+                <i data-lucide="home"></i>
+                <span>Ev</span>
+              </button>
+              <button type="button" class="ios-cat-pill" data-wish-cat="Teknoloji">
+                <i data-lucide="laptop"></i>
+                <span>Teknoloji</span>
+              </button>
+              <button type="button" class="ios-cat-pill" data-wish-cat="Hobi">
+                <i data-lucide="palette"></i>
+                <span>Hobi</span>
+              </button>
+              <button type="button" class="ios-cat-pill" data-wish-cat="Keyfi">
+                <i data-lucide="sparkles"></i>
+                <span>Keyfi</span>
+              </button>
+            </div>
+
+            <div class="wishlist-total-pill" id="wishlist-grand-total">
+              Toplam Tahmini: 0 ₺
+            </div>
+          </div>
+
+          <!-- 4 Kategori Sütunu / Kartı (Ev, Teknoloji, Hobi, Keyfi) -->
+          <div class="wishlist-categories-grid" id="wishlist-categories-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBİL iOS 18 FLOATING BOTTOM DOCK (< 900px) -->
+  <nav class="ios-floating-dock" aria-label="Mobil Alt Navigasyon">
+    <button type="button" class="dock-item active" data-tab="planner">
+      <i data-lucide="calendar-check-2"></i>
+      <span>Planlayıcı</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="tech">
+      <i data-lucide="cpu"></i>
+      <span>Tech &amp; AI</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="turkey">
+      <i data-lucide="compass"></i>
+      <span>Türkiye</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="opportunities">
+      <i data-lucide="rocket"></i>
+      <span>Fırsatlar</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="notes">
+      <i data-lucide="file-text"></i>
+      <span>Notlarım</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="taste">
+      <i data-lucide="clapperboard"></i>
+      <span>Film/Yemek</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="wishlist">
+      <i data-lucide="shopping-bag"></i>
+      <span>Alınacaklar</span>
+    </button>
+  </nav>
+
+  <!-- YENİ GÖREV / RUTİN MODAL (Mobilde iOS Bottom Sheet, PC'de Windows 11 ContentDialog) -->
+  <div class="modal-backdrop" id="task-modal-backdrop" hidden>
+    <div class="task-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="bottom-sheet-handle" aria-hidden="true"></div>
+
+      <div class="dialog-header">
+        <div>
+          <h3 id="dialog-title" class="dialog-title">Yeni Görev veya Rutin</h3>
+          <p class="dialog-subtitle">Anımsatıcılarınıza veya tekrarlayan rutin takviminize ekleyin</p>
+        </div>
+        <button type="button" class="dialog-close-btn" id="close-modal-btn" aria-label="Kapat">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="task-form" autocomplete="off">
+        <div class="form-field">
+          <label for="input-title" class="form-label">Başlık</label>
+          <input
+            type="text"
+            id="input-title"
+            class="fluent-input"
+            placeholder="Örn: Yapay Zeka Mimarileri Sunumu veya Omega-3"
+            required
+            maxlength="120"
+          />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="input-category" class="form-label">Kategori</label>
+            <select id="input-category" class="fluent-input" required>
+              <option value="İş/Ders">İş/Ders (Mavi)</option>
+              <option value="Ödev/Sunum">Ödev/Sunum (Turuncu)</option>
+              <option value="İlaç">İlaç (Kırmızı)</option>
+              <option value="Spor">Spor (Yeşil)</option>
+              <option value="Kişisel">Kişisel (Mor)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="input-repeat" class="form-label">Tekrar Sıklığı</label>
+            <select id="input-repeat" class="fluent-input" required>
+              <option value="once">Tek Seferlik</option>
+              <option value="daily">Her Gün</option>
+              <option value="weekly">Haftalık (Gün Seç)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Haftalık (Gün Seç) seçildiğinde açılan Pzt-Paz çoklu gün seçici -->
+        <div class="form-field" id="weekdays-picker-group" hidden>
+          <div class="weekday-picker-header">
+            <label class="form-label">Tekrarlanacak Günler (Birden fazla seçilebilir)</label>
+          </div>
+          <div class="weekday-chips" id="weekday-chips" role="group" aria-label="Haftanın Günleri">
+            <button type="button" class="day-chip active" data-day="1" aria-pressed="true">Pzt</button>
+            <button type="button" class="day-chip" data-day="2" aria-pressed="false">Sal</button>
+            <button type="button" class="day-chip active" data-day="3" aria-pressed="true">Çar</button>
+            <button type="button" class="day-chip" data-day="4" aria-pressed="false">Per</button>
+            <button type="button" class="day-chip active" data-day="5" aria-pressed="true">Cum</button>
+            <button type="button" class="day-chip" data-day="6" aria-pressed="false">Cmt</button>
+            <button type="button" class="day-chip" data-day="0" aria-pressed="false">Paz</button>
+          </div>
+        </div>
+
+        <!-- "Her Gün" veya "Haftalık (Gün Seç)" seçildiğinde açılan 2'li Kalıcılık Seçim Kutusu -->
+        <div class="form-field" id="repeat-duration-group" hidden>
+          <label class="form-label">Tekrar Süresi</label>
+          <div class="persistent-options-stack" id="repeat-duration-options" role="radiogroup" aria-label="Tekrar Süresi">
+            <label class="persistent-check-row active" data-persistent="true">
+              <input
+                type="radio"
+                name="task-persistent-mode"
+                value="true"
+                checked
+                class="persistent-radio-input"
+              />
+              <span class="persistent-box-ui" aria-hidden="true">
+                <i data-lucide="check"></i>
+              </span>
+              <span class="persistent-option-label">
+                Ben silene kadar her hafta/gün tekrar etsin (Sürekli hatırla)
+              </span>
+            </label>
+
+            <label class="persistent-check-row" data-persistent="false">
+              <input
+                type="radio"
+                name="task-persistent-mode"
+                value="false"
+                class="persistent-radio-input"
+              />
+              <span class="persistent-box-ui" aria-hidden="true">
+                <i data-lucide="check"></i>
+              </span>
+              <span class="persistent-option-label">
+                Sadece bu hafta için geçerli olsun (Sonra sıfırlansın/bitsin)
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="input-date" class="form-label" id="label-input-date">Tarih</label>
+            <input type="date" id="input-date" class="fluent-input" required />
+          </div>
+
+          <div class="form-field">
+            <label for="input-time" class="form-label">Saat</label>
+            <input type="time" id="input-time" class="fluent-input" value="09:00" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="input-notes" class="form-label">Not / Detay (İsteğe Bağlı)</label>
+          <input
+            type="text"
+            id="input-notes"
+            class="fluent-input"
+            placeholder="Örn: Tok karnına alınacak / Toplantı linki..."
+            maxlength="160"
+          />
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn-dialog-secondary" id="cancel-modal-btn">İptal</button>
+          <button type="submit" class="btn-dialog-primary">
+            <i data-lucide="check"></i>
+            <span>Planlayıcıya Kaydet</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

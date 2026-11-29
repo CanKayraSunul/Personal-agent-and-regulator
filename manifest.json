@@ -1,0 +1,26 @@
+{
+  "name": "Kişisel Ajan — Akıllı Planlayıcı & Radar",
+  "short_name": "Kişisel Ajan",
+  "description": "iOS 18 Anımsatıcılar ve Windows 11 Fluent Design estetiğinde hibrit planlayıcı, teknoloji radarı ve fırsat takip ajanı.",
+  "lang": "tr-TR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f0f11",
+  "theme_color": "#0f0f11",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f0f11'/%3E%3Crect x='14' y='14' width='164' height='164' rx='36' fill='%231c1c1e' stroke='rgba(255,255,255,0.16)' stroke-width='4'/%3E%3Ccircle cx='66' cy='68' r='16' fill='%230a84ff'/%3E%3Ccircle cx='126' cy='68' r='16' fill='%23ff453a'/%3E%3Ccircle cx='66' cy='126' r='16' fill='%23bf5af2'/%3E%3Ccircle cx='126' cy='126' r='16' fill='%2330d158'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230f0f11'/%3E%3Crect x='36' y='36' width='440' height='440' rx='96' fill='%231c1c1e' stroke='rgba(255,255,255,0.16)' stroke-width='12'/%3E%3Ccircle cx='176' cy='180' r='44' fill='%230a84ff'/%3E%3Ccircle cx='336' cy='180' r='44' fill='%23ff453a'/%3E%3Ccircle cx='176' cy='336' r='44' fill='%23bf5af2'/%3E%3Ccircle cx='336' cy='336' r='44' fill='%2330d158'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
