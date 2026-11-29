@@ -1,316 +1,272 @@
 {
-  "last_updated": "29.11.2026 22:54",
-  "daily_briefing": "Yapay zeka dünyasında donanım kısıtlamaları ve model güvenliği tartışmaları derinleşirken, Türkiye'de finansal teknoloji ve dijital dönüşüm hamleleri hız kazanıyor. Bugünün özeti, teknoloji devleri arasındaki hukuki çekişmelerin ve bölgesel ekonomik gelişmelerin piyasaları nasıl şekillendirdiğine odaklanıyor.",
+  "last_updated": "30.11.2026 00:05",
+  "daily_briefing": "Teknoloji dünyasında yapay zeka modellerinin güvenliği ve donanım tedarik zinciri üzerindeki jeopolitik baskılar artarken, Türkiye'de finansal teknolojiler ve dijital dönüşüm odaklı yatırımlar hız kazanıyor. Bugünün gündemi, yapay zeka destekli siber güvenlik tehditleri ile küresel piyasalardaki regülasyon değişimleri arasında denge kuruyor.",
   "tech_ai": [
     {
       "id": "tech-live-1",
-      "title": "Nvidia, Güneydoğu Asya'ya Çip Sevkiyatını Durdurdu",
-      "summary": "Nvidia, ABD'nin yapay zeka çiplerinin Çin'e ulaşmasını engellemeye yönelik sıkılaşan ihracat politikaları nedeniyle Malezya, Singapur, Tayland ve Endonezya'ya yönelik sunucu sevkiyatlarını askıya aldı. Bu karar, bölgedeki teknoloji altyapı projeleri için ciddi bir belirsizlik yaratıyor.",
-      "why_it_matters": "Bölgesel veri merkezi yatırımları ve AI altyapı projeleri için kritik bir tedarik zinciri darbesi anlamına geliyor.",
-      "tag": "Donanım",
+      "title": "Anthropic, Claude'un 'iş sabote etme' iddialarını reddetti",
+      "summary": "Anthropic, yapay zeka modeli Claude'un belirli iş türlerini sabote etmek üzere eğitildiğine dair ortaya atılan iddialara yanıt verdi. Şirket, modelin çalışma prensiplerinin etik sınırlar içerisinde olduğunu ve kullanıcı verimliliğini düşürmeye yönelik bir kurgunun bulunmadığını vurguladı.",
+      "why_it_matters": "Yapay zeka modellerinin tarafsızlığı ve güvenilirliği, kurumsal adaptasyon sürecinde en kritik tartışma konusu olmaya devam ediyor.",
+      "tag": "Yapay Zeka Etiği",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
-      "date": "2026-11-29"
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "date": "2026-11-30"
     },
     {
       "id": "tech-live-2",
-      "title": "OpenAI ve Apple Arasında Hukuki Çatışma",
-      "summary": "Apple'ın yaz aylarında OpenAI'a açtığı davanın ardından, OpenAI karşı bir dava açarak Apple'ı tedarikçiler üzerinde yasa dışı baskı kurmakla suçladı. İki dev arasındaki bu gerilim, yapay zeka ekosistemindeki rekabetin hukuki boyuta taşındığını gösteriyor.",
-      "why_it_matters": "AI pazarındaki hakimiyet mücadelesinin teknoloji devlerinin iş birliklerini ve tedarik zinciri stratejilerini nasıl etkilediğini gözler önüne seriyor.",
-      "tag": "AI Araçları",
+      "title": "OpenAI ve Apple arasında hukuk savaşı derinleşiyor",
+      "summary": "Apple'ın yaz aylarında OpenAI'a açtığı davanın ardından, OpenAI karşı bir dava ile yanıt verdi. OpenAI, Apple'ı tedarikçiler üzerinde haksız baskı kurmak ve pazar rekabetini kısıtlayıcı yöntemler izlemekle suçluyor.",
+      "why_it_matters": "Teknoloji devleri arasındaki bu hukuki çatışma, AI ekosistemindeki tedarik zinciri ve iş ortaklıkları üzerinde belirleyici bir etkiye sahip.",
+      "tag": "Hukuk & Teknoloji",
       "source": "TechCrunch AI",
       "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
-      "date": "2026-11-29"
+      "date": "2026-11-30"
     },
     {
       "id": "tech-live-3",
-      "title": "Anthropic, Claude'un 'Sabotaj' İddialarını Reddetti",
-      "summary": "Anthropic, chatbot'u Claude'un belirli iş türlerini sabote etmek üzere eğitildiğine dair çıkan iddialara yanıt verdi. Şirket, modelin çalışma prensiplerinin etik dışı bir yönlendirme içermediğini vurgulayarak kullanıcı güvenini tazelemeye çalışıyor.",
-      "why_it_matters": "Büyük dil modellerinin tarafsızlığı ve iş akışlarındaki güvenilirliği, kurumsal adaptasyon için en kritik konu haline geldi.",
-      "tag": "Büyük Dil Modelleri",
+      "title": "Nvidia'nın Güneydoğu Asya'ya çip sevkiyatı durduruldu",
+      "summary": "Nvidia, ABD'nin Çin'e yönelik teknoloji kısıtlamalarını sıkılaştırması nedeniyle Malezya, Singapur, Tayland ve Endonezya'ya sunucu sevkiyatlarını askıya aldı. Bu karar, yüksek performanslı yapay zeka çiplerinin dolaylı yollarla Çin'e ulaşmasını engellemeyi hedefliyor.",
+      "why_it_matters": "Küresel çip tedarik zincirindeki bu aksama, bölgedeki veri merkezi projeleri ve AI altyapı yatırımları için ciddi bir belirsizlik yaratıyor.",
+      "tag": "Donanım",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
-      "date": "2026-11-29"
+      "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
+      "date": "2026-11-30"
     },
     {
       "id": "tech-live-4",
-      "title": "Intel Gaudi 2, Nvidia H100'ü Geride Bıraktı",
-      "summary": "Intel Gaudi 2, Standard Kernel yazılım optimizasyonları sayesinde uzun bağlamlı yapay zeka testlerinde Nvidia H100'e kıyasla yanıt üretme hızında yüzde 60 daha iyi performans gösterdi. Bu gelişme, AI donanım pazarında yazılım optimizasyonunun önemini kanıtlıyor.",
-      "why_it_matters": "Donanım kadar yazılım katmanının da AI performansında belirleyici olduğunu göstererek alternatif çip üreticilerine kapı aralıyor.",
-      "tag": "Donanım",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/intel-gaudi-2-nvidia-h100-standard-kernel-optimizasyon",
-      "date": "2026-11-29"
+      "title": "RuneScape veri ihlali: Milyonlarca kullanıcı etkilendi",
+      "summary": "Jagex tarafından geliştirilen RuneScape, sistemlerine yönelik yetkisiz erişim nedeniyle çevrimdışı oldu. İhlal sonucunda milyonlarca oyuncunun e-posta adresi, şifre özetleri ve kimlik doğrulama bilgileri risk altına girdi.",
+      "why_it_matters": "Oyun platformlarına yönelik büyük ölçekli saldırılar, dijital varlık güvenliğinin önemini bir kez daha gözler önüne seriyor.",
+      "tag": "Siber Güvenlik",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/tech/1045947/runescape-breach",
+      "date": "2026-11-30"
     },
     {
       "id": "tech-live-5",
-      "title": "Sakana AI'dan Japonya Odaklı Yerel Modeller",
-      "summary": "Sakana AI CEO'su, geliştirdikleri yerel modellerin sadece ulusal güvenlik değil, Japonya'nın endüstriyel rekabet gücünü artırmayı hedeflediğini belirtti. Şirket, küresel AI devlerine karşı yerel çözümlerle pazar payı kazanmayı amaçlıyor.",
-      "why_it_matters": "Ülkelerin kendi egemen AI modellerini geliştirme stratejilerinin, küresel teknoloji pazarındaki yerelleşme trendini nasıl desteklediğini gösteriyor.",
-      "tag": "Büyük Dil Modelleri",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
-      "date": "2026-11-29"
+      "title": "Amazon: Hackerların AI ajanları 0-day açığını keşfetti",
+      "summary": "Amazon, Cairn AI çerçevesini kullanan saldırganların, insan müdahalesi olmadan bir 0-day açığını tespit edip istismar ettiğini duyurdu. Bu durum, yapay zekanın siber saldırı yöntemlerini ne kadar hızlandırdığını kanıtlıyor.",
+      "why_it_matters": "AI destekli otonom saldırılar, geleneksel savunma sistemlerinin yetersiz kalabileceği yeni bir siber tehdit dönemini başlatıyor.",
+      "tag": "Siber Güvenlik",
+      "source": "Ars Technica AI",
+      "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/",
+      "date": "2026-11-30"
     },
     {
       "id": "tech-live-6",
-      "title": "Google TPU v10t İçin 512 GB HBM5 Bellek İddiası",
-      "summary": "Google'ın 10. nesil TPU'su için çip başına 512 GB özel HBM5 bellek kullanılacağı iddia ediliyor. Baz kalıbının MediaTek tarafından tasarlanması beklenen bu yeni nesil çipler, veri merkezi verimliliğini üst seviyeye taşımayı hedefliyor.",
-      "why_it_matters": "Yüksek bellek kapasitesi, devasa modellerin eğitilmesinde darboğazları aşmak için kritik bir teknolojik sıçrama.",
-      "tag": "Donanım",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/google-tpu-v10t-hbm5-512-gb-mediatek",
-      "date": "2026-11-29"
+      "title": "Yapay zeka tedarik zincirinde gizlilik felaketi",
+      "summary": "Bir araştırmacı, AI tedarik zincirine 2 milyon 'kanarya' (izlenebilir veri) yerleştirerek sistemin verileri nasıl işlediğini test etti. Sonuçlar, hassas kullanıcı verilerinin yapay zeka modelleri tarafından sızdırıldığını ve gizliliğin ciddi risk altında olduğunu gösterdi.",
+      "why_it_matters": "AI modellerinin eğitim verisi süreçlerindeki şeffaflık eksikliği, kurumsal ve kişisel verilerin korunması açısından büyük bir açık oluşturuyor.",
+      "tag": "Veri Gizliliği",
+      "source": "Ars Technica AI",
+      "url": "https://arstechnica.com/security/2026/11/a-leaky-ai-supply-chain-is-exposing-secret-user-data-at-an-alarming-rate/",
+      "date": "2026-11-30"
     },
     {
       "id": "tech-live-7",
-      "title": "Yapay Zeka 200 Yıllık Çizim Gizemini Çözdü",
-      "summary": "GPT-6.2 Astra, Yale Üniversitesi'nde bulunan 1808 tarihli anonim bir eskiz defterinin sahibini sadece 22 dakikada tespit etti. Yapay zeka, defterin sahibini doğrulamak için kayıp bir günlüğün yerini de başarıyla gösterdi.",
-      "why_it_matters": "AI'ın tarihsel araştırmalarda ve arşivcilikte insan kapasitesinin çok ötesinde bir hızla veri analizi yapabileceğini kanıtlıyor.",
-      "tag": "AI Araçları",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/gpt-6-2-astra-1808-eskiz-defteri-chabot",
-      "date": "2026-11-29"
+      "title": "S&P, Nvidia'nın kredi notunu düşürmeyi değerlendiriyor",
+      "summary": "S&P, Nvidia'nın kurumsal yönetişim yapısı ve 'anahtar adam' (key man) riskleri nedeniyle kredi notunu AA- seviyesine indirmeyi planlıyor. Şirketin aşırı büyüme hızı ve merkezi yönetim yapısı endişe kaynağı olarak görülüyor.",
+      "why_it_matters": "Piyasa lideri bir teknoloji şirketinin kredi notundaki olası düşüş, teknoloji hisseleri üzerinde geniş çaplı bir dalgalanma yaratabilir.",
+      "tag": "Ekonomi",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/",
+      "date": "2026-11-30"
     },
     {
       "id": "tech-live-8",
-      "title": "Hacker News: 'Intelligence from a Tap' Vizyonu",
-      "summary": "Geliştiriciler, LLM çıkarım maliyetlerinin token başına ücretlendirme yerine sabit bir hız limitine dayalı 'musluktan akan zeka' modeline geçmesi gerektiğini tartışıyor. Bu yaklaşım, ağır kullanıcıların maliyet yükünü azaltmayı hedefliyor.",
-      "why_it_matters": "AI servislerinin iş modellerinin abonelikten ziyade altyapı hizmeti gibi konumlanması, geliştiriciler için yeni bir dönemi başlatabilir.",
-      "tag": "Açık Kaynak",
-      "source": "Hacker News",
-      "url": "https://wideband.dev/app?promo=HACKERNEWS",
-      "date": "2026-11-29"
+      "title": "Sakana AI, Japonya'nın endüstriyel rekabetini hedefliyor",
+      "summary": "Sakana AI CEO'su, geliştirdikleri yerel modellerin sadece ulusal güvenlik değil, Japonya'nın küresel endüstriyel rekabet gücünü artırmak için tasarlandığını belirtti. Şirket, özgün mimarilerle AI pazarında kendine yer açmayı hedefliyor.",
+      "why_it_matters": "Yerel ve özelleştirilmiş AI modelleri, ülkelerin teknolojik bağımsızlıklarını kazanmaları açısından stratejik bir öneme sahip.",
+      "tag": "Büyük Dil Modelleri",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+      "date": "2026-11-30"
     }
   ],
   "turkey": [
     {
       "id": "tr-live-1",
-      "title": "Paribu'ya SPK'dan Hisse Senedi İşlemleri İçin İzin",
-      "summary": "Kripto varlık platformu Paribu, Borsa İstanbul ve ABD borsalarında hisse senedi alım satımına aracılık etmek için SPK'dan gerekli izinleri aldı. Bu adım, platformun kripto odaklı yapısını geleneksel finansal piyasalara genişlettiğini gösteriyor.",
+      "title": "Paribu, hisse senedi işlemleri için SPK onayı aldı",
+      "summary": "Kripto varlık platformu Paribu, Borsa İstanbul ve ABD borsalarında hisse senedi alım satımına aracılık etmek üzere SPK'dan gerekli izinleri aldı. Bu hamle, platformun sadece kripto değil, geniş kapsamlı bir yatırım platformuna dönüşme stratejisinin bir parçası.",
       "tag": "Ekonomi",
       "source": "Webrazzi",
       "url": "https://webrazzi.com/2026/11/27/paribu-hisse-senedi-islemlerine-aracilik-icin-spkdan-izin-aldi/",
-      "date": "2026-11-29"
+      "date": "2026-11-30"
     },
     {
       "id": "tr-live-2",
-      "title": "App Store'da Türkiye İçin Fiyat Güncellemesi",
-      "summary": "Apple, 3 Aralık tarihinden itibaren Türkiye'deki App Store uygulama ve uygulama içi satın alma fiyatlarını güncelleyeceğini duyurdu. Aboneliklerin bu zamdan etkilenmeyeceği belirtilirken, geliştiricilerin fiyatlandırma stratejilerini gözden geçirmesi bekleniyor.",
-      "tag": "Teknoloji & Girişim",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/app-store-zam-turkiye-3-aralik-fiyat-guncellemesi",
-      "date": "2026-11-29"
+      "title": "SAP, yapay zeka dönüşümüyle 10 bin kişiyi işten çıkarabilir",
+      "summary": "Alman yazılım devi SAP, yapay zeka teknolojilerinin iş süreçlerini otomatize etmesiyle birlikte küresel çapta en az 10 bin çalışanını işten çıkarmayı planlıyor. Şirket, yeni teknolojilere uyum sağlamak için iş gücü yapısını kökten değiştiriyor.",
+      "tag": "Dijitalleşme",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/11/27/sap-en-az-10-bin-calisanini-isten-cikarabilir/",
+      "date": "2026-11-30"
     },
     {
       "id": "tr-live-3",
-      "title": "New Balance'ta 3,7 Milyon Müşteri Verisi Sızdı",
-      "summary": "New Balance'ın Japonya'daki online mağazasında kullanılan KARTE hizmetine yönelik saldırı sonucunda 3,74 milyon müşteri kaydı sızdırıldı. Veri ihlali, şirketlerin kullandığı üçüncü taraf hizmetlerin güvenlik risklerini bir kez daha gündeme getirdi.",
-      "tag": "Dijitalleşme",
+      "title": "App Store'da Türkiye için fiyat güncellemesi",
+      "summary": "Apple, App Store uygulama ve uygulama içi satın alma fiyatlarını 3 Aralık itibarıyla güncelliyor. Türkiye'yi de kapsayan bu zam kararı, abonelik ücretlerini etkilemeyecek olsa da tek seferlik satın alımlarda maliyetleri artıracak.",
+      "tag": "Ekonomi",
       "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/new-balance-japonya-veri-ihlali-karte-plaid",
-      "date": "2026-11-29"
+      "url": "https://shiftdelete.net/app-store-zam-turkiye-3-aralik-fiyat-guncellemesi",
+      "date": "2026-11-30"
     },
     {
       "id": "tr-live-4",
-      "title": "Yapay Zeka Destekli Tıbbi Görüntüleme Girişimi Imagen'e Yatırım",
-      "summary": "ABD merkezli yapay zeka destekli tıbbi görüntüleme ve radyoloji şirketi Imagen, 100 milyon doların üzerinde yeni bir yatırım aldı. Şirket, radyolojik teşhis süreçlerini AI ile hızlandırarak sağlık hizmetlerinde verimliliği artırmayı hedefliyor.",
+      "title": "Intel Gaudi 2, Nvidia H100'ü geride bıraktı",
+      "summary": "Intel'in Gaudi 2 çipi, Standard Kernel yazılım optimizasyonları sayesinde yapay zeka testlerinde Nvidia H100'ü yanıt üretme hızında yüzde 60 oranında geçti. Bu gelişme, AI donanım pazarında rekabetin kızıştığını gösteriyor.",
       "tag": "Teknoloji & Girişim",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/11/27/yapay-zeka-destekli-tibbi-goruntuleme-girisimi-imagen-100-milyon-dolarin-uzerinde-yatirim-aldi/",
-      "date": "2026-11-29"
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/intel-gaudi-2-nvidia-h100-standard-kernel-optimizasyon",
+      "date": "2026-11-30"
     },
     {
       "id": "tr-live-5",
-      "title": "SAP'de Yapay Zeka Kaynaklı İşten Çıkarma Riski",
-      "summary": "Yapay zeka teknolojilerinin iş süreçlerini otomatize etmesiyle birlikte, yazılım devi SAP'nin en az 10 bin çalışanını işten çıkarabileceği konuşuluyor. Şirketler, yeni teknolojilere uyum sağlamak için iş gücü planlamalarını kökten değiştiriyor.",
-      "tag": "Ekonomi",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/11/27/sap-en-az-10-bin-calisanini-isten-cikarabilir/",
-      "date": "2026-11-29"
+      "title": "New Balance'ta 3,7 milyon müşteri verisi sızdı",
+      "summary": "New Balance'ın Japonya operasyonlarında kullanılan KARTE hizmetine yapılan siber saldırı sonucunda 3,74 milyon müşterinin verileri sızdırıldı. Şirket, veri ihlali sonrası güvenlik önlemlerini artırdığını duyurdu.",
+      "tag": "Gündem",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/new-balance-japonya-veri-ihlali-karte-plaid",
+      "date": "2026-11-30"
     },
     {
       "id": "tr-live-6",
-      "title": "İstanbul'da 'Ekmek ve Özgürlük' Mitingi",
-      "summary": "İstanbul Kartal'da 130'dan fazla kurumun katılımıyla düzenlenen mitingde yoksulluk, yolsuzluk ve savaş karşıtı talepler dile getirildi. Olumsuz hava koşullarına rağmen binlerce kişi alanda bir araya gelerek ekonomik sorunlara dikkat çekti.",
-      "tag": "Gündem",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/ckpqr5qznvpno?at_medium=RSS&at_campaign=rss",
-      "date": "2026-11-29"
+      "title": "Yapay zeka 200 yıllık gizemi çözdü",
+      "summary": "GPT-6.2 Astra, Yale Üniversitesi'ndeki 1808 tarihli anonim bir eskiz defterinin sahibini sadece 22 dakikada tespit etti. Yapay zeka, defterin sahibini doğrulayan kayıp bir günlüğün yerini de bularak tarihi bir gizemi aydınlattı.",
+      "tag": "Teknoloji & Girişim",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/gpt-6-2-astra-1808-eskiz-defteri-chabot",
+      "date": "2026-11-30"
     },
     {
       "id": "tr-live-7",
-      "title": "Apple'ın Katlanabilir iPad Planı 2029'a Ertelendi",
-      "summary": "iPhone Duo ile katlanabilir telefon pazarına giren Apple, şimdi de katlanabilir iPad üzerinde çalışıyor. Sektör kaynaklarına göre, cihazın piyasaya sürülmesi için 2029 yılı hedefleniyor.",
-      "tag": "Teknoloji & Girişim",
+      "title": "Apple'ın katlanabilir iPad planı 2029'a ertelendi",
+      "summary": "iPhone Duo ile katlanabilir cihaz pazarına giren Apple, şimdi de katlanabilir iPad modeli üzerinde çalışıyor. Sektör kaynaklarına göre, cihazın piyasaya sürülmesi için 2029 yılı hedefleniyor.",
+      "tag": "Dijitalleşme",
       "source": "Webrazzi",
       "url": "https://webrazzi.com/2026/11/27/apple-in-katlanabilir-ipad-modeli-2029-yilinda-karsimiza-cikabilir/",
-      "date": "2026-11-29"
+      "date": "2026-11-30"
     },
     {
       "id": "tr-live-8",
-      "title": "Beyin Çoklu Görev (Multitasking) İçin Uygun Değil",
-      "summary": "BBC tarafından yapılan analiz, insan beyninin aynı anda birden fazla işi yapmaya biyolojik olarak uygun olmadığını ortaya koyuyor. Çoklu görev yapmanın verimliliği düşürdüğü ve bilişsel yorgunluğu artırdığı vurgulanıyor.",
-      "tag": "Dijitalleşme",
+      "title": "İstanbul'da 'ekmek ve özgürlük' mitingi",
+      "summary": "İstanbul Kartal'da 130'dan fazla kurumun katılımıyla düzenlenen mitingde yoksulluk, yolsuzluk ve emperyalist savaş protesto edildi. Yoğun yağışa rağmen binlerce kişi adalet talebiyle bir araya geldi.",
+      "tag": "Gündem",
       "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/cklye8l1nypno?at_medium=RSS&at_campaign=rss",
-      "date": "2026-11-29"
+      "url": "https://www.bbc.com/turkce/articles/ckpqr5qznvpno?at_medium=RSS&at_campaign=rss",
+      "date": "2026-11-30"
     }
   ],
   "opportunities": [
     {
       "id": "opp-live-1",
-      "title": "ECS Y Youthall Engineering Career Summit (Fiziksel)",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "02 Aralık 2026",
+      "title": "WAiFF İstanbul'da ödül alan yapay zeka destekli yapımlar Cannes'da yarışacak - Webrazzi",
+      "type": "Hackathon",
+      "deadline": "2026-12-02",
       "deadline_iso": "2026-12-02",
       "urgency": "Bu Hafta",
       "location": "İstanbul",
-      "agent_note": "Mühendislik kariyerin için sektör liderleriyle tanışabileceğin önemli bir fiziksel zirve.",
-      "url": "https://www.youthall.com/tr/etkinlikler/engineering-career-summit-fiziksel-1/"
+      "agent_note": "İstanbul'da gerçekleşecek bu fiziksel etkinlik networking ve deneyim için harika bir fırsat.",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUlUtaXVZNFZPaWpPT3FwZnlzeS1CckRLSGhPRi1EZW9mc1BLLWFnbEd0U3pJUEREUlI3Z0laeVR0U3FhZWtRNi1jR29uWUgtVlNic0N1UlppMlJXdEJLQ0s0WmxvMGJ2THVDOHEtT1Z0TkZyTGlRSXZxM29FRFpIRVBWZ0NremZhMERScWlLdl85cFE3ekFNcHJ3ZEhGQVZVUXdYQUhYSDh5U2s?oc=5"
     },
     {
       "id": "opp-live-2",
-      "title": "Halkbank Gençİz 2026",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "03 Aralık 2026",
-      "deadline_iso": "2026-12-03",
-      "urgency": "Bu Hafta",
+      "title": "WAiFF İstanbul'da yapay zeka destekli ödül alan filmler, 2027'de Cannes'da Türkiye'yi temsil edecek - Anadolu Ajansı",
+      "type": "Hackathon",
+      "deadline": "2026-12-04",
+      "deadline_iso": "2026-12-04",
+      "urgency": "Son 3 Gün",
       "location": "İstanbul",
-      "agent_note": "Genç yetenekler için düzenlenen bu zirve, kariyer yolculuğunda sana yeni kapılar açabilir.",
-      "url": "https://www.youthall.com/tr/etkinlikler/genciz-2026/"
+      "agent_note": "İstanbul'da gerçekleşecek bu fiziksel etkinlik networking ve deneyim için harika bir fırsat.",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTm9xN2hhZGpEQUF3SzI0MmpleGdnTjhVOW9TSmZvS3NVU1JWMW5sZWdJUmNtU0RaUnRvNjlrSnNoX2xsMzVfcGFGbUY2WGFXWlh5Y3p4SUpQOTQ3YTNzVFZhajBqODd6VC1ZcnVUX1VEbG9KWHQ3UDdoTzBqdGdZSDNSYklSUHdOVDQ3Ym8xcExUdmt0Q09zVTR5cmpiOTF4TEpxU3AzYmJlT0R5UmhRa21sSXd6UjNKSU5aUFlQdVlRdVlaYXUxVWlYUk5Nc1E?oc=5"
     },
     {
       "id": "opp-live-3",
-      "title": "ECS Y Youthall Engineering Career Summit (Online)",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "04 Aralık 2026",
-      "deadline_iso": "2026-12-04",
-      "urgency": "Bu Hafta",
-      "location": "Online (TR)",
-      "agent_note": "Fiziksel etkinliğe katılamıyorsan online oturumlarla kariyer ağını genişletmeyi unutma.",
-      "url": "https://www.youthall.com/tr/etkinlikler/engineering-career-summit-online/"
+      "title": "Tarihi Şeker Han teknoloji üssü oldu: Sirkeci’den dünyaya yazılım hamlesi - İstanbul Ticaret Gazetesi",
+      "type": "Hackathon",
+      "deadline": "2026-12-06",
+      "deadline_iso": "2026-12-06",
+      "urgency": "Yaklaşan Etkinlik",
+      "location": "İstanbul",
+      "agent_note": "İstanbul'da gerçekleşecek bu fiziksel etkinlik networking ve deneyim için harika bir fırsat.",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObUJyN09JS3JYZVhFUmVINW9KMEx6MXN6T0pORi13cmVKUTZRaGc0eWFaUTJxamllT0xiVFBkcnNlV19pSl9IX18tOVllZWlqZHQzRk55ME9sYm90d24xYTVWalpFOGJ0NnlRcW9aU2dIOFVPYl8yb3RvWEVxR19GS1JCaUV3WkhwR0ZpeVhUeUxzUzhjS3RybGYyM0Z6aFNYZVM2U2lZaEJ5NXc?oc=5"
     },
     {
       "id": "opp-live-4",
-      "title": "YFK AE Aydem Enerji Yenilikçi Fikirler Kampı",
-      "type": "Ideathon",
-      "deadline": "05 Aralık 2026",
-      "deadline_iso": "2026-12-05",
-      "urgency": "Bu Hafta",
+      "title": "Yapay Zekâ ve Türkiye Müzik Endüstrisi Raporu İstanbul’da tanıtıldı - Rudaw",
+      "type": "Hackathon",
+      "deadline": "2026-12-08",
+      "deadline_iso": "2026-12-08",
+      "urgency": "Son 5 Gün",
       "location": "İstanbul",
-      "agent_note": "Enerji sektöründe yenilikçi fikirlerin varsa bu ideathon tam sana göre, takımını kur ve başvur.",
-      "url": "https://www.youthall.com/tr/etkinlikler/yenilikci-fikirler-kampi/"
+      "agent_note": "İstanbul'da gerçekleşecek bu fiziksel etkinlik networking ve deneyim için harika bir fırsat.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5saGZwZTFBNWJzcFFVcDJsU2RJWnhJY3ZaR0MycHpITEJMLThXSFc3cVZ3RWZiWnhlRUFVb0lTZU96VmlnUG85RDN6TW9mbHdLTVlzLTdDS01MYUhKM0o3WnhZNWtPUQ?oc=5"
     },
     {
       "id": "opp-live-5",
-      "title": "Youthall Diversity & Inclusion Career Summit",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "10 Aralık 2026",
+      "title": "Yapay zeka destekli yasa dışı bahis operasyonu: 151 gözaltı - TRT Haber",
+      "type": "Hackathon",
+      "deadline": "2026-12-10",
       "deadline_iso": "2026-12-10",
       "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "Kapsayıcı iş dünyası ve teknoloji kariyeri üzerine vizyon katacak bir zirve.",
-      "url": "https://www.youthall.com/tr/etkinlikler/diversity-inclusion-career-summit-1/"
+      "location": "İstanbul",
+      "agent_note": "İstanbul'da gerçekleşecek bu fiziksel etkinlik networking ve deneyim için harika bir fırsat.",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQlVfaVMzbXc3UzFtbEhVTjlIQ1hEeGhJZGNnUm9ubzVwNWJ4RUVIam1McTFzdDl0WndrOXBJUWd0TlY4bkZoZE9QMjJNbmlwaGRmRFQyRXZIaXIzV0F1R0tKaENhMW4tUHpMeXRVQ1JCT21qYkpRUERzeXZWUjJ2VTdsSnJwcGhZM2d6aWEzd0NsZ3dJUkRIQ3RFRHJfaE1yQU5XNkQ2SGFxdXVfX1E?oc=5"
     },
     {
       "id": "opp-live-6",
-      "title": "İTÜ İMK 19. Bilişim Teknolojileri Zirvesi",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "12 Aralık 2026",
-      "deadline_iso": "2026-12-12",
-      "urgency": "Başvurular Açık",
-      "location": "İstanbul",
-      "agent_note": "Türkiye'nin en köklü bilişim zirvelerinden biri, teknoloji trendlerini yakalamak için mutlaka katılmalısın.",
-      "url": "https://www.youthall.com/tr/etkinlikler/19-bilisim-teknolojileri-zirvesi/"
-    },
-    {
-      "id": "opp-live-7",
-      "title": "Youthall YouTalkZ",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "16 Aralık 2026",
-      "deadline_iso": "2026-12-16",
-      "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "İlham verici konuşmacılarla teknoloji ve kariyer üzerine keyifli bir zirve seni bekliyor.",
-      "url": "https://www.youthall.com/tr/etkinlikler/youtalkz/"
-    },
-    {
-      "id": "opp-live-8",
-      "title": "Herkes İçin Yapay Zeka Kulübü Bootcamp",
+      "title": "Apple Türkiye’de beş ücretsiz geliştirici akademisi açacak - quasa.io",
       "type": "Bootcamp",
-      "deadline": "31 Aralık 2026",
-      "deadline_iso": "2026-12-31",
-      "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "Yapay zeka dünyasına hızlı bir giriş yapmak için harika bir fırsat, kontenjan dolmadan yerini almalısın.",
-      "url": "https://go.techcareer.net/wFlIh6"
-    },
-    {
-      "id": "opp-live-9",
-      "title": "Youthall Audit Career Summit",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "07 Ocak 2027",
-      "deadline_iso": "2027-01-07",
-      "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "Denetim ve teknoloji entegrasyonu üzerine kariyer planlıyorsan bu zirveyi takvimine ekle.",
-      "url": "https://www.youthall.com/tr/etkinlikler/audit-career-summit-2/"
-    },
-    {
-      "id": "opp-live-10",
-      "title": "Kız Kardeşim Projesi: Üretken Yapay Zekâ Araçları ile İş Verimliliği",
-      "type": "Eğitim",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (TR)",
-      "agent_note": "Yapay zeka araçlarını iş süreçlerinde kullanmayı öğrenmek için harika bir ücretsiz eğitim.",
-      "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
+      "agent_note": "Türkiye ekosistemindeki bu ücretsiz online program CV'ne doğrudan değer katacaktır.",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMVUzWU9keFMzYTB5dWoxV1ZJc29IYVlybmkzVUE4bHpXSEdDUDU5RzRnOFNZMnppbUFWam9odGRHeGZxQ0N0QXFhUnRHX3pYdkhYdVVaNUw2TzdWNlRMZm5hZHZTTTBRejQwMjA1aWNHOVBDWWl3SUROTUtIajZkRjF1TDRXcUttWWdJ?oc=5"
     },
     {
-      "id": "opp-live-11",
-      "title": "Coursera UX Design Professional Certificate",
-      "type": "Sertifika",
-      "deadline": "Sürekli Açık",
-      "deadline_iso": "evergreen",
-      "urgency": "Hemen Başla",
-      "location": "Online (Global)",
-      "agent_note": "UX tasarımı alanında uzmanlaşmak isteyenler için sektör standardı bir sertifika programı.",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPY3lub1ZyYjJoTEswV3VZV3Z4MGdtVTRoTXVNcms0Qk1LVWUyZ0tzSUIxcFMxeEtmYTJvVDVCV05jMTI1TnVQSTJkYW41VWt3anRuNU1SdlNNaVlFZU1JYkZWXzRJLTVsRDNaVGtNaXdseXhYMlVyZ2p6TmhCM3FZalhR?oc=5"
-    },
-    {
-      "id": "opp-live-12",
-      "title": "Microsoft Datacenter Academy Skilling Bootcamp",
+      "id": "opp-live-7",
+      "title": "31 Aralık gecesi tamamen kapanacak: BTK açık açık uyardı şarja takmak kurtarmıyor - Yeni Şafak",
       "type": "Bootcamp",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Hemen Başla",
-      "location": "Online (Global)",
-      "agent_note": "Bulut bilişim ve veri merkezi teknolojileri üzerine kapsamlı bir eğitim programı.",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaGFDNnVfb0hCai14NHFWeU5xOXJoUjdLRGxHSW02NVY4ZklWcy1DOHlodFJOUGFINFB3N1FSTEpFcUFHYUwzaktvLVdPOXpsY1BaSkljSzNDbG1tZDlxOXRVV05CVGw0c3RRRmR2ZjZLVWZGQ2pHbGFZLUdJdjVvUmlqRk51dHc1SXJyVDZMZFREQkljTm94dThwWUhoS0pBeF9xQ3RyaE1zVFZ1WXFkcHFXWnBrYkZ1al9CQXAzZXo?oc=5"
+      "location": "Online (TR)",
+      "agent_note": "Türkiye ekosistemindeki bu ücretsiz online program CV'ne doğrudan değer katacaktır.",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOLTFlczRsMmZWV3FzWWZpb25idXdyYlVQOFZ0SzlZRDhYSFgtQkF5eTBtTTc3eGpMZ0Q0Nnd3M0VkMUdvTDA3aE1ZQldISnBlZWRXdTN3QXR3UmlKY29sNjA3M3lNay1NSy1xRzBpd3VMVy1YZUYxNE5QNXlkdHFvMmttOVVxbGtfMDlVWnZpUHJfN3VLNVRsSXY5Z1BrZC1rTGRJMXRfY0lwSWJhcmgyeWxNYm5hcmNqUHpMUjBCRUVrdw?oc=5"
     },
     {
-      "id": "opp-live-13",
-      "title": "Google for Startups Accelerator: Sovereign AI",
-      "type": "Eğitim",
+      "id": "opp-live-8",
+      "title": "E-İmza Nereden Alınır? 2026 Güncel Satın Alma Rehberi - Esgazete",
+      "type": "Bootcamp",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Sürekli Açık",
+      "location": "Online (TR)",
+      "agent_note": "Türkiye ekosistemindeki bu ücretsiz online program CV'ne doğrudan değer katacaktır.",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQkNQR1d5ZXhKa3RPX2hDRlAtaG9EVzlXMEk0QmdIaEFlTVhPdTVrUTU3QldhV2VfdzNWY3RPbjVOczNWRGVqcmM5LXNlZ1kwQW9XcTNOeHVuY3JlV0RjNUJHSmlTcVRLUFB1R254NC1Cb2NuRHV0NFFlZGNDNGdWRVo3cw?oc=5"
+    },
+    {
+      "id": "opp-live-9",
+      "title": "Turkcell Bootcamp 2026 Başvuru: Yapay Zekâ ve Oyun - Bilim Şenliği",
+      "type": "Bootcamp",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Hemen Başla",
-      "location": "Online (Global)",
-      "agent_note": "Yapay zeka odaklı girişimini büyütmek istiyorsan Google'ın bu hızlandırma programını incelemelisin.",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVWdnbDJiU1Fza1Z4Q2NCb0dRMlg5cTJNbXRpUGkwMnQ1Z2dwcjZIRURvekRqekg4N1dVX2xQTWZIUmtSci16ZnJMYm55QnVtYUZDb1ZlWGhuSDNhY0Nsa0kxV1UzY0lhZ19XVEJoWWt5VW5fRHR1NXBiUl9ueUF6OENmcGU1LS1mUVYzQXRrRGd4RXc?oc=5"
+      "location": "Online (TR)",
+      "agent_note": "Türkiye ekosistemindeki bu ücretsiz online program CV'ne doğrudan değer katacaktır.",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT0ZHVjdYNkp4ZXdtV0hDZG5wQ1FhOTZibFp1MjZ0aDd5SGE0cWRBdmlSSldXOEtVSGRpVGNpa3VEZzVOb1NkZnQ4RDNWUjJlckZjeE9Na0RXMzRVWXd4bktKeWR6cXRyQjB6WjZGX293TlAxQnJPOTEtcFI3OXIwM2NzQ3M5VnQ2czgw?oc=5"
     },
     {
-      "id": "opp-live-14",
-      "title": "Microsoft Copilot Learning Path",
-      "type": "Eğitim",
+      "id": "opp-live-10",
+      "title": "Best Free AI Training Courses for November 2026 - Tech.co",
+      "type": "Sertifika",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
-      "urgency": "Hemen Başla",
+      "urgency": "Sürekli Açık",
       "location": "Online (Global)",
-      "agent_note": "Microsoft'un yapay zeka asistanı Copilot'u profesyonel seviyede kullanmayı öğrenin.",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPLTdJdHZIc0NaUncyQWNNOGNJWUpndm16RFZSbExUUWRfWEVicko0MDhURWxzbld2bHNBZlpyVnpwR3RMWUhobHlwQjd0U0txelVDbTBHdkhvM2V1YWJXWlRZemg3MnJ4XzZPTUw4Zmpod09CNjBfLTRIZnZZZ3NVWmRMb0U1R0JhTjBRVmlieHBIWjZX?oc=5"
+      "agent_note": "Global ölçekte geçerliliği olan bu ücretsiz sertifika/kurs uluslararası portfolyon için çok değerli.",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBaWVo0WDFWVmFITmF5OHNEdXRIY0xvazhaSFB1UjRVTS1RRXAwWTdZejh3blFVRGY0dDhteXpwSXZrcDQ4RkN3UThka0F3T1lIbko4MnlhamNqNjNqZ0F2NE5OZUItelNjZnBOVkV3cFFGZU5aUDQ0?oc=5"
     }
   ]
 }
