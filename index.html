@@ -123,13 +123,13 @@
       </div>
 
       <div class="sidebar-footer">
-        <div class="agent-status-card">
-          <div class="status-dot-live"></div>
+        <button type="button" class="agent-status-card agent-sync-card-btn" data-open-sync-modal="true" title="Bulut Senkronizasyon Ayarları">
+          <div class="status-dot-live" data-sync-status-dot></div>
           <div class="status-texts">
-            <span class="status-title">Ajan Senkronize</span>
-            <span class="status-sub">Çevrimdışı PWA &amp; .ics Hazır</span>
+            <span class="status-title" data-sync-status-label>☁️ Bulut Senkron</span>
+            <span class="status-sub" data-sync-room-label>Oda: ortak-alan</span>
           </div>
-        </div>
+        </button>
       </div>
     </aside>
 
@@ -145,6 +145,15 @@
           <h1 id="active-page-title" class="page-main-title">Planlayıcı</h1>
         </div>
         <div class="header-actions">
+          <button
+            type="button"
+            class="cloud-sync-btn"
+            data-open-sync-modal="true"
+            title="Cihazlar Arası Canlı Bulut Senkronizasyonu"
+          >
+            <span class="sync-status-dot" data-sync-status-dot></span>
+            <span>☁️ Bulut Senkron</span>
+          </button>
           <div class="last-updated-pill" id="last-updated-badge" title="AI Ajanı Son Veri Güncellemesi">
             <i data-lucide="sparkles"></i>
             <span id="last-updated-text">Yedek Veri</span>
@@ -1179,6 +1188,67 @@
     </div>
   </div>
 
+  <!-- BULUT SENKRONİZASYON (FİRESTORE ORTAK ODA) MODALI -->
+  <div class="modal-backdrop" id="cloud-sync-modal-backdrop" hidden>
+    <div class="task-dialog api-key-dialog" role="dialog" aria-modal="true" aria-labelledby="sync-dialog-title">
+      <div class="bottom-sheet-handle" aria-hidden="true"></div>
+
+      <div class="dialog-header">
+        <div>
+          <h3 id="sync-dialog-title" class="dialog-title">☁️ Bulut Senkronizasyonu</h3>
+          <p class="dialog-subtitle">
+            Aynı oda kodunu giren PC, tablet ve telefonlar tüm verileri gerçek zamanlı paylaşır.
+          </p>
+        </div>
+        <button type="button" class="dialog-close-btn" id="close-sync-modal-btn" aria-label="Kapat">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="cloud-sync-form" autocomplete="off">
+        <div class="sync-live-status-box">
+          <span class="sync-status-dot" data-sync-status-dot></span>
+          <span id="sync-modal-status-text">Bulut bağlantısı hazırlanıyor...</span>
+        </div>
+
+        <div class="form-field">
+          <label for="sync-room-code-input" class="form-label">Ortak Oda / Senkron Kodu</label>
+          <input
+            type="text"
+            id="sync-room-code-input"
+            class="fluent-input"
+            placeholder="Örn: ortak-alan veya can-2026"
+            maxlength="48"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <p class="api-key-helper-text">
+            Varsayılan oda: <code>ortak-alan</code>. Özel bir kod belirlerseniz sadece o kodu giren cihazlarınız aynı canlı veriyi görür.
+          </p>
+        </div>
+
+        <div id="sync-modal-banner" class="api-key-status-banner" hidden></div>
+
+        <div class="dialog-actions api-dialog-actions">
+          <button type="button" class="btn-dialog-secondary btn-compact" id="reset-sync-room-btn">
+            Varsayılan (ortak-alan)
+          </button>
+          <div class="api-dialog-right-btns">
+            <button type="button" class="btn-dialog-secondary" id="cancel-sync-modal-btn">Kapat</button>
+            <button type="submit" class="btn-dialog-primary">
+              <i data-lucide="refresh-cw"></i>
+              <span>Bağlan &amp; Eşitle</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK (Firestore Canlı Senkronizasyon) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

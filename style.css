@@ -3966,3 +3966,89 @@ select {
     justify-content: center;
   }
 }
+
+/* ============================================================
+   ☁️ BULUT SENKRONİZASYON (FİRESTORE) STİLLERİ
+   ============================================================ */
+.cloud-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border-glass-hover);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.cloud-sync-btn:hover {
+  background: rgba(10, 132, 255, 0.16);
+  border-color: rgba(10, 132, 255, 0.48);
+  color: #ffffff;
+}
+
+.agent-sync-card-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.agent-sync-card-btn:hover {
+  border-color: rgba(48, 209, 88, 0.45);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sync-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ios-orange);
+  box-shadow: 0 0 8px rgba(255, 159, 10, 0.65);
+  flex-shrink: 0;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sync-status-dot.is-online,
+.status-dot-live.is-online {
+  background: var(--ios-green);
+  box-shadow: 0 0 10px rgba(48, 209, 88, 0.85);
+}
+
+.sync-status-dot.is-syncing,
+.status-dot-live.is-syncing {
+  background: var(--ios-cyan);
+  box-shadow: 0 0 10px rgba(100, 210, 255, 0.85);
+}
+
+.sync-status-dot.is-offline,
+.status-dot-live.is-offline {
+  background: #8e8e93;
+  box-shadow: none;
+}
+
+.sync-live-status-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+@media (max-width: 520px) {
+  .cloud-sync-btn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+}

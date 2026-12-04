@@ -9,6 +9,8 @@ const NOTES_STORAGE_KEY = "kisisel_ajan_fluent_notes_v1";
 const TASTE_STORAGE_KEY = "kisisel_ajan_fluent_taste_v1";
 const WISHLIST_STORAGE_KEY = "kisisel_ajan_fluent_wishlist_v1";
 const SHOPPING_CATEGORIES_STORAGE_KEY = "shopping_categories";
+const SYNC_ROOM_STORAGE_KEY = "kisisel_ajan_sync_room_v1";
+const DEFAULT_SYNC_ROOM_CODE = "ortak-alan";
 const GEMINI_USER_API_KEY_STORAGE = "gemini_user_api_key";
 const TAVILY_USER_API_KEY_STORAGE = "tavily_user_api_key";
 const ASSISTANT_CHAT_STORAGE_KEY = "kisisel_ajan_assistant_chat_v1";
@@ -19,6 +21,39 @@ const ASSISTANT_GROQ_MODELS = [
   "qwen/qwen3.8-27b",
   "llama-3.3-70b-versatile"
 ];
+
+// Firebase Firestore Kurulumu (Compat SDK — Çevrimdışı Dayanıklı)
+const firebaseConfig = {
+  apiKey: "AIzaSyC1cOTrt1ISDEPTo7thB18TeP-LZvm9dIk",
+  authDomain: "kisisel-ajan-c2c47.firebaseapp.com",
+  projectId: "kisisel-ajan-c2c47",
+  storageBucket: "kisisel-ajan-c2c47.firebasestorage.app",
+  messagingSenderId: "900693224405",
+  appId: "1:900693224405:web:26593671303f8e44852b5c"
+};
+
+let db = null;
+try {
+  if (typeof firebase !== "undefined" && firebase.initializeApp && firebase.firestore) {
+    if (!firebase.apps || firebase.apps.length === 0) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    db = firebase.firestore();
+    db.enablePersistence({ synchronizeTabs: true }).catch(() => {
+      // Çoklu sekme veya gizli modda persistence desteklenmezse sessizce devam et
+    });
+  }
+} catch (err) {
+  console.warn("Firebase başlatılamadı, çevrimdışı localStorage modu aktif:", err);
+  db = null;
+}
+
+const CLOUD_CLIENT_ID = "client-" + Math.random().toString(36).slice(2, 10);
+let cloudUnsubscribe = null;
+let cloudSyncDebounceTimer = null;
+let isApplyingRemoteSnapshot = false;
+let isInitializingLocalStorage = false;
+let lastSyncedDataHash = "";
 
 const DEFAULT_SHOPPING_CATEGORIES = [
   { key: "Ev", label: "Ev", emoji: "🏠", icon: "home", color: "#0a84ff", bg: "rgba(10, 132, 255, 0.18)", isDefault: true },
@@ -518,6 +553,7 @@ function saveTasksToStorage() {
   } catch (err) {
     console.warn("Görevler kaydedilemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 /**
@@ -1405,6 +1441,7 @@ function saveNotesToStorage() {
   } catch (err) {
     console.warn("Notlar kaydedilemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 function updateNotesCounter() {
@@ -1640,6 +1677,7 @@ function saveTasteToStorage() {
   } catch (err) {
     console.warn("Film & Yemek verileri kaydedilemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 function getScoreTierClass(score) {
@@ -1868,6 +1906,7 @@ function saveWishlistToStorage() {
   } catch (err) {
     console.warn("Alınacaklar listesi kaydedilemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 function formatTRY(amount) {
@@ -1892,6 +1931,7 @@ function saveShoppingCategoriesToStorage() {
   } catch (err) {
     console.warn("Alınacaklar kategorileri kaydedilemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 function loadShoppingCategoriesFromStorage() {
@@ -3170,6 +3210,30 @@ function bindEvents() {
       e.currentTarget.hidden = true;
     }
   });
+
+  // --- ☁️ BULUT SENKRONİZASYON (FİRESTORE) MODAL OLAYLARI ---
+  document.querySelectorAll("[data-open-sync-modal]").forEach((btn) => {
+    btn.addEventListener("click", openCloudSyncModal);
+  });
+
+  document.getElementById("close-sync-modal-btn")?.addEventListener("click", closeCloudSyncModal);
+  document.getElementById("cancel-sync-modal-btn")?.addEventListener("click", closeCloudSyncModal);
+  document.getElementById("cloud-sync-modal-backdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "cloud-sync-modal-backdrop") closeCloudSyncModal();
+  });
+
+  document.getElementById("reset-sync-room-btn")?.addEventListener("click", () => {
+    const input = document.getElementById("sync-room-code-input");
+    if (input) input.value = DEFAULT_SYNC_ROOM_CODE;
+    changeSyncRoomCode(DEFAULT_SYNC_ROOM_CODE);
+  });
+
+  document.getElementById("cloud-sync-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("sync-room-code-input");
+    const rawCode = (input?.value || "").trim();
+    changeSyncRoomCode(rawCode || DEFAULT_SYNC_ROOM_CODE);
+  });
 }
 
 /**
@@ -3192,6 +3256,7 @@ function setUserGeminiApiKey(key) {
     console.warn("API anahtarı kaydedilemedi:", err);
   }
   updateApiKeyIndicators();
+  scheduleCloudSync();
 }
 
 function clearUserGeminiApiKey() {
@@ -3201,6 +3266,7 @@ function clearUserGeminiApiKey() {
     console.warn("API anahtarı silinemedi:", err);
   }
   updateApiKeyIndicators();
+  scheduleCloudSync();
 }
 
 function updateApiKeyIndicators() {
@@ -3232,6 +3298,7 @@ function setUserTavilyApiKey(key) {
   } catch (err) {
     console.warn("Tavily API anahtarı kaydedilemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 function clearUserTavilyApiKey() {
@@ -3240,6 +3307,7 @@ function clearUserTavilyApiKey() {
   } catch (err) {
     console.warn("Tavily API anahtarı silinemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 function syncWebSearchToggleUI() {
@@ -3329,6 +3397,7 @@ function saveAssistantChatToStorage() {
   } catch (err) {
     console.warn("Sohbet geçmişi kaydedilemedi:", err);
   }
+  scheduleCloudSync();
 }
 
 function scrollAssistantChatToBottom() {
@@ -4043,6 +4112,351 @@ async function handleAssistantCommandSubmit(rawText, source = "quick") {
 }
 
 /**
+ * ============================================================
+ * ☁️ FIREBASE FIRESTORE GERÇEK ZAMANLI BULUT SENKRONİZASYONU
+ * ============================================================
+ */
+function sanitizeSyncRoomCode(rawCode) {
+  const cleaned = String(rawCode || "")
+    .trim()
+    .toLocaleLowerCase("tr-TR")
+    .replace(/[^a-z0-9çğıöşü_-]+/gi, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+  return cleaned || DEFAULT_SYNC_ROOM_CODE;
+}
+
+function getActiveSyncRoomCode() {
+  try {
+    const saved = localStorage.getItem(SYNC_ROOM_STORAGE_KEY);
+    return sanitizeSyncRoomCode(saved || DEFAULT_SYNC_ROOM_CODE);
+  } catch (_e) {
+    return DEFAULT_SYNC_ROOM_CODE;
+  }
+}
+
+function setActiveSyncRoomCode(code) {
+  const sanitized = sanitizeSyncRoomCode(code);
+  try {
+    localStorage.setItem(SYNC_ROOM_STORAGE_KEY, sanitized);
+  } catch (err) {
+    console.warn("Senkron oda kodu kaydedilemedi:", err);
+  }
+  return sanitized;
+}
+
+function updateCloudSyncUI(status, customText = "") {
+  // status: "online" | "syncing" | "offline"
+  const roomCode = getActiveSyncRoomCode();
+
+  document.querySelectorAll("[data-sync-status-dot]").forEach((dot) => {
+    dot.classList.remove("is-online", "is-syncing", "is-offline");
+    dot.classList.add(
+      status === "online" ? "is-online" : status === "syncing" ? "is-syncing" : "is-offline"
+    );
+  });
+
+  document.querySelectorAll("[data-sync-room-label]").forEach((el) => {
+    el.textContent = `Oda: ${roomCode}`;
+  });
+
+  document.querySelectorAll("[data-sync-status-label]").forEach((el) => {
+    if (status === "online") el.textContent = "☁️ Bulut Bağlı";
+    else if (status === "syncing") el.textContent = "☁️ Eşitleniyor...";
+    else el.textContent = "☁️ Çevrimdışı Mod";
+  });
+
+  const modalStatusEl = document.getElementById("sync-modal-status-text");
+  if (modalStatusEl) {
+    if (customText) {
+      modalStatusEl.textContent = customText;
+    } else if (status === "online") {
+      modalStatusEl.textContent = `Canlı bağlı • Aktif oda: "${roomCode}"`;
+    } else if (status === "syncing") {
+      modalStatusEl.textContent = `"${roomCode}" odası eşitleniyor...`;
+    } else {
+      modalStatusEl.textContent = `Çevrimdışı (localStorage aktif) • Oda: "${roomCode}"`;
+    }
+  }
+}
+
+function showSyncModalBanner(message, isWarn = false) {
+  const banner = document.getElementById("sync-modal-banner");
+  if (!banner) return;
+  banner.textContent = message;
+  banner.classList.toggle("is-warn", Boolean(isWarn));
+  banner.hidden = false;
+}
+
+function openCloudSyncModal() {
+  const backdrop = document.getElementById("cloud-sync-modal-backdrop");
+  const input = document.getElementById("sync-room-code-input");
+  const banner = document.getElementById("sync-modal-banner");
+  if (!backdrop) return;
+
+  if (input) {
+    input.value = getActiveSyncRoomCode();
+  }
+  if (banner) {
+    banner.hidden = true;
+  }
+
+  updateCloudSyncUI(db && navigator.onLine !== false ? "online" : "offline");
+  backdrop.hidden = false;
+  setTimeout(() => input?.focus(), 60);
+}
+
+function closeCloudSyncModal() {
+  const backdrop = document.getElementById("cloud-sync-modal-backdrop");
+  if (backdrop) backdrop.hidden = true;
+}
+
+function buildCoreCloudDataObject() {
+  return {
+    tasks: Array.isArray(state.tasks) ? state.tasks : [],
+    notes: Array.isArray(state.notes) ? state.notes : [],
+    tasteItems: Array.isArray(state.tasteItems) ? state.tasteItems : [],
+    wishlistItems: Array.isArray(state.wishlistItems) ? state.wishlistItems : [],
+    shoppingCategories: getShoppingCategories(),
+    assistantMessages: Array.isArray(state.assistantMessages)
+      ? state.assistantMessages.slice(-60)
+      : [],
+    groqApiKey: getUserGeminiApiKey(),
+    tavilyApiKey: getUserTavilyApiKey()
+  };
+}
+
+function computeCloudPayloadHash(coreData) {
+  try {
+    return JSON.stringify(coreData);
+  } catch (_e) {
+    return "";
+  }
+}
+
+function pushLocalStateToCloud(roomCodeOverride = null) {
+  if (!db || isApplyingRemoteSnapshot || isInitializingLocalStorage) return;
+
+  const roomCode = sanitizeSyncRoomCode(roomCodeOverride || getActiveSyncRoomCode());
+  const coreData = buildCoreCloudDataObject();
+  const currentHash = computeCloudPayloadHash(coreData);
+
+  if (currentHash && currentHash === lastSyncedDataHash) {
+    return;
+  }
+
+  lastSyncedDataHash = currentHash;
+  updateCloudSyncUI("syncing");
+
+  const payload = {
+    ...coreData,
+    updatedAt: Date.now(),
+    updatedBy: CLOUD_CLIENT_ID
+  };
+
+  db.collection("workspaces")
+    .doc(roomCode)
+    .set(payload, { merge: true })
+    .then(() => {
+      updateCloudSyncUI("online");
+    })
+    .catch((err) => {
+      console.warn("Firestore yazma hatası (çevrimdışı devam ediliyor):", err);
+      updateCloudSyncUI("offline");
+    });
+}
+
+function scheduleCloudSync() {
+  if (!db || isApplyingRemoteSnapshot || isInitializingLocalStorage) return;
+
+  if (cloudSyncDebounceTimer) {
+    clearTimeout(cloudSyncDebounceTimer);
+  }
+  cloudSyncDebounceTimer = setTimeout(() => {
+    cloudSyncDebounceTimer = null;
+    pushLocalStateToCloud();
+  }, 250);
+}
+
+function applyRemoteCloudData(remoteDoc) {
+  if (!remoteDoc || typeof remoteDoc !== "object") return;
+
+  const normalizedCore = {
+    tasks: Array.isArray(remoteDoc.tasks) ? remoteDoc.tasks : state.tasks,
+    notes: Array.isArray(remoteDoc.notes) ? remoteDoc.notes : state.notes,
+    tasteItems: Array.isArray(remoteDoc.tasteItems) ? remoteDoc.tasteItems : state.tasteItems,
+    wishlistItems: Array.isArray(remoteDoc.wishlistItems)
+      ? remoteDoc.wishlistItems
+      : state.wishlistItems,
+    shoppingCategories:
+      Array.isArray(remoteDoc.shoppingCategories) && remoteDoc.shoppingCategories.length > 0
+        ? remoteDoc.shoppingCategories
+        : getShoppingCategories(),
+    assistantMessages:
+      Array.isArray(remoteDoc.assistantMessages) && remoteDoc.assistantMessages.length > 0
+        ? remoteDoc.assistantMessages.slice(-60)
+        : state.assistantMessages,
+    groqApiKey:
+      typeof remoteDoc.groqApiKey === "string"
+        ? remoteDoc.groqApiKey.trim()
+        : getUserGeminiApiKey(),
+    tavilyApiKey:
+      typeof remoteDoc.tavilyApiKey === "string"
+        ? remoteDoc.tavilyApiKey.trim()
+        : getUserTavilyApiKey()
+  };
+
+  const remoteHash = computeCloudPayloadHash(normalizedCore);
+  if (remoteHash && remoteHash === lastSyncedDataHash) {
+    return;
+  }
+
+  isApplyingRemoteSnapshot = true;
+  try {
+    state.tasks = normalizedCore.tasks;
+    state.notes = normalizedCore.notes;
+    state.tasteItems = normalizedCore.tasteItems;
+    state.wishlistItems = normalizedCore.wishlistItems;
+    state.shoppingCategories = normalizedCore.shoppingCategories;
+    state.assistantMessages = normalizedCore.assistantMessages;
+
+    // Yerel localStorage'ı güncelle (isApplyingRemoteSnapshot açık olduğu için tekrar yazmaz)
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks));
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(state.notes));
+      localStorage.setItem(TASTE_STORAGE_KEY, JSON.stringify(state.tasteItems));
+      localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state.wishlistItems));
+      localStorage.setItem(
+        SHOPPING_CATEGORIES_STORAGE_KEY,
+        JSON.stringify(state.shoppingCategories)
+      );
+      localStorage.setItem(
+        ASSISTANT_CHAT_STORAGE_KEY,
+        JSON.stringify(state.assistantMessages)
+      );
+
+      if (normalizedCore.groqApiKey) {
+        localStorage.setItem(GEMINI_USER_API_KEY_STORAGE, normalizedCore.groqApiKey);
+      } else if (typeof remoteDoc.groqApiKey === "string") {
+        localStorage.removeItem(GEMINI_USER_API_KEY_STORAGE);
+      }
+
+      if (normalizedCore.tavilyApiKey) {
+        localStorage.setItem(TAVILY_USER_API_KEY_STORAGE, normalizedCore.tavilyApiKey);
+      } else if (typeof remoteDoc.tavilyApiKey === "string") {
+        localStorage.removeItem(TAVILY_USER_API_KEY_STORAGE);
+      }
+    } catch (storageErr) {
+      console.warn("Uzak veri localStorage'a yazılırken hata:", storageErr);
+    }
+
+    lastSyncedDataHash = remoteHash;
+
+    // Tüm arayüzü sayfa yenilemeden anında güncelle
+    updateApiKeyIndicators();
+    renderCalendar();
+    renderTasksList();
+    renderNotesList();
+    renderTasteSection();
+    renderWishlistSection();
+    renderAssistantChat();
+    updateSummaryCounters();
+  } finally {
+    isApplyingRemoteSnapshot = false;
+  }
+}
+
+function startCloudSyncListener(roomCodeOverride = null) {
+  const roomCode = sanitizeSyncRoomCode(roomCodeOverride || getActiveSyncRoomCode());
+
+  if (typeof cloudUnsubscribe === "function") {
+    try {
+      cloudUnsubscribe();
+    } catch (_e) {
+      // ignore
+    }
+    cloudUnsubscribe = null;
+  }
+
+  if (!db) {
+    updateCloudSyncUI("offline", "Firebase SDK yüklenemedi — çevrimdışı localStorage aktif.");
+    return;
+  }
+
+  updateCloudSyncUI("syncing");
+
+  try {
+    cloudUnsubscribe = db
+      .collection("workspaces")
+      .doc(roomCode)
+      .onSnapshot(
+        (doc) => {
+          if (!doc.exists) {
+            // Bu oda Firestore'da henüz yoksa mevcut yerel veriyi ilk kez buluta yaz
+            lastSyncedDataHash = "";
+            pushLocalStateToCloud(roomCode);
+            updateCloudSyncUI("online");
+            return;
+          }
+
+          const remoteData = doc.data();
+          // Kendi cihazımızın henüz sunucuya ulaşmamış yerel yankısını atla
+          if (
+            doc.metadata &&
+            doc.metadata.hasPendingWrites &&
+            remoteData &&
+            remoteData.updatedBy === CLOUD_CLIENT_ID
+          ) {
+            updateCloudSyncUI("syncing");
+            return;
+          }
+
+          applyRemoteCloudData(remoteData);
+          updateCloudSyncUI(
+            doc.metadata && doc.metadata.fromCache && navigator.onLine === false
+              ? "offline"
+              : "online"
+          );
+        },
+        (err) => {
+          console.warn("Firestore onSnapshot bağlantı hatası (çevrimdışı devam ediliyor):", err);
+          updateCloudSyncUI("offline");
+        }
+      );
+  } catch (err) {
+    console.warn("Firestore dinleyicisi başlatılamadı:", err);
+    updateCloudSyncUI("offline");
+  }
+}
+
+function changeSyncRoomCode(rawCode) {
+  const newRoom = setActiveSyncRoomCode(rawCode);
+  const input = document.getElementById("sync-room-code-input");
+  if (input) input.value = newRoom;
+
+  lastSyncedDataHash = "";
+  startCloudSyncListener(newRoom);
+  showSyncModalBanner(`"${newRoom}" odasına bağlanıldı. Tüm cihazlar bu kodla canlı eşitlenir.`, false);
+}
+
+function initCloudSync() {
+  const roomCode = getActiveSyncRoomCode();
+  updateCloudSyncUI(db && navigator.onLine !== false ? "syncing" : "offline");
+
+  window.addEventListener("online", () => {
+    updateCloudSyncUI("syncing");
+    pushLocalStateToCloud();
+    startCloudSyncListener();
+  });
+
+  window.addEventListener("offline", () => {
+    updateCloudSyncUI("offline");
+  });
+
+  startCloudSyncListener(roomCode);
+}
+
+/**
  * PWA Service Worker Kaydı
  */
 function registerPWA() {
@@ -4058,12 +4472,17 @@ function registerPWA() {
 // Başlangıç
 document.addEventListener("DOMContentLoaded", () => {
   renderCurrentDates();
-  loadTasksFromStorage();
-  loadNotesFromStorage();
-  loadTasteFromStorage();
-  loadShoppingCategoriesFromStorage();
-  loadWishlistFromStorage();
-  loadAssistantChatFromStorage();
+  isInitializingLocalStorage = true;
+  try {
+    loadTasksFromStorage();
+    loadNotesFromStorage();
+    loadTasteFromStorage();
+    loadShoppingCategoriesFromStorage();
+    loadWishlistFromStorage();
+    loadAssistantChatFromStorage();
+  } finally {
+    isInitializingLocalStorage = false;
+  }
   updateApiKeyIndicators();
   renderBriefingAndHeaderMeta();
   renderCalendar();
@@ -4075,6 +4494,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFeedTabs();
   loadLiveAgentData();
   bindEvents();
+  initCloudSync();
   refreshIcons();
   registerPWA();
 });
