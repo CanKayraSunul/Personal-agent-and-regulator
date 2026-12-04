@@ -45,6 +45,12 @@
             <span>Planlayıcı</span>
             <span class="nav-count" id="nav-count-planner">0</span>
           </button>
+          <button type="button" class="win11-nav-btn" data-tab="assistant">
+            <span class="accent-bar"></span>
+            <i data-lucide="bot"></i>
+            <span>🤖 AI Asistan</span>
+            <span class="nav-badge-dot"></span>
+          </button>
           <button type="button" class="win11-nav-btn" data-tab="tech">
             <span class="accent-bar"></span>
             <i data-lucide="cpu"></i>
@@ -174,6 +180,107 @@
              SEKME 1: PLANLAYICI (Anımsatıcılar + Takvim)
              ========================================== -->
         <section id="view-planner" class="tab-panel active">
+          <!-- AÇILIŞ EKRANI HIZLI AI KOMUT KARTI (Takvim & Planlayıcının Hemen Üstünde/Yanında) -->
+          <div class="quick-assistant-card glass-panel" id="quick-assistant-card">
+            <div class="quick-assistant-header">
+              <div class="quick-assistant-title-wrap">
+                <div class="quick-assistant-avatar">
+                  <i data-lucide="bot"></i>
+                </div>
+                <div>
+                  <h2 class="quick-assistant-title">🤖 Asistana Talimat Ver</h2>
+                  <p class="quick-assistant-sub">
+                    Doğal dille görev/rutin, not, film/yemek puanı veya alınacak ürün ekleyin
+                  </p>
+                </div>
+              </div>
+
+              <div class="quick-assistant-actions">
+                <button
+                  type="button"
+                  class="btn-api-key-trigger"
+                  data-open-api-modal="true"
+                  title="Gemini API Anahtarı Ayarları"
+                >
+                  <span class="api-key-dot" data-api-key-dot></span>
+                  <span>⚙️ API Anahtarı</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-goto-chat"
+                  id="goto-full-chat-btn"
+                  title="Tam ekran AI Asistan sohbet sekmesine git"
+                >
+                  <span>Tam Sohbete Git</span>
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <form id="quick-assistant-form" class="quick-assistant-form" autocomplete="off">
+              <div class="quick-assistant-input-wrap">
+                <i data-lucide="sparkles" class="quick-input-icon"></i>
+                <input
+                  type="text"
+                  id="quick-assistant-input"
+                  class="quick-assistant-input"
+                  placeholder="Örn: Yarın 09:00'a Omega-3 ekle her gün tekrarlasın ve alınacaklara Type-C kablo 450 TL ekle..."
+                  maxlength="500"
+                  required
+                />
+              </div>
+              <div class="assistant-form-controls">
+                <button
+                  type="button"
+                  class="btn-web-search-toggle"
+                  data-web-search-toggle="true"
+                  aria-pressed="false"
+                  title="Canlı web aramasını aç / kapat (Tavily API)"
+                >
+                  <span>🌐 Web'de Ara</span>
+                </button>
+                <button type="submit" class="btn-quick-send" id="quick-assistant-submit-btn">
+                  <i data-lucide="send"></i>
+                  <span>Gönder</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="quick-assistant-examples" aria-label="Örnek Komutlar">
+              <button
+                type="button"
+                class="example-prompt-chip"
+                data-example-prompt="Yarın 09:00'a Omega-3 ekle, her gün tekrarlasın"
+              >
+                + Yarın 09:00 Her Gün Omega-3
+              </button>
+              <button
+                type="button"
+                class="example-prompt-chip"
+                data-example-prompt="Alınacaklar teknoloji kısmına Type-C kablo ekle 450 TL"
+              >
+                + Teknoloji: Type-C Kablo 450 TL
+              </button>
+              <button
+                type="button"
+                class="example-prompt-chip"
+                data-example-prompt="Notlarıma sunum provası yapılacak yaz"
+              >
+                + Not: Sunum provası yapılacak
+              </button>
+              <button
+                type="button"
+                class="example-prompt-chip"
+                data-example-prompt="Yemek listesine Ranchero 92 puan ekle"
+              >
+                + Yemek: Ranchero 92/100
+              </button>
+            </div>
+
+            <!-- Anlık Geri Bildirim / Son Yanıt Özeti -->
+            <div id="quick-assistant-feedback" class="quick-assistant-feedback" hidden></div>
+          </div>
+
           <!-- iOS Anımsatıcılar / Fluent Bento 4'lü Özet Kartları (Mobilde 2x2, PC'de 4x1) -->
           <div class="summary-bento-grid" role="tablist" aria-label="Planlayıcı Özet Filtreleri">
             <button type="button" class="summary-card active" data-summary-filter="today">
@@ -601,28 +708,19 @@
           <!-- Üst Özet Bandı (Kategorilere Göre Kalan Ürün ve Toplam Tahmini Tutar ₺) -->
           <div class="wishlist-summary-band" id="wishlist-summary-band"></div>
 
-          <!-- Kategori Filtre Sekmeleri -->
+          <!-- Kategori Filtre Sekmeleri ve + Kategori Ekle -->
           <div class="wishlist-toolbar glass-panel">
-            <div class="note-filter-pills" id="wishlist-category-tabs" role="tablist" aria-label="Alınacaklar Kategorileri">
-              <button type="button" class="ios-cat-pill active" data-wish-cat="Tümü">
-                <i data-lucide="layout-grid"></i>
-                <span>Tüm Kategoriler</span>
-              </button>
-              <button type="button" class="ios-cat-pill" data-wish-cat="Ev">
-                <i data-lucide="home"></i>
-                <span>Ev</span>
-              </button>
-              <button type="button" class="ios-cat-pill" data-wish-cat="Teknoloji">
-                <i data-lucide="laptop"></i>
-                <span>Teknoloji</span>
-              </button>
-              <button type="button" class="ios-cat-pill" data-wish-cat="Hobi">
-                <i data-lucide="palette"></i>
-                <span>Hobi</span>
-              </button>
-              <button type="button" class="ios-cat-pill" data-wish-cat="Keyfi">
-                <i data-lucide="sparkles"></i>
-                <span>Keyfi</span>
+            <div class="wishlist-toolbar-left">
+              <div class="note-filter-pills" id="wishlist-category-tabs" role="tablist" aria-label="Alınacaklar Kategorileri"></div>
+              <button
+                type="button"
+                class="btn-add-wish-cat"
+                id="toggle-add-wish-cat-btn"
+                aria-expanded="false"
+                aria-controls="add-wish-cat-panel"
+              >
+                <i data-lucide="plus"></i>
+                <span>Kategori Ekle</span>
               </button>
             </div>
 
@@ -631,8 +729,185 @@
             </div>
           </div>
 
-          <!-- 4 Kategori Sütunu / Kartı (Ev, Teknoloji, Hobi, Keyfi) -->
+          <!-- Inline Yeni Kategori Ekleme Paneli -->
+          <form id="add-wish-cat-panel" class="add-wish-cat-panel glass-panel" autocomplete="off" hidden>
+            <div class="add-wish-cat-fields">
+              <input
+                type="text"
+                id="new-wish-cat-emoji"
+                class="fluent-input wish-cat-emoji-input"
+                placeholder="🏷️"
+                maxlength="4"
+                aria-label="Opsiyonel emoji"
+                title="Opsiyonel Emoji (Örn: 👕, ⌚, 🍳)"
+              />
+              <input
+                type="text"
+                id="new-wish-cat-name"
+                class="fluent-input wish-cat-name-input"
+                placeholder="Yeni kategori adı (Örn: Giyim, Saat, Mutfak)..."
+                maxlength="32"
+                required
+              />
+            </div>
+            <div class="add-wish-cat-actions">
+              <button type="button" class="btn-dialog-secondary btn-compact" id="cancel-add-wish-cat-btn">
+                Vazgeç
+              </button>
+              <button type="submit" class="btn-dialog-primary btn-compact">
+                <i data-lucide="plus"></i>
+                <span>Ekle</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Hızlı Yeni Ürün Ekleme Formu (Dinamik Kategori Dropdown'lı) -->
+          <form id="wishlist-add-item-form" class="wishlist-add-item-card glass-panel" autocomplete="off">
+            <div class="wishlist-add-item-header">
+              <i data-lucide="shopping-bag"></i>
+              <span>Yeni Ürün Ekle</span>
+            </div>
+            <div class="wishlist-add-item-grid">
+              <input
+                type="text"
+                id="wishlist-new-item-name"
+                class="fluent-input"
+                placeholder="Ürün adı (Örn: Siyah Kazak, Type-C Kablo)..."
+                maxlength="120"
+                required
+              />
+              <select
+                id="wishlist-new-item-category"
+                class="fluent-input"
+                aria-label="Ürün Kategorisi"
+                required
+              ></select>
+              <div class="wish-price-box wish-form-price-box">
+                <input
+                  type="number"
+                  id="wishlist-new-item-price"
+                  class="wish-price-input"
+                  min="0"
+                  step="1"
+                  placeholder="Tahmini Fiyat"
+                  aria-label="Tahmini fiyat"
+                />
+                <span class="wish-currency">₺</span>
+              </div>
+              <input
+                type="text"
+                id="wishlist-new-item-note"
+                class="fluent-input"
+                placeholder="Not veya link (isteğe bağlı)"
+                maxlength="160"
+              />
+              <button type="submit" class="btn-dialog-primary wishlist-add-submit-btn">
+                <i data-lucide="plus"></i>
+                <span>Ekle</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Kategori Sütunları / Kartları (Dinamik) -->
           <div class="wishlist-categories-grid" id="wishlist-categories-grid"></div>
+        </section>
+
+        <!-- ==========================================
+             SEKME 8: 🤖 AI KOMUT ASİSTANI (Tam Sohbet Arayüzü)
+             ========================================== -->
+        <section id="view-assistant" class="tab-panel" hidden>
+          <div class="assistant-chat-shell glass-panel">
+            <!-- Sohbet Üst Başlık ve Kontroller -->
+            <div class="assistant-chat-header">
+              <div class="assistant-chat-brand">
+                <div class="quick-assistant-avatar avatar-lg">
+                  <i data-lucide="bot"></i>
+                </div>
+                <div>
+                  <h2 class="assistant-chat-title">🤖 AI Komut Asistanı</h2>
+                  <p class="assistant-chat-subtitle">
+                    Planlayıcı, Notlarım, Film &amp; Yemek (/100) ve Alınacaklar listelerinizi tek mesajla yönetin
+                  </p>
+                </div>
+              </div>
+
+              <div class="assistant-chat-toolbar">
+                <button
+                  type="button"
+                  class="btn-api-key-trigger"
+                  data-open-api-modal="true"
+                  title="Gemini API Anahtarı Ayarları"
+                >
+                  <span class="api-key-dot" data-api-key-dot></span>
+                  <span>⚙️ API Anahtarı</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-clear-chat"
+                  id="clear-assistant-chat-btn"
+                  title="Sohbet geçmişini temizle"
+                >
+                  <i data-lucide="trash-2"></i>
+                  <span>Geçmişi Temizle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Mesaj Geçmişi Akışı -->
+            <div id="assistant-chat-messages" class="assistant-chat-messages" aria-live="polite"></div>
+
+            <!-- Hazır Komut Önerileri -->
+            <div class="assistant-chat-suggestions">
+              <button
+                type="button"
+                class="example-prompt-chip"
+                data-chat-prompt="Pazartesi, Çarşamba ve Cuma 18:30'a Spor antrenmanı ekle, sürekli tekrarlasın"
+              >
+                Pzt/Çar/Cum 18:30 Spor rutini
+              </button>
+              <button
+                type="button"
+                class="example-prompt-chip"
+                data-chat-prompt="Alınacaklar ev kısmına kahve filtresi 180 TL ekle ve yarın 08:30'a D vitamini ekle"
+              >
+                Çoklu komut: Alınacak + Görev
+              </button>
+              <button
+                type="button"
+                class="example-prompt-chip"
+                data-chat-prompt="Film listesine Dune: Part Two 94 puan ekle, not olarak IMAX görsel şölen yaz"
+              >
+                Film puanı: Dune 2 (94/100)
+              </button>
+            </div>
+
+            <!-- Alt Mesaj Yazma Kutusu -->
+            <form id="full-assistant-form" class="assistant-chat-composer" autocomplete="off">
+              <textarea
+                id="full-assistant-input"
+                class="assistant-chat-textarea"
+                rows="2"
+                placeholder="Asistana talimat yazın... (Enter ile gönder, Shift+Enter ile alt satır)"
+                maxlength="800"
+                required
+              ></textarea>
+              <div class="assistant-composer-actions">
+                <button
+                  type="button"
+                  class="btn-web-search-toggle"
+                  data-web-search-toggle="true"
+                  aria-pressed="false"
+                  title="Canlı web aramasını aç / kapat (Tavily API)"
+                >
+                  <span>🌐 Web'de Ara</span>
+                </button>
+                <button type="submit" class="btn-chat-send" id="full-assistant-submit-btn">
+                  <i data-lucide="send"></i>
+                  <span>Gönder</span>
+                </button>
+              </div>
+            </form>
+          </div>
         </section>
       </main>
     </div>
@@ -643,6 +918,10 @@
     <button type="button" class="dock-item active" data-tab="planner">
       <i data-lucide="calendar-check-2"></i>
       <span>Planlayıcı</span>
+    </button>
+    <button type="button" class="dock-item" data-tab="assistant">
+      <i data-lucide="bot"></i>
+      <span>Asistan</span>
     </button>
     <button type="button" class="dock-item" data-tab="tech">
       <i data-lucide="cpu"></i>
@@ -802,6 +1081,99 @@
             <i data-lucide="check"></i>
             <span>Planlayıcıya Kaydet</span>
           </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GÜVENLİ GROQ API ANAHTARI AYAR MODALI -->
+  <div class="modal-backdrop" id="api-key-modal-backdrop" hidden>
+    <div class="task-dialog api-key-dialog" role="dialog" aria-modal="true" aria-labelledby="api-dialog-title">
+      <div class="bottom-sheet-handle" aria-hidden="true"></div>
+
+      <div class="dialog-header">
+        <div>
+          <h3 id="api-dialog-title" class="dialog-title">⚙️ Groq API Anahtarı Ayarı</h3>
+          <p class="dialog-subtitle">
+            Anahtarınız yalnızca kendi tarayıcınızda (<code>localStorage</code>) saklanır, hiçbir sunucuya gönderilmez.
+          </p>
+        </div>
+        <button type="button" class="dialog-close-btn" id="close-api-modal-btn" aria-label="Kapat">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="api-key-form" autocomplete="off">
+        <div class="form-field">
+          <label for="gemini-api-key-input" class="form-label">Groq API Anahtarı (gsk_...)</label>
+          <div class="api-key-input-row">
+            <input
+              type="password"
+              id="gemini-api-key-input"
+              class="fluent-input"
+              placeholder="gsk_..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              class="btn-toggle-key-vis"
+              id="toggle-api-key-visibility"
+              title="Anahtarı Göster / Gizle"
+              aria-label="Anahtarı Göster / Gizle"
+            >
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <p class="api-key-helper-text">
+            Ücretsiz Groq API anahtarınızı
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq Console</a>
+            üzerinden alabilirsiniz.
+          </p>
+        </div>
+
+        <div class="form-field">
+          <label for="tavily-api-key-input" class="form-label">Tavily Web Arama Anahtarı (tvly-...) — Opsiyonel</label>
+          <div class="api-key-input-row">
+            <input
+              type="password"
+              id="tavily-api-key-input"
+              class="fluent-input"
+              placeholder="tvly-..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              class="btn-toggle-key-vis"
+              id="toggle-tavily-key-visibility"
+              title="Tavily Anahtarını Göster / Gizle"
+              aria-label="Tavily Anahtarını Göster / Gizle"
+            >
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <p class="api-key-helper-text">
+            "🌐 Web'de Ara" açıkken canlı internet araması için
+            <a href="https://app.tavily.com/home" target="_blank" rel="noopener noreferrer">Tavily</a>
+            üzerinden ücretsiz anahtar alabilirsiniz.
+          </p>
+        </div>
+
+        <div id="api-key-status-banner" class="api-key-status-banner" hidden></div>
+
+        <div class="dialog-actions api-dialog-actions">
+          <button type="button" class="btn-clear-done" id="remove-api-key-btn">
+            <i data-lucide="trash-2"></i>
+            <span>Anahtarı Sil</span>
+          </button>
+          <div class="api-dialog-right-btns">
+            <button type="button" class="btn-dialog-secondary" id="cancel-api-modal-btn">Kapat</button>
+            <button type="submit" class="btn-dialog-primary">
+              <i data-lucide="save"></i>
+              <span>Kaydet</span>
+            </button>
+          </div>
         </div>
       </form>
     </div>

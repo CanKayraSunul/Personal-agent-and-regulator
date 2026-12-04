@@ -8,12 +8,32 @@ const STORAGE_KEY = "kisisel_ajan_fluent_tasks_v2";
 const NOTES_STORAGE_KEY = "kisisel_ajan_fluent_notes_v1";
 const TASTE_STORAGE_KEY = "kisisel_ajan_fluent_taste_v1";
 const WISHLIST_STORAGE_KEY = "kisisel_ajan_fluent_wishlist_v1";
+const SHOPPING_CATEGORIES_STORAGE_KEY = "shopping_categories";
+const GEMINI_USER_API_KEY_STORAGE = "gemini_user_api_key";
+const TAVILY_USER_API_KEY_STORAGE = "tavily_user_api_key";
+const ASSISTANT_CHAT_STORAGE_KEY = "kisisel_ajan_assistant_chat_v1";
+const GROQ_API_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+const TAVILY_API_ENDPOINT = "https://api.tavily.com/search";
+const ASSISTANT_GROQ_MODELS = [
+  "openai/gpt-oss-120b",
+  "qwen/qwen3.8-27b",
+  "llama-3.3-70b-versatile"
+];
 
-const WISHLIST_CATEGORIES = [
-  { key: "Ev", label: "Ev", icon: "home", color: "#0a84ff", bg: "rgba(10, 132, 255, 0.18)" },
-  { key: "Teknoloji", label: "Teknoloji", icon: "laptop", color: "#bf5af2", bg: "rgba(191, 90, 242, 0.18)" },
-  { key: "Hobi", label: "Hobi", icon: "palette", color: "#ff9f0a", bg: "rgba(255, 159, 10, 0.18)" },
-  { key: "Keyfi", label: "Keyfi", icon: "sparkles", color: "#30d158", bg: "rgba(48, 209, 88, 0.18)" }
+const DEFAULT_SHOPPING_CATEGORIES = [
+  { key: "Ev", label: "Ev", emoji: "🏠", icon: "home", color: "#0a84ff", bg: "rgba(10, 132, 255, 0.18)", isDefault: true },
+  { key: "Teknoloji", label: "Teknoloji", emoji: "💻", icon: "laptop", color: "#bf5af2", bg: "rgba(191, 90, 242, 0.18)", isDefault: true },
+  { key: "Hobi", label: "Hobi", emoji: "🎨", icon: "palette", color: "#ff9f0a", bg: "rgba(255, 159, 10, 0.18)", isDefault: true },
+  { key: "Keyfi", label: "Keyfi", emoji: "✨", icon: "sparkles", color: "#30d158", bg: "rgba(48, 209, 88, 0.18)", isDefault: true }
+];
+
+const CUSTOM_SHOPPING_CATEGORY_PALETTE = [
+  { color: "#64d2ff", bg: "rgba(100, 210, 255, 0.18)" },
+  { color: "#ff375f", bg: "rgba(255, 55, 95, 0.18)" },
+  { color: "#5e5ce6", bg: "rgba(94, 92, 230, 0.2)" },
+  { color: "#ffd60a", bg: "rgba(255, 214, 10, 0.18)" },
+  { color: "#30b0c7", bg: "rgba(48, 176, 199, 0.18)" },
+  { color: "#ff9f0a", bg: "rgba(255, 159, 10, 0.18)" }
 ];
 
 // Kategori Renk Paleti (iOS 18 & Windows 11 System Colors)
@@ -277,7 +297,11 @@ const state = {
   tasteSortBy: "score_desc", // 'score_desc' | 'newest'
   tasteSearchQuery: "",
   wishlistItems: [],
-  wishlistCategoryFilter: "Tümü", // 'Tümü' | 'Ev' | 'Teknoloji' | 'Hobi' | 'Keyfi'
+  shoppingCategories: [],
+  wishlistCategoryFilter: "Tümü", // 'Tümü' | dinamik kategori key'i
+  assistantMessages: [],
+  assistantBusy: false,
+  assistantWebSearchEnabled: false,
   summaryFilter: "today", // 'today' | 'scheduled' | 'routines' | 'completed'
   categoryFilter: "Tümü",
   calendarMode: "monthly", // 'daily' | 'weekly' | 'monthly'
@@ -1265,6 +1289,7 @@ function switchTab(tabName) {
 
   const titles = {
     planner: "Planlayıcı",
+    assistant: "🤖 AI Komut Asistanı",
     tech: "Tech & AI",
     turkey: "Türkiye Gündemi",
     opportunities: "Fırsat Radarı (İstanbul & Online)",
@@ -1282,6 +1307,7 @@ function switchTab(tabName) {
 
   const panels = {
     planner: document.getElementById("view-planner"),
+    assistant: document.getElementById("view-assistant"),
     tech: document.getElementById("view-tech"),
     turkey: document.getElementById("view-turkey"),
     opportunities: document.getElementById("view-opportunities"),
@@ -1296,6 +1322,13 @@ function switchTab(tabName) {
     panel.hidden = !isMatch;
     panel.classList.toggle("active", isMatch);
   });
+
+  if (tabName === "assistant") {
+    scrollAssistantChatToBottom();
+    setTimeout(() => {
+      document.getElementById("full-assistant-input")?.focus();
+    }, 60);
+  }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1844,6 +1877,239 @@ function formatTRY(amount) {
   }).format(num);
 }
 
+function getShoppingCategories() {
+  return Array.isArray(state.shoppingCategories) && state.shoppingCategories.length > 0
+    ? state.shoppingCategories
+    : DEFAULT_SHOPPING_CATEGORIES.map((c) => ({ ...c }));
+}
+
+function saveShoppingCategoriesToStorage() {
+  try {
+    localStorage.setItem(
+      SHOPPING_CATEGORIES_STORAGE_KEY,
+      JSON.stringify(getShoppingCategories())
+    );
+  } catch (err) {
+    console.warn("Alınacaklar kategorileri kaydedilemedi:", err);
+  }
+}
+
+function loadShoppingCategoriesFromStorage() {
+  try {
+    const raw = localStorage.getItem(SHOPPING_CATEGORIES_STORAGE_KEY);
+    if (!raw) {
+      state.shoppingCategories = DEFAULT_SHOPPING_CATEGORIES.map((c) => ({ ...c }));
+      saveShoppingCategoriesToStorage();
+      return;
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      state.shoppingCategories = DEFAULT_SHOPPING_CATEGORIES.map((c) => ({ ...c }));
+      saveShoppingCategoriesToStorage();
+      return;
+    }
+    // Varsayılan 4 kategorinin her zaman korunduğundan emin ol
+    const normalized = parsed
+      .filter((c) => c && (c.key || c.label))
+      .map((c, idx) => {
+        const key = String(c.key || c.label).trim();
+        const def = DEFAULT_SHOPPING_CATEGORIES.find(
+          (d) => d.key.toLocaleLowerCase("tr-TR") === key.toLocaleLowerCase("tr-TR")
+        );
+        if (def) {
+          return { ...def, emoji: c.emoji || def.emoji, isDefault: true };
+        }
+        const palette = CUSTOM_SHOPPING_CATEGORY_PALETTE[idx % CUSTOM_SHOPPING_CATEGORY_PALETTE.length];
+        return {
+          key,
+          label: String(c.label || key).trim(),
+          emoji: String(c.emoji || "🏷️").trim() || "🏷️",
+          icon: c.icon || "",
+          color: c.color || palette.color,
+          bg: c.bg || palette.bg,
+          isDefault: false
+        };
+      });
+
+    DEFAULT_SHOPPING_CATEGORIES.forEach((def) => {
+      const exists = normalized.some(
+        (c) => c.key.toLocaleLowerCase("tr-TR") === def.key.toLocaleLowerCase("tr-TR")
+      );
+      if (!exists) {
+        normalized.unshift({ ...def });
+      }
+    });
+
+    state.shoppingCategories = normalized;
+    saveShoppingCategoriesToStorage();
+  } catch (err) {
+    console.warn("Alınacaklar kategorileri yüklenemedi:", err);
+    state.shoppingCategories = DEFAULT_SHOPPING_CATEGORIES.map((c) => ({ ...c }));
+  }
+}
+
+function findShoppingCategoryByName(rawName) {
+  const clean = String(rawName || "").trim();
+  if (!clean) return null;
+  const low = clean.toLocaleLowerCase("tr-TR");
+  return (
+    getShoppingCategories().find(
+      (c) =>
+        c.key.toLocaleLowerCase("tr-TR") === low ||
+        c.label.toLocaleLowerCase("tr-TR") === low
+    ) || null
+  );
+}
+
+function formatCategoryTitleCase(rawName) {
+  const clean = String(rawName || "").trim().replace(/\s+/g, " ");
+  if (!clean) return "";
+  return clean.charAt(0).toLocaleUpperCase("tr-TR") + clean.slice(1);
+}
+
+function addShoppingCategory(rawName, rawEmoji = "") {
+  const formattedName = formatCategoryTitleCase(rawName);
+  if (!formattedName) return { category: null, created: false };
+
+  const existing = findShoppingCategoryByName(formattedName);
+  if (existing) {
+    return { category: existing, created: false };
+  }
+
+  const customCount = getShoppingCategories().filter((c) => !c.isDefault).length;
+  const palette = CUSTOM_SHOPPING_CATEGORY_PALETTE[customCount % CUSTOM_SHOPPING_CATEGORY_PALETTE.length];
+  const emoji = String(rawEmoji || "").trim() || "🏷️";
+
+  const newCat = {
+    key: formattedName,
+    label: formattedName,
+    emoji,
+    icon: "",
+    color: palette.color,
+    bg: palette.bg,
+    isDefault: false
+  };
+
+  state.shoppingCategories = [...getShoppingCategories(), newCat];
+  saveShoppingCategoriesToStorage();
+  return { category: newCat, created: true };
+}
+
+function deleteShoppingCategory(catKey) {
+  const target = getShoppingCategories().find((c) => c.key === catKey);
+  if (!target || target.isDefault) return false;
+
+  const fallbackCat =
+    getShoppingCategories().find((c) => c.isDefault && c.key !== catKey)?.key || "Ev";
+
+  // Silinen kategorideki ürünleri kaybetme, varsayılan kategoriye taşı
+  let itemsMoved = false;
+  state.wishlistItems = state.wishlistItems.map((item) => {
+    if (item.category === catKey) {
+      itemsMoved = true;
+      return { ...item, category: fallbackCat };
+    }
+    return item;
+  });
+
+  state.shoppingCategories = getShoppingCategories().filter((c) => c.key !== catKey);
+  saveShoppingCategoriesToStorage();
+  if (itemsMoved) {
+    saveWishlistToStorage();
+  }
+
+  if (state.wishlistCategoryFilter === catKey) {
+    state.wishlistCategoryFilter = "Tümü";
+  }
+
+  renderWishlistSection();
+  return true;
+}
+
+function renderWishlistCategoryIconHTML(cat) {
+  if (!cat.isDefault && cat.emoji) {
+    return `<span class="wish-cat-emoji" aria-hidden="true">${escapeHTML(cat.emoji)}</span>`;
+  }
+  if (cat.icon) {
+    return `<i data-lucide="${escapeHTML(cat.icon)}"></i>`;
+  }
+  return `<span class="wish-cat-emoji" aria-hidden="true">${escapeHTML(cat.emoji || "🏷️")}</span>`;
+}
+
+function renderWishlistCategoryTabs() {
+  const tabsEl = document.getElementById("wishlist-category-tabs");
+  if (!tabsEl) return;
+
+  const categories = getShoppingCategories();
+  const activeFilter = state.wishlistCategoryFilter || "Tümü";
+
+  const allPillHTML = `
+    <button type="button" class="ios-cat-pill ${activeFilter === "Tümü" ? "active" : ""}" data-wish-cat="Tümü">
+      <i data-lucide="layout-grid"></i>
+      <span>Tüm Kategoriler</span>
+    </button>
+  `;
+
+  const catPillsHTML = categories
+    .map((cat) => {
+      const isActive = activeFilter === cat.key;
+      const iconHTML = renderWishlistCategoryIconHTML(cat);
+
+      if (cat.isDefault) {
+        return `
+          <button type="button" class="ios-cat-pill ${isActive ? "active" : ""}" data-wish-cat="${escapeHTML(cat.key)}">
+            ${iconHTML}
+            <span>${escapeHTML(cat.label)}</span>
+          </button>
+        `;
+      }
+
+      return `
+        <span class="wish-cat-pill-group ${isActive ? "active" : ""}">
+          <button type="button" class="ios-cat-pill ${isActive ? "active" : ""}" data-wish-cat="${escapeHTML(cat.key)}">
+            ${iconHTML}
+            <span>${escapeHTML(cat.label)}</span>
+          </button>
+          <button
+            type="button"
+            class="btn-wish-cat-remove"
+            data-wish-delete-cat="${escapeHTML(cat.key)}"
+            title="${escapeHTML(cat.label)} kategorisini sil (ürünler Ev kategorisine taşınır)"
+            aria-label="${escapeHTML(cat.label)} kategorisini sil"
+          >×</button>
+        </span>
+      `;
+    })
+    .join("");
+
+  tabsEl.innerHTML = allPillHTML + catPillsHTML;
+}
+
+function renderWishlistCategoryDropdown() {
+  const select = document.getElementById("wishlist-new-item-category");
+  if (!select) return;
+
+  const categories = getShoppingCategories();
+  const prevValue = select.value;
+
+  select.innerHTML = categories
+    .map((cat) => {
+      const prefix = cat.emoji ? `${cat.emoji} ` : "";
+      return `<option value="${escapeHTML(cat.key)}">${escapeHTML(prefix + cat.label)}</option>`;
+    })
+    .join("");
+
+  if (prevValue && categories.some((c) => c.key === prevValue)) {
+    select.value = prevValue;
+  } else if (
+    state.wishlistCategoryFilter &&
+    state.wishlistCategoryFilter !== "Tümü" &&
+    categories.some((c) => c.key === state.wishlistCategoryFilter)
+  ) {
+    select.value = state.wishlistCategoryFilter;
+  }
+}
+
 function renderWishlistSummaryBand() {
   const band = document.getElementById("wishlist-summary-band");
   const navBadge = document.getElementById("nav-count-wishlist");
@@ -1861,40 +2127,46 @@ function renderWishlistSummaryBand() {
 
   if (!band) return;
 
-  band.innerHTML = WISHLIST_CATEGORIES.map((cat) => {
-    const remainingCat = state.wishlistItems.filter(
-      (i) => i.category === cat.key && !i.bought
-    );
-    const totalCatPrice = remainingCat.reduce((acc, i) => acc + (Number(i.price) || 0), 0);
+  const categories = getShoppingCategories();
+  band.innerHTML = categories
+    .map((cat) => {
+      const remainingCat = state.wishlistItems.filter(
+        (i) => i.category === cat.key && !i.bought
+      );
+      const totalCatPrice = remainingCat.reduce((acc, i) => acc + (Number(i.price) || 0), 0);
 
-    return `
-      <div class="wish-summary-card">
-        <div class="wish-sum-left">
-          <div class="wish-sum-icon" style="background: ${cat.bg}; color: ${cat.color}; border: 1px solid ${cat.color}55">
-            <i data-lucide="${cat.icon}"></i>
+      return `
+        <div class="wish-summary-card">
+          <div class="wish-sum-left">
+            <div class="wish-sum-icon" style="background: ${cat.bg}; color: ${cat.color}; border: 1px solid ${cat.color}55">
+              ${renderWishlistCategoryIconHTML(cat)}
+            </div>
+            <div class="wish-sum-info">
+              <span class="wish-sum-cat">${escapeHTML(cat.label)}</span>
+              <span class="wish-sum-count">${remainingCat.length} kalan ürün</span>
+            </div>
           </div>
-          <div class="wish-sum-info">
-            <span class="wish-sum-cat">${escapeHTML(cat.label)}</span>
-            <span class="wish-sum-count">${remainingCat.length} kalan ürün</span>
-          </div>
+          <span class="wish-sum-price">${totalCatPrice > 0 ? `${formatTRY(totalCatPrice)} ₺` : "—"}</span>
         </div>
-        <span class="wish-sum-price">${totalCatPrice > 0 ? `${formatTRY(totalCatPrice)} ₺` : "—"}</span>
-      </div>
-    `;
-  }).join("");
+      `;
+    })
+    .join("");
 }
 
 function renderWishlistSection() {
+  renderWishlistCategoryTabs();
+  renderWishlistCategoryDropdown();
   renderWishlistSummaryBand();
 
   const grid = document.getElementById("wishlist-categories-grid");
   if (!grid) return;
 
+  const categories = getShoppingCategories();
   const filterCat = state.wishlistCategoryFilter || "Tümü";
   const visibleCategories =
     filterCat === "Tümü"
-      ? WISHLIST_CATEGORIES
-      : WISHLIST_CATEGORIES.filter((c) => c.key === filterCat);
+      ? categories
+      : categories.filter((c) => c.key === filterCat);
 
   grid.classList.toggle("multi-col", visibleCategories.length > 1);
 
@@ -1997,7 +2269,7 @@ function renderWishlistSection() {
           <div class="taste-col-header">
             <div class="taste-col-title-group">
               <div class="taste-col-icon" style="background: ${cat.bg}; color: ${cat.color}; border: 1px solid ${cat.color}55">
-                <i data-lucide="${cat.icon}"></i>
+                ${renderWishlistCategoryIconHTML(cat)}
               </div>
               <div>
                 <h2 class="taste-col-title">${escapeHTML(cat.label)}</h2>
@@ -2580,14 +2852,95 @@ function bindEvents() {
   });
 
   // --- SEKME 7: ALINACAKLAR OLAY DİNLEYİCİLERİ ---
-  // Kategori Sekmesi Filtreleme
+  // Kategori Sekmesi Filtreleme ve Özel Kategori Silme (×)
   document.getElementById("wishlist-category-tabs")?.addEventListener("click", (e) => {
+    const deleteBtn = e.target.closest("[data-wish-delete-cat]");
+    if (deleteBtn) {
+      e.stopPropagation();
+      const catKey = deleteBtn.dataset.wishDeleteCat;
+      if (catKey) {
+        deleteShoppingCategory(catKey);
+      }
+      return;
+    }
+
     const pill = e.target.closest("[data-wish-cat]");
     if (!pill) return;
     state.wishlistCategoryFilter = pill.dataset.wishCat;
-    document
-      .querySelectorAll("#wishlist-category-tabs [data-wish-cat]")
-      .forEach((btn) => btn.classList.toggle("active", btn === pill));
+    renderWishlistSection();
+  });
+
+  // "+ Kategori Ekle" Panelini Aç / Kapat
+  const toggleAddCatBtn = document.getElementById("toggle-add-wish-cat-btn");
+  const addCatPanel = document.getElementById("add-wish-cat-panel");
+  const cancelAddCatBtn = document.getElementById("cancel-add-wish-cat-btn");
+
+  function setAddCategoryPanelOpen(isOpen) {
+    if (!addCatPanel || !toggleAddCatBtn) return;
+    addCatPanel.hidden = !isOpen;
+    toggleAddCatBtn.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      setTimeout(() => document.getElementById("new-wish-cat-name")?.focus(), 40);
+    } else {
+      addCatPanel.reset();
+    }
+  }
+
+  toggleAddCatBtn?.addEventListener("click", () => {
+    setAddCategoryPanelOpen(Boolean(addCatPanel?.hidden));
+  });
+
+  cancelAddCatBtn?.addEventListener("click", () => {
+    setAddCategoryPanelOpen(false);
+  });
+
+  addCatPanel?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById("new-wish-cat-name");
+    const emojiInput = document.getElementById("new-wish-cat-emoji");
+    const nameVal = (nameInput?.value || "").trim();
+    const emojiVal = (emojiInput?.value || "").trim();
+    if (!nameVal) return;
+
+    const { category } = addShoppingCategory(nameVal, emojiVal);
+    setAddCategoryPanelOpen(false);
+    renderWishlistSection();
+
+    if (category) {
+      const catSelect = document.getElementById("wishlist-new-item-category");
+      if (catSelect) catSelect.value = category.key;
+    }
+  });
+
+  // Üstteki "Yeni Ürün Ekle" Formu (Dinamik Kategori Dropdown'lı)
+  document.getElementById("wishlist-add-item-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById("wishlist-new-item-name");
+    const catSelect = document.getElementById("wishlist-new-item-category");
+    const priceInput = document.getElementById("wishlist-new-item-price");
+    const noteInput = document.getElementById("wishlist-new-item-note");
+
+    const name = (nameInput?.value || "").trim();
+    if (!name) return;
+
+    const category = catSelect?.value || getShoppingCategories()[0]?.key || "Ev";
+    const rawPrice = priceInput?.value ?? "";
+    const note = (noteInput?.value || "").trim();
+
+    const newItem = {
+      id: "wish-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      category,
+      name,
+      price: rawPrice === "" ? "" : Math.max(0, Number(rawPrice) || 0),
+      note,
+      bought: false,
+      createdAt: Date.now()
+    };
+
+    state.wishlistItems.unshift(newItem);
+    saveWishlistToStorage();
+    e.target.reset();
+    if (catSelect) catSelect.value = category;
     renderWishlistSection();
   });
 
@@ -2681,6 +3034,1012 @@ function bindEvents() {
     saveWishlistToStorage();
     renderWishlistSummaryBand();
   });
+
+  // --- SEKME 8 & HIZLI KUTU: 🤖 AI KOMUT ASİSTANI OLAY DİNLEYİCİLERİ ---
+  // "Tam Sohbete Git" Butonu
+  document.getElementById("goto-full-chat-btn")?.addEventListener("click", () => {
+    switchTab("assistant");
+  });
+
+  // "⚙️ API Anahtarı" Modal Açma Butonları (Hem hızlı kutuda hem sohbet sekmesinde)
+  document.querySelectorAll("[data-open-api-modal]").forEach((btn) => {
+    btn.addEventListener("click", openApiKeyModal);
+  });
+
+  document.getElementById("close-api-modal-btn")?.addEventListener("click", closeApiKeyModal);
+  document.getElementById("cancel-api-modal-btn")?.addEventListener("click", closeApiKeyModal);
+  document.getElementById("api-key-modal-backdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "api-key-modal-backdrop") closeApiKeyModal();
+  });
+
+  // API Anahtarı Göster / Gizle (Groq & Tavily)
+  document.getElementById("toggle-api-key-visibility")?.addEventListener("click", () => {
+    const input = document.getElementById("gemini-api-key-input");
+    if (!input) return;
+    input.type = input.type === "password" ? "text" : "password";
+  });
+
+  document.getElementById("toggle-tavily-key-visibility")?.addEventListener("click", () => {
+    const input = document.getElementById("tavily-api-key-input");
+    if (!input) return;
+    input.type = input.type === "password" ? "text" : "password";
+  });
+
+  // 🌐 Web'de Ara Aç/Kapa Toggle Butonları (Hızlı kutu + Tam sohbet senkronize)
+  document.querySelectorAll("[data-web-search-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.assistantWebSearchEnabled = !state.assistantWebSearchEnabled;
+      syncWebSearchToggleUI();
+    });
+  });
+
+  // API Anahtarlarını Kaydetme (Groq + opsiyonel Tavily)
+  document.getElementById("api-key-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const groqInput = document.getElementById("gemini-api-key-input");
+    const tavilyInput = document.getElementById("tavily-api-key-input");
+    const groqVal = (groqInput?.value || "").trim();
+    const tavilyVal = (tavilyInput?.value || "").trim();
+
+    if (!groqVal && !tavilyVal) {
+      showApiModalBanner("Lütfen geçerli bir Groq API anahtarı (gsk_...) girin.", true);
+      return;
+    }
+
+    if (groqVal) {
+      setUserGeminiApiKey(groqVal);
+    }
+    if (tavilyVal) {
+      setUserTavilyApiKey(tavilyVal);
+    } else {
+      clearUserTavilyApiKey();
+    }
+
+    showApiModalBanner("API anahtarlarınız tarayıcınıza güvenli şekilde kaydedildi.", false);
+    setTimeout(() => {
+      closeApiKeyModal();
+    }, 650);
+  });
+
+  // Kayıtlı API Anahtarlarını Silme
+  document.getElementById("remove-api-key-btn")?.addEventListener("click", () => {
+    clearUserGeminiApiKey();
+    clearUserTavilyApiKey();
+    const groqInput = document.getElementById("gemini-api-key-input");
+    const tavilyInput = document.getElementById("tavily-api-key-input");
+    if (groqInput) groqInput.value = "";
+    if (tavilyInput) tavilyInput.value = "";
+    showApiModalBanner("Kayıtlı Groq ve Tavily API anahtarları tarayıcıdan silindi.", true);
+  });
+
+  // Hızlı Komut Kartındaki Örnek Çipler
+  document.querySelectorAll("[data-example-prompt]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const input = document.getElementById("quick-assistant-input");
+      if (!input) return;
+      input.value = chip.dataset.examplePrompt || "";
+      input.focus();
+    });
+  });
+
+  // Tam Sohbet Sekmesindeki Örnek Çipler
+  document.querySelectorAll("[data-chat-prompt]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const textarea = document.getElementById("full-assistant-input");
+      if (!textarea) return;
+      textarea.value = chip.dataset.chatPrompt || "";
+      textarea.focus();
+    });
+  });
+
+  // Planlayıcı Hızlı Komut Formu Gönderimi
+  document.getElementById("quick-assistant-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("quick-assistant-input");
+    if (!input) return;
+    handleAssistantCommandSubmit(input.value, "quick");
+  });
+
+  // Tam Sohbet Formu Gönderimi (+ Enter ile gönderme, Shift+Enter ile yeni satır)
+  document.getElementById("full-assistant-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const textarea = document.getElementById("full-assistant-input");
+    if (!textarea) return;
+    handleAssistantCommandSubmit(textarea.value, "full");
+  });
+
+  document.getElementById("full-assistant-input")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      document.getElementById("full-assistant-form")?.requestSubmit();
+    }
+  });
+
+  // Sohbet Geçmişini Temizle
+  document.getElementById("clear-assistant-chat-btn")?.addEventListener("click", () => {
+    state.assistantMessages = getInitialAssistantMessages();
+    saveAssistantChatToStorage();
+    renderAssistantChat();
+    const fb = document.getElementById("quick-assistant-feedback");
+    if (fb) fb.hidden = true;
+  });
+
+  // Hızlı geri bildirim kutusunu kapatma
+  document.getElementById("quick-assistant-feedback")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close-quick-fb]")) {
+      e.currentTarget.hidden = true;
+    }
+  });
+}
+
+/**
+ * ============================================================
+ * SEKME 8: 🤖 AI KOMUT ASİSTANI (GEMINI REST API & OTOMATİK EYLEM SİSTEMİ)
+ * ============================================================
+ */
+function getUserGeminiApiKey() {
+  try {
+    return (localStorage.getItem(GEMINI_USER_API_KEY_STORAGE) || "").trim();
+  } catch (_e) {
+    return "";
+  }
+}
+
+function setUserGeminiApiKey(key) {
+  try {
+    localStorage.setItem(GEMINI_USER_API_KEY_STORAGE, String(key || "").trim());
+  } catch (err) {
+    console.warn("API anahtarı kaydedilemedi:", err);
+  }
+  updateApiKeyIndicators();
+}
+
+function clearUserGeminiApiKey() {
+  try {
+    localStorage.removeItem(GEMINI_USER_API_KEY_STORAGE);
+  } catch (err) {
+    console.warn("API anahtarı silinemedi:", err);
+  }
+  updateApiKeyIndicators();
+}
+
+function updateApiKeyIndicators() {
+  const hasKey = Boolean(getUserGeminiApiKey());
+  document.querySelectorAll("[data-api-key-dot]").forEach((dot) => {
+    dot.classList.toggle("is-ready", hasKey);
+  });
+}
+
+function showApiModalBanner(message, isWarn = false) {
+  const banner = document.getElementById("api-key-status-banner");
+  if (!banner) return;
+  banner.textContent = message;
+  banner.classList.toggle("is-warn", Boolean(isWarn));
+  banner.hidden = false;
+}
+
+function getUserTavilyApiKey() {
+  try {
+    return (localStorage.getItem(TAVILY_USER_API_KEY_STORAGE) || "").trim();
+  } catch (_e) {
+    return "";
+  }
+}
+
+function setUserTavilyApiKey(key) {
+  try {
+    localStorage.setItem(TAVILY_USER_API_KEY_STORAGE, String(key || "").trim());
+  } catch (err) {
+    console.warn("Tavily API anahtarı kaydedilemedi:", err);
+  }
+}
+
+function clearUserTavilyApiKey() {
+  try {
+    localStorage.removeItem(TAVILY_USER_API_KEY_STORAGE);
+  } catch (err) {
+    console.warn("Tavily API anahtarı silinemedi:", err);
+  }
+}
+
+function syncWebSearchToggleUI() {
+  const isOn = Boolean(state.assistantWebSearchEnabled);
+  document.querySelectorAll("[data-web-search-toggle]").forEach((btn) => {
+    btn.classList.toggle("is-active", isOn);
+    btn.setAttribute("aria-pressed", String(isOn));
+  });
+}
+
+function openApiKeyModal() {
+  const backdrop = document.getElementById("api-key-modal-backdrop");
+  const input = document.getElementById("gemini-api-key-input");
+  const tavilyInput = document.getElementById("tavily-api-key-input");
+  const banner = document.getElementById("api-key-status-banner");
+  if (!backdrop) return;
+
+  const existing = getUserGeminiApiKey();
+  const existingTavily = getUserTavilyApiKey();
+
+  if (input) {
+    input.type = "password";
+    input.value = existing;
+  }
+  if (tavilyInput) {
+    tavilyInput.type = "password";
+    tavilyInput.value = existingTavily;
+  }
+  if (banner) {
+    if (existing && existingTavily) {
+      showApiModalBanner("Groq ve Tavily Web Arama anahtarlarınız aktif durumda.", false);
+    } else if (existing) {
+      showApiModalBanner("Groq API anahtarınız aktif. Web araması için opsiyonel Tavily anahtarı ekleyebilirsiniz.", false);
+    } else {
+      showApiModalBanner("Henüz Groq API anahtarı girilmedi. Groq Console anahtarınızı (gsk_...) yapıştırıp kaydedin.", true);
+    }
+  }
+
+  backdrop.hidden = false;
+  setTimeout(() => (existing && !existingTavily && tavilyInput ? tavilyInput.focus() : input?.focus()), 60);
+}
+
+function closeApiKeyModal() {
+  const backdrop = document.getElementById("api-key-modal-backdrop");
+  if (backdrop) backdrop.hidden = true;
+}
+
+function getInitialAssistantMessages() {
+  return [
+    {
+      id: "msg-welcome",
+      role: "assistant",
+      text:
+        "Merhaba! Ben Kişisel Ajan Komut Asistanınım. Doğal dille tek veya birden fazla talimat verebilirsin:\n" +
+        "• \"Yarın 09:00'a Omega-3 ekle, her gün tekrarlasın\"\n" +
+        "• \"Alınacaklar teknoloji kısmına Type-C kablo ekle 450 TL\"\n" +
+        "• \"Notlarıma sunum provası yapılacak yaz\"\n" +
+        "• \"Yemek listesine Ranchero 92 puan ekle\"",
+      appliedBadges: [],
+      isError: false,
+      createdAt: Date.now()
+    }
+  ];
+}
+
+function loadAssistantChatFromStorage() {
+  try {
+    const raw = localStorage.getItem(ASSISTANT_CHAT_STORAGE_KEY);
+    if (!raw) {
+      state.assistantMessages = getInitialAssistantMessages();
+      saveAssistantChatToStorage();
+    } else {
+      const parsed = JSON.parse(raw);
+      state.assistantMessages =
+        Array.isArray(parsed) && parsed.length > 0 ? parsed : getInitialAssistantMessages();
+    }
+  } catch (_err) {
+    state.assistantMessages = getInitialAssistantMessages();
+  }
+}
+
+function saveAssistantChatToStorage() {
+  try {
+    // Son 60 mesajı tutarak localStorage şişmesini önle
+    const trimmed = state.assistantMessages.slice(-60);
+    localStorage.setItem(ASSISTANT_CHAT_STORAGE_KEY, JSON.stringify(trimmed));
+  } catch (err) {
+    console.warn("Sohbet geçmişi kaydedilemedi:", err);
+  }
+}
+
+function scrollAssistantChatToBottom() {
+  const container = document.getElementById("assistant-chat-messages");
+  if (!container) return;
+  setTimeout(() => {
+    container.scrollTop = container.scrollHeight;
+  }, 20);
+}
+
+function renderAssistantChat() {
+  const container = document.getElementById("assistant-chat-messages");
+  if (!container) return;
+
+  container.innerHTML = state.assistantMessages
+    .map((msg) => {
+      const roleClass = msg.role === "user" ? "role-user" : "role-assistant";
+      const errClass = msg.isError ? "is-error" : "";
+      const timeStr = new Intl.DateTimeFormat("tr-TR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date(msg.createdAt || Date.now()));
+
+      const badgesHTML =
+        Array.isArray(msg.appliedBadges) && msg.appliedBadges.length > 0
+          ? `<div class="applied-actions-list">
+              ${msg.appliedBadges
+                .map(
+                  (b) => `
+                  <span class="applied-action-pill">
+                    <i data-lucide="check-circle-2"></i>
+                    <span>${escapeHTML(b)}</span>
+                  </span>`
+                )
+                .join("")}
+             </div>`
+          : "";
+
+      return `
+        <div class="chat-msg-row ${roleClass} ${errClass}">
+          <div class="chat-bubble">${escapeHTML(msg.text || "")}</div>
+          ${badgesHTML}
+          <span class="chat-msg-meta">${msg.role === "user" ? "Sen" : "AI Asistan"} • ${escapeHTML(timeStr)}</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  refreshIcons();
+  scrollAssistantChatToBottom();
+}
+
+function showQuickAssistantFeedback({ text, badges = [], isError = false, isLoading = false }) {
+  const box = document.getElementById("quick-assistant-feedback");
+  if (!box) return;
+
+  box.hidden = false;
+  box.classList.toggle("is-error", Boolean(isError));
+  box.classList.toggle("is-loading", Boolean(isLoading));
+
+  const badgesHTML =
+    Array.isArray(badges) && badges.length > 0
+      ? `<div class="applied-actions-list">
+          ${badges
+            .map(
+              (b) => `
+              <span class="applied-action-pill">
+                <i data-lucide="check-circle-2"></i>
+                <span>${escapeHTML(b)}</span>
+              </span>`
+            )
+            .join("")}
+         </div>`
+      : "";
+
+  box.innerHTML = `
+    <div class="feedback-top-line">
+      <span>${escapeHTML(text)}</span>
+      ${
+        !isLoading
+          ? `<button type="button" class="feedback-close-mini" data-close-quick-fb="true" aria-label="Kapat">✕</button>`
+          : ""
+      }
+    </div>
+    ${badgesHTML}
+  `;
+
+  refreshIcons();
+}
+
+/**
+ * Gemini'nin doğal dil tarih ifadelerini ("yarın", "pazartesi", "haftaya cuma")
+ * %100 doğru YYYY-MM-DD tarihine çevirebilmesi için 14 günlük takvim referansı üretir.
+ */
+function buildAssistantSystemPrompt() {
+  const now = new Date();
+  const todayISO = toISODateString(now);
+  const timeNow = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const weekdayToday = new Intl.DateTimeFormat("tr-TR", { weekday: "long" }).format(now);
+
+  const days = [];
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(now);
+    d.setDate(now.getDate() + i);
+    const w = new Intl.DateTimeFormat("tr-TR", { weekday: "short" }).format(d);
+    days.push(`${toISODateString(d)}(${w})`);
+  }
+
+  const currentShoppingCats = getShoppingCategories()
+    .map((c) => c.key)
+    .join(" | ");
+
+  return `Kişisel Ajan komut asistanısın. Bugün: ${todayISO} ${weekdayToday}, Saat: ${timeNow}.
+Takvim: ${days.join(", ")}.
+Önceki sohbet bağlamını hatırla. Yanıtını SADECE geçerli bir JSON objesi olarak döndür:
+{"reply":"Kısa ve net Türkçe yanıt/onay","actions":[{"type":"...","data":{...}}]}
+
+KURALLAR:
+- Sitedeki 4 ana modülün TAMAMINA (Planlayıcı, Notlarım, Film & Yemek, Alınacaklar) kayıt ekleyebilirsin.
+- Tek mesajda birden fazla farklı modüle talimat varsa HEPSİNİ sırayla "actions" dizisine ekle.
+- Sadece sohbet veya güncel bilgi sorusuysa "actions": [] döndür.
+- Alınacaklar için mevcut kategoriler: [${currentShoppingCats}]. Kullanıcı bu listede OLMAYAN bir kategori söylerse (ör. Giyim, Saat, Mutfak), ÖNCE "add_shopping_category" aksiyonuyla o kategoriyi uygun bir emojiyle oluştur, ARDINDAN "add_shopping" ile ürünü o kategoriye ekle.
+
+AKSİYON ŞEMALARI:
+1) Planlayıcı / Takvim ("add_task"):
+   {"title":"","category":"İş/Ders|Ödev/Sunum|İlaç|Spor|Kişisel","date":"YYYY-MM-DD","time":"HH:MM","repeat":"once|daily|weekly|monthly","persistent":true,"weekdays":[1,3,5],"notes":""} (0=Paz,1=Pzt,2=Sal,3=Çar,4=Per,5=Cum,6=Cmt)
+2) Notlarım ("add_note"):
+   {"title":"","category":"Günlük|Fikir|Ders / İş|Genel","content":"","pinned":false} (Kullanıcı sabitli/pinli derse "pinned":true yap)
+3) Film & Yemek ("add_rating"):
+   {"listType":"food|media","name":"","score":0,"note":""} (Yemek/mekan için "food", film/dizi için "media", puan 0-100 arası)
+4) Alınacaklar Yeni Kategori ("add_shopping_category"):
+   {"name":"Kategori Adı","emoji":"🏷️"}
+5) Alınacaklar Ürün Ekle ("add_shopping"):
+   {"category":"Mevcut veya yeni kategori adı","name":"","price":0,"note":""}`;
+}
+
+/**
+ * OpenAI uyumlu Groq API için `messages` dizisini oluşturur:
+ * [system] + [son 6 sohbet mesajı] + [gerekirse son kullanıcı mesajı]
+ */
+function buildGroqMessagesHistory(systemPrompt, latestUserCommand) {
+  const messages = [{ role: "system", content: systemPrompt }];
+
+  const validHistory = (state.assistantMessages || [])
+    .filter((m) => m && !m.isError && m.id !== "msg-welcome" && String(m.text || "").trim())
+    .slice(-6);
+
+  for (const msg of validHistory) {
+    const role = msg.role === "user" ? "user" : "assistant";
+    messages.push({
+      role,
+      content: String(msg.text).trim()
+    });
+  }
+
+  const lastMsg = messages[messages.length - 1];
+  if (!lastMsg || lastMsg.role !== "user" || lastMsg.content !== latestUserCommand) {
+    messages.push({
+      role: "user",
+      content: latestUserCommand
+    });
+  }
+
+  return messages;
+}
+
+function extractAssistantJSON(rawText) {
+  if (!rawText || !String(rawText).trim()) {
+    throw new Error("AI modelinden boş yanıt döndü.");
+  }
+  const original = String(rawText).trim();
+  let cleaned = original;
+
+  const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  if (fenced) {
+    cleaned = fenced[1].trim();
+  } else {
+    const first = cleaned.indexOf("{");
+    const last = cleaned.lastIndexOf("}");
+    if (first !== -1 && last !== -1 && last > first) {
+      cleaned = cleaned.slice(first, last + 1);
+    }
+  }
+
+  try {
+    const parsed = JSON.parse(cleaned);
+    if (parsed && typeof parsed === "object") {
+      return {
+        reply: typeof parsed.reply === "string" ? parsed.reply : original,
+        actions: Array.isArray(parsed.actions) ? parsed.actions : []
+      };
+    }
+  } catch (_parseErr) {
+    return {
+      reply: original.replace(/^```(?:json)?|```$/gi, "").trim(),
+      actions: []
+    };
+  }
+
+  return { reply: original, actions: [] };
+}
+
+/**
+ * Tavily API ile canlı web araması yapar ve sonuçları Groq için özet metne dönüştürür.
+ */
+async function searchWebWithTavily(query, tavilyKey) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+  let response;
+  try {
+    response = await fetch(TAVILY_API_ENDPOINT, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        api_key: tavilyKey,
+        query,
+        search_depth: "basic",
+        max_results: 4
+      })
+    });
+  } catch (err) {
+    if (err && err.name === "AbortError") {
+      throw new Error("Tavily web araması zaman aşımına uğradı (12 sn).");
+    }
+    throw new Error(`Tavily web araması bağlantı hatası: ${err?.message || "Ağ hatası"}`);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
+  if (!response.ok) {
+    let errText = `HTTP ${response.status}`;
+    try {
+      const errJson = await response.json();
+      errText = errJson?.detail?.error || errJson?.detail || errJson?.message || errText;
+    } catch (_e) {
+      // ignore
+    }
+    if (response.status === 401 || response.status === 403) {
+      throw new Error(
+        `Geçersiz Tavily API anahtarı (${errText}). Lütfen '⚙️ API Anahtarı' kısmından tvly-... anahtarınızı kontrol edin.`
+      );
+    }
+    throw new Error(`Tavily arama hatası: ${errText}`);
+  }
+
+  const data = await response.json();
+  const results = Array.isArray(data?.results) ? data.results : [];
+  if (results.length === 0) {
+    return "GÜNCEL İNTERNET ARAMA SONUÇLARI:\n(İlgili güncel web sonucu bulunamadı.)";
+  }
+
+  const lines = results.slice(0, 4).map((r, i) => {
+    const title = String(r.title || "Başlık yok").trim();
+    const content = String(r.content || "").replace(/\s+/g, " ").trim().slice(0, 360);
+    return `${i + 1}. ${title}: ${content}`;
+  });
+
+  return `GÜNCEL İNTERNET ARAMA SONUÇLARI:\n${lines.join("\n")}`;
+}
+
+async function callGeminiAssistantAPI(userCommand, apiKey, webSearchContext = "") {
+  let systemPrompt = buildAssistantSystemPrompt();
+  if (webSearchContext) {
+    systemPrompt += `\n\n${webSearchContext}\n\nYukarıdaki GÜNCEL İNTERNET ARAMA SONUÇLARI bilgilerine dayanarak kullanıcının sorusunu doğru, güncel ve net şekilde Türkçe yanıtla (yine aynı JSON formatında {"reply":"...","actions":[...]} döndür).`;
+  }
+  const messagesPayload = buildGroqMessagesHistory(systemPrompt, userCommand);
+  const REQUEST_TIMEOUT_MS = 15000;
+  let lastErrorMsg = "Bilinmeyen hata";
+
+  for (const modelName of ASSISTANT_GROQ_MODELS) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+    let response;
+    try {
+      response = await fetch(GROQ_API_ENDPOINT, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Authorization": "Bearer " + apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: modelName,
+          messages: messagesPayload,
+          response_format: { type: "json_object" },
+          temperature: 0.1,
+          max_tokens: 1024
+        })
+      });
+    } catch (fetchErr) {
+      if (fetchErr && fetchErr.name === "AbortError") {
+        lastErrorMsg = `${modelName} 15 saniye içinde yanıt vermedi (zaman aşımı).`;
+      } else {
+        lastErrorMsg = `${modelName} bağlantı hatası: ${fetchErr?.message || "Ağ hatası"}`;
+      }
+      continue;
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (response.ok) {
+      try {
+        const json = await response.json();
+        const rawText = json?.choices?.[0]?.message?.content || "";
+        return extractAssistantJSON(rawText);
+      } catch (parseErr) {
+        lastErrorMsg = `${modelName} yanıtı ayrıştırılamadı: ${parseErr?.message || "Geçersiz JSON"}`;
+        continue;
+      }
+    }
+
+    let errBody = {};
+    try {
+      errBody = await response.json();
+    } catch (_e) {
+      errBody = {};
+    }
+    const apiErrMessage = errBody?.error?.message || `HTTP ${response.status}`;
+    lastErrorMsg = `${modelName}: ${apiErrMessage}`;
+
+    if (response.status === 401) {
+      throw new Error(
+        `Geçersiz Groq API anahtarı (${apiErrMessage}). Lütfen '⚙️ API Anahtarı' ayarından gsk_... anahtarınızı kontrol edin.`
+      );
+    }
+
+    // İlk model hata verirse sırayla listedeki bir sonraki modele geç
+    continue;
+  }
+
+  throw new Error(`Groq API isteği başarısız oldu: ${lastErrorMsg}`);
+}
+
+function normalizeTaskCategory(rawCat) {
+  const c = String(rawCat || "").trim();
+  if (CATEGORY_META[c]) return c;
+  const low = c.toLocaleLowerCase("tr-TR");
+  if (low.includes("ilaç") || low.includes("sağlık") || low.includes("vitamin")) return "İlaç";
+  if (low.includes("spor") || low.includes("antrenman") || low.includes("koşu")) return "Spor";
+  if (low.includes("ödev") || low.includes("sunum") || low.includes("sınav")) return "Ödev/Sunum";
+  if (low.includes("iş") || low.includes("ders") || low.includes("toplantı")) return "İş/Ders";
+  return "Kişisel";
+}
+
+function normalizeNoteCategory(rawCat) {
+  const c = String(rawCat || "").trim();
+  if (NOTE_CATEGORY_META[c]) return c;
+  const low = c.toLocaleLowerCase("tr-TR");
+  if (low.includes("fikir")) return "Fikir";
+  if (low.includes("ders") || low.includes("iş")) return "Ders / İş";
+  if (low.includes("günlük")) return "Günlük";
+  return "Genel";
+}
+
+function normalizeWishlistCategory(rawCat) {
+  const clean = String(rawCat || "").trim();
+  if (!clean) return "Ev";
+
+  // Önce mevcut (varsayılan + kullanıcı tanımlı) kategorilerde birebir eşleşme ara
+  const exact = findShoppingCategoryByName(clean);
+  if (exact) return exact.key;
+
+  // Varsayılan kategori anahtar kelimeleri
+  const low = clean.toLocaleLowerCase("tr-TR");
+  if (low === "ev" || low.includes("ev eşya") || low.includes("ev içi")) return "Ev";
+  if (low.includes("tekno") || low.includes("elektronik") || low.includes("bilgisayar")) {
+    return "Teknoloji";
+  }
+  if (low.includes("hobi")) return "Hobi";
+  if (low.includes("keyfi") || low.includes("keyif")) return "Keyfi";
+
+  // Mevcut olmayan yeni bir kategori adı verilmişse otomatik oluştur
+  const { category } = addShoppingCategory(clean);
+  return category ? category.key : "Ev";
+}
+
+/**
+ * Groq'tan dönen `actions` dizisindeki tüm işlemleri sırayla uygular,
+ * ilgili localStorage anahtarlarına kaydeder ve tüm arayüzü anında günceller.
+ */
+function executeAssistantActions(actions) {
+  if (!Array.isArray(actions) || actions.length === 0) return [];
+
+  const appliedBadges = [];
+  let tasksChanged = false;
+  let notesChanged = false;
+  let tasteChanged = false;
+  let wishlistChanged = false;
+  let lastAddedTaskDate = null;
+
+  actions.forEach((actionObj) => {
+    if (!actionObj || typeof actionObj !== "object") return;
+    const type = String(actionObj.type || "").trim();
+    const data = actionObj.data && typeof actionObj.data === "object" ? actionObj.data : {};
+    const now = Date.now();
+
+    if (type === "add_task") {
+      const title = String(data.title || "").trim();
+      if (!title) return;
+
+      const category = normalizeTaskCategory(data.category);
+      const rawDate = String(data.date || "").trim();
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : getRelativeDateISO(0);
+      const rawTime = String(data.time || "").trim();
+      const time = /^\d{2}:\d{2}$/.test(rawTime) ? rawTime : "09:00";
+
+      const validRepeats = ["once", "daily", "weekly", "monthly"];
+      const repeat = validRepeats.includes(data.repeat) ? data.repeat : "once";
+      const persistent =
+        repeat === "once"
+          ? false
+          : typeof data.persistent === "boolean"
+          ? data.persistent
+          : true;
+
+      let weekdays = [];
+      if (repeat === "weekly") {
+        if (Array.isArray(data.weekdays) && data.weekdays.length > 0) {
+          weekdays = data.weekdays
+            .map((n) => Number(n))
+            .filter((n) => Number.isInteger(n) && n >= 0 && n <= 6);
+        }
+        if (weekdays.length === 0) {
+          const dObj = new Date(date + "T00:00:00");
+          weekdays = [dObj.getDay()];
+        }
+      }
+
+      const newTask = {
+        id: "task-" + now + "-" + Math.random().toString(36).slice(2, 6),
+        title,
+        category,
+        date,
+        time,
+        repeat,
+        persistent,
+        weekdays,
+        notes: String(data.notes || "").trim(),
+        completed: false,
+        lastCompletedDate: null
+      };
+
+      state.tasks.unshift(newTask);
+      tasksChanged = true;
+      lastAddedTaskDate = date;
+      appliedBadges.push(`Planlayıcı: ${title} (${time})`);
+    } else if (type === "add_note") {
+      const content = String(data.content || data.text || data.title || "").trim();
+      if (!content) return;
+
+      const rawTitle = String(data.title || "").trim();
+      const finalTitle = rawTitle || getDefaultNoteTitleForToday();
+      const category = normalizeNoteCategory(data.category);
+      const pinned = Boolean(data.pinned ?? data.pin);
+
+      const newNote = {
+        id: "note-" + now + "-" + Math.random().toString(36).slice(2, 6),
+        title: finalTitle,
+        category,
+        content,
+        pinned,
+        createdAt: now,
+        updatedAt: now
+      };
+
+      state.notes.unshift(newNote);
+      notesChanged = true;
+      appliedBadges.push(`Not (${category}${pinned ? " 📌" : ""}): ${finalTitle}`);
+    } else if (type === "add_rating") {
+      const name = String(data.name || data.title || "").trim();
+      if (!name) return;
+
+      const rawListType = String(
+        data.listType || data.type || data.category || ""
+      ).toLocaleLowerCase("tr-TR");
+      const listType =
+        rawListType.includes("media") ||
+        rawListType.includes("film") ||
+        rawListType.includes("dizi") ||
+        rawListType.includes("movie") ||
+        rawListType.includes("series")
+          ? "media"
+          : "food";
+
+      const score =
+        data.score === "" || data.score === null || data.score === undefined
+          ? ""
+          : clampScore100(data.score);
+
+      const newSlot = {
+        id: "taste-" + now + "-" + Math.random().toString(36).slice(2, 6),
+        listType,
+        name,
+        score,
+        note: String(data.note || data.comment || "").trim(),
+        createdAt: now
+      };
+
+      state.tasteItems.unshift(newSlot);
+      tasteChanged = true;
+      const typeTR = listType === "food" ? "Yemek/Mekan" : "Film/Dizi";
+      appliedBadges.push(
+        `${typeTR}: ${name}${score !== "" ? ` (${score}/100)` : ""}`
+      );
+    } else if (type === "add_shopping_category") {
+      const rawCatName = String(data.name || data.category || "").trim();
+      if (!rawCatName) return;
+
+      const { category, created } = addShoppingCategory(rawCatName, data.emoji || "");
+      if (category && created) {
+        wishlistChanged = true;
+        appliedBadges.push(`Yeni Kategori: ${category.emoji} ${category.label}`);
+      }
+    } else if (type === "add_shopping") {
+      const name = String(data.name || data.title || "").trim();
+      if (!name) return;
+
+      const rawCat = String(data.category || "").trim();
+      const existedBefore = Boolean(findShoppingCategoryByName(rawCat));
+      const category = normalizeWishlistCategory(rawCat);
+      if (rawCat && !existedBefore) {
+        const createdCat = findShoppingCategoryByName(category);
+        if (createdCat && !createdCat.isDefault) {
+          appliedBadges.push(`Yeni Kategori: ${createdCat.emoji} ${createdCat.label}`);
+        }
+      }
+
+      const rawPrice = data.price;
+      const price =
+        rawPrice === "" || rawPrice === null || rawPrice === undefined || Number.isNaN(Number(rawPrice))
+          ? ""
+          : Math.max(0, Math.round(Number(rawPrice)));
+
+      const newItem = {
+        id: "wish-" + now + "-" + Math.random().toString(36).slice(2, 6),
+        category,
+        name,
+        price,
+        note: String(data.note || "").trim(),
+        bought: false,
+        createdAt: now
+      };
+
+      state.wishlistItems.unshift(newItem);
+      wishlistChanged = true;
+      appliedBadges.push(
+        `Alınacak (${category}): ${name}${price !== "" ? ` (${formatTRY(price)} ₺)` : ""}`
+      );
+    }
+  });
+
+  if (tasksChanged) {
+    saveTasksToStorage();
+    if (lastAddedTaskDate) {
+      state.selectedDateISO = lastAddedTaskDate;
+      const dObj = new Date(lastAddedTaskDate + "T00:00:00");
+      state.viewMonthDate = new Date(dObj.getFullYear(), dObj.getMonth(), 1);
+    }
+    renderCalendar();
+    renderTasksList();
+  }
+
+  if (notesChanged) {
+    saveNotesToStorage();
+    renderNotesList();
+  }
+
+  if (tasteChanged) {
+    saveTasteToStorage();
+    renderTasteSection();
+  }
+
+  if (wishlistChanged) {
+    saveShoppingCategoriesToStorage();
+    saveWishlistToStorage();
+    renderWishlistSection();
+  }
+
+  updateSummaryCounters();
+  return appliedBadges;
+}
+
+function setAssistantBusyState(isBusy) {
+  state.assistantBusy = isBusy;
+  const quickBtn = document.getElementById("quick-assistant-submit-btn");
+  const fullBtn = document.getElementById("full-assistant-submit-btn");
+  if (quickBtn) quickBtn.disabled = isBusy;
+  if (fullBtn) fullBtn.disabled = isBusy;
+}
+
+async function handleAssistantCommandSubmit(rawText, source = "quick") {
+  const command = String(rawText || "").trim();
+  if (!command || state.assistantBusy) return;
+
+  const apiKey = getUserGeminiApiKey();
+  if (!apiKey) {
+    const warnMsg =
+      "Komut çalıştırabilmek için önce Groq API anahtarınızı (gsk_...) kaydetmelisiniz. Sağ üstteki '⚙️ API Anahtarı' penceresinden anahtarınızı girebilirsiniz.";
+    showQuickAssistantFeedback({ text: warnMsg, isError: true });
+    openApiKeyModal();
+    return;
+  }
+
+  const useWebSearch = Boolean(state.assistantWebSearchEnabled);
+  const tavilyKey = getUserTavilyApiKey();
+  if (useWebSearch && !tavilyKey) {
+    const warnMsg =
+      "Web araması için ⚙️ API Anahtarı kısmından Tavily anahtarınızı ekleyin.";
+    showQuickAssistantFeedback({ text: warnMsg, isError: true });
+    openApiKeyModal();
+    return;
+  }
+
+  // Giriş kutusunu temizle ve ortak sohbet geçmişine kullanıcı mesajını ekle
+  if (source === "quick") {
+    const qInput = document.getElementById("quick-assistant-input");
+    if (qInput) qInput.value = "";
+  } else {
+    const fInput = document.getElementById("full-assistant-input");
+    if (fInput) fInput.value = "";
+  }
+
+  state.assistantMessages.push({
+    id: "msg-u-" + Date.now(),
+    role: "user",
+    text: command,
+    appliedBadges: [],
+    isError: false,
+    createdAt: Date.now()
+  });
+  saveAssistantChatToStorage();
+  renderAssistantChat();
+
+  setAssistantBusyState(true);
+  showQuickAssistantFeedback({
+    text: useWebSearch
+      ? "🌐 Tavily ile web'de aranıyor ve asistan yanıt hazırlıyor..."
+      : "AI Asistan talimatınızı işliyor...",
+    isLoading: true
+  });
+
+  let feedbackResolved = false;
+
+  try {
+    let webSearchContext = "";
+    if (useWebSearch) {
+      webSearchContext = await searchWebWithTavily(command, tavilyKey);
+    }
+
+    const result = await callGeminiAssistantAPI(command, apiKey, webSearchContext);
+    const actions = Array.isArray(result?.actions) ? result.actions : [];
+    const appliedBadges = executeAssistantActions(actions);
+    if (useWebSearch && webSearchContext) {
+      appliedBadges.unshift("🌐 Web'de Arandı (Tavily)");
+    }
+    const replyText =
+      String(result?.reply || "").trim() ||
+      (appliedBadges.length > 0
+        ? "Talimatınız başarıyla uygulandı."
+        : "Mesajınız alındı.");
+
+    state.assistantMessages.push({
+      id: "msg-a-" + Date.now(),
+      role: "assistant",
+      text: replyText,
+      appliedBadges,
+      isError: false,
+      createdAt: Date.now()
+    });
+    saveAssistantChatToStorage();
+    renderAssistantChat();
+
+    showQuickAssistantFeedback({
+      text: replyText,
+      badges: appliedBadges,
+      isError: false
+    });
+    feedbackResolved = true;
+  } catch (err) {
+    const errText = err?.message || String(err) || "Komut işlenirken beklenmeyen bir hata oluştu.";
+    state.assistantMessages.push({
+      id: "msg-err-" + Date.now(),
+      role: "assistant",
+      text: errText,
+      appliedBadges: [],
+      isError: true,
+      createdAt: Date.now()
+    });
+    saveAssistantChatToStorage();
+    renderAssistantChat();
+
+    showQuickAssistantFeedback({
+      text: errText,
+      isError: true
+    });
+    feedbackResolved = true;
+  } finally {
+    setAssistantBusyState(false);
+    const fbBox = document.getElementById("quick-assistant-feedback");
+    if (fbBox) {
+      fbBox.classList.remove("is-loading");
+      if (!feedbackResolved) {
+        fbBox.hidden = true;
+      }
+    }
+  }
 }
 
 /**
@@ -2702,13 +4061,17 @@ document.addEventListener("DOMContentLoaded", () => {
   loadTasksFromStorage();
   loadNotesFromStorage();
   loadTasteFromStorage();
+  loadShoppingCategoriesFromStorage();
   loadWishlistFromStorage();
+  loadAssistantChatFromStorage();
+  updateApiKeyIndicators();
   renderBriefingAndHeaderMeta();
   renderCalendar();
   renderTasksList();
   renderNotesList();
   renderTasteSection();
   renderWishlistSection();
+  renderAssistantChat();
   renderFeedTabs();
   loadLiveAgentData();
   bindEvents();
