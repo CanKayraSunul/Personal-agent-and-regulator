@@ -3968,16 +3968,22 @@ select {
 }
 
 /* ============================================================
-   ☁️ BULUT SENKRONİZASYON (FİRESTORE) STİLLERİ
+   🔐 GOOGLE İLE GİRİŞ & KİŞİYE ÖZEL BULUT SENKRONİZASYON STİLLERİ
    ============================================================ */
-.cloud-sync-btn {
+.header-auth-controls {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
+}
+
+.btn-google-signin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 13px;
   border-radius: 99px;
-  border: 1px solid var(--border-glass-hover);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--text-primary);
   font-size: 0.77rem;
   font-weight: 700;
@@ -3986,22 +3992,189 @@ select {
   transition: all var(--transition-fast);
 }
 
-.cloud-sync-btn:hover {
-  background: rgba(10, 132, 255, 0.16);
-  border-color: rgba(10, 132, 255, 0.48);
+.btn-google-signin:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(10, 132, 255, 0.55);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.22);
+}
+
+.btn-google-signin:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-google-sidebar {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+}
+
+.google-g-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.sidebar-auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-user-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+}
+
+.auth-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.auth-avatar-wrap {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0a84ff 0%, #bf5af2 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-avatar-wrap.auth-avatar-sm {
+  width: 26px;
+  height: 26px;
+}
+
+.auth-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.auth-avatar-fallback {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.auth-avatar-sm .auth-avatar-fallback {
+  font-size: 0.72rem;
+}
+
+.auth-avatar-wrap .sync-status-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #1c1c1e;
+}
+
+.auth-user-texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.auth-user-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-user-sync-sub {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.btn-google-signout {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 69, 58, 0.34);
+  background: rgba(255, 69, 58, 0.12);
+  color: #ff6961;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-google-signout:hover {
+  background: rgba(255, 69, 58, 0.24);
+  border-color: rgba(255, 69, 58, 0.58);
   color: #ffffff;
 }
 
-.agent-sync-card-btn {
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+.btn-google-signout svg {
+  width: 14px;
+  height: 14px;
 }
 
-.agent-sync-card-btn:hover {
-  border-color: rgba(48, 209, 88, 0.45);
-  background: rgba(255, 255, 255, 0.07);
+.header-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 5px;
+  border-radius: 99px;
+  border: 1px solid var(--border-glass-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.header-user-name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-header-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 69, 58, 0.34);
+  background: rgba(255, 69, 58, 0.14);
+  color: #ff6961;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-header-signout:hover {
+  background: rgba(255, 69, 58, 0.28);
+  color: #ffffff;
+}
+
+.btn-header-signout svg {
+  width: 13px;
+  height: 13px;
 }
 
 .sync-status-dot {
@@ -4014,41 +4187,32 @@ select {
   transition: background var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.sync-status-dot.is-online,
-.status-dot-live.is-online {
+.sync-status-dot.is-online {
   background: var(--ios-green);
   box-shadow: 0 0 10px rgba(48, 209, 88, 0.85);
 }
 
-.sync-status-dot.is-syncing,
-.status-dot-live.is-syncing {
+.sync-status-dot.is-syncing {
   background: var(--ios-cyan);
   box-shadow: 0 0 10px rgba(100, 210, 255, 0.85);
 }
 
-.sync-status-dot.is-offline,
-.status-dot-live.is-offline {
+.sync-status-dot.is-offline {
   background: #8e8e93;
   box-shadow: none;
 }
 
-.sync-live-status-box {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 13px;
-  margin-bottom: 14px;
-  border-radius: 11px;
-  border: 1px solid var(--border-glass);
-  background: rgba(255, 255, 255, 0.04);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
 @media (max-width: 520px) {
-  .cloud-sync-btn {
+  .btn-google-signin {
     padding: 6px 10px;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
+  }
+
+  .header-user-name {
+    max-width: 78px;
+  }
+
+  .btn-header-signout {
+    padding: 5px 7px;
   }
 }

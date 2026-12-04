@@ -9,8 +9,6 @@ const NOTES_STORAGE_KEY = "kisisel_ajan_fluent_notes_v1";
 const TASTE_STORAGE_KEY = "kisisel_ajan_fluent_taste_v1";
 const WISHLIST_STORAGE_KEY = "kisisel_ajan_fluent_wishlist_v1";
 const SHOPPING_CATEGORIES_STORAGE_KEY = "shopping_categories";
-const SYNC_ROOM_STORAGE_KEY = "kisisel_ajan_sync_room_v1";
-const DEFAULT_SYNC_ROOM_CODE = "ortak-alan";
 const GEMINI_USER_API_KEY_STORAGE = "gemini_user_api_key";
 const TAVILY_USER_API_KEY_STORAGE = "tavily_user_api_key";
 const ASSISTANT_CHAT_STORAGE_KEY = "kisisel_ajan_assistant_chat_v1";
@@ -22,7 +20,7 @@ const ASSISTANT_GROQ_MODELS = [
   "llama-3.3-70b-versatile"
 ];
 
-// Firebase Firestore Kurulumu (Compat SDK — Çevrimdışı Dayanıklı)
+// Firebase Auth + Firestore Kurulumu (Compat SDK — Çevrimdışı Dayanıklı)
 const firebaseConfig = {
   apiKey: "AIzaSyC1cOTrt1ISDEPTo7thB18TeP-LZvm9dIk",
   authDomain: "kisisel-ajan-c2c47.firebaseapp.com",
@@ -33,22 +31,30 @@ const firebaseConfig = {
 };
 
 let db = null;
+let auth = null;
 try {
-  if (typeof firebase !== "undefined" && firebase.initializeApp && firebase.firestore) {
+  if (typeof firebase !== "undefined" && firebase.initializeApp) {
     if (!firebase.apps || firebase.apps.length === 0) {
       firebase.initializeApp(firebaseConfig);
     }
-    db = firebase.firestore();
-    db.enablePersistence({ synchronizeTabs: true }).catch(() => {
-      // Çoklu sekme veya gizli modda persistence desteklenmezse sessizce devam et
-    });
+    if (firebase.firestore) {
+      db = firebase.firestore();
+      db.enablePersistence({ synchronizeTabs: true }).catch(() => {
+        // Çoklu sekme veya gizli modda persistence desteklenmezse sessizce devam et
+      });
+    }
+    if (firebase.auth) {
+      auth = firebase.auth();
+    }
   }
 } catch (err) {
   console.warn("Firebase başlatılamadı, çevrimdışı localStorage modu aktif:", err);
   db = null;
+  auth = null;
 }
 
 const CLOUD_CLIENT_ID = "client-" + Math.random().toString(36).slice(2, 10);
+let currentUser = null;
 let cloudUnsubscribe = null;
 let cloudSyncDebounceTimer = null;
 let isApplyingRemoteSnapshot = false;
@@ -3211,28 +3217,13 @@ function bindEvents() {
     }
   });
 
-  // --- ☁️ BULUT SENKRONİZASYON (FİRESTORE) MODAL OLAYLARI ---
-  document.querySelectorAll("[data-open-sync-modal]").forEach((btn) => {
-    btn.addEventListener("click", openCloudSyncModal);
+  // --- 🔐 GOOGLE İLE GİRİŞ / ÇIKIŞ OLAYLARI ---
+  document.querySelectorAll("[data-google-signin]").forEach((btn) => {
+    btn.addEventListener("click", signInWithGoogle);
   });
 
-  document.getElementById("close-sync-modal-btn")?.addEventListener("click", closeCloudSyncModal);
-  document.getElementById("cancel-sync-modal-btn")?.addEventListener("click", closeCloudSyncModal);
-  document.getElementById("cloud-sync-modal-backdrop")?.addEventListener("click", (e) => {
-    if (e.target.id === "cloud-sync-modal-backdrop") closeCloudSyncModal();
-  });
-
-  document.getElementById("reset-sync-room-btn")?.addEventListener("click", () => {
-    const input = document.getElementById("sync-room-code-input");
-    if (input) input.value = DEFAULT_SYNC_ROOM_CODE;
-    changeSyncRoomCode(DEFAULT_SYNC_ROOM_CODE);
-  });
-
-  document.getElementById("cloud-sync-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("sync-room-code-input");
-    const rawCode = (input?.value || "").trim();
-    changeSyncRoomCode(rawCode || DEFAULT_SYNC_ROOM_CODE);
+  document.querySelectorAll("[data-google-signout]").forEach((btn) => {
+    btn.addEventListener("click", signOutFromGoogle);
   });
 }
 
@@ -4113,42 +4104,11 @@ async function handleAssistantCommandSubmit(rawText, source = "quick") {
 
 /**
  * ============================================================
- * ☁️ FIREBASE FIRESTORE GERÇEK ZAMANLI BULUT SENKRONİZASYONU
+ * 🔐 FIREBASE AUTH (GOOGLE İLE GİRİŞ) & KİŞİYE ÖZEL BULUT SENKRONİZASYONU (users/{uid})
  * ============================================================
  */
-function sanitizeSyncRoomCode(rawCode) {
-  const cleaned = String(rawCode || "")
-    .trim()
-    .toLocaleLowerCase("tr-TR")
-    .replace(/[^a-z0-9çğıöşü_-]+/gi, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 48);
-  return cleaned || DEFAULT_SYNC_ROOM_CODE;
-}
-
-function getActiveSyncRoomCode() {
-  try {
-    const saved = localStorage.getItem(SYNC_ROOM_STORAGE_KEY);
-    return sanitizeSyncRoomCode(saved || DEFAULT_SYNC_ROOM_CODE);
-  } catch (_e) {
-    return DEFAULT_SYNC_ROOM_CODE;
-  }
-}
-
-function setActiveSyncRoomCode(code) {
-  const sanitized = sanitizeSyncRoomCode(code);
-  try {
-    localStorage.setItem(SYNC_ROOM_STORAGE_KEY, sanitized);
-  } catch (err) {
-    console.warn("Senkron oda kodu kaydedilemedi:", err);
-  }
-  return sanitized;
-}
-
-function updateCloudSyncUI(status, customText = "") {
+function updateCloudSyncStatus(status) {
   // status: "online" | "syncing" | "offline"
-  const roomCode = getActiveSyncRoomCode();
-
   document.querySelectorAll("[data-sync-status-dot]").forEach((dot) => {
     dot.classList.remove("is-online", "is-syncing", "is-offline");
     dot.classList.add(
@@ -4156,59 +4116,99 @@ function updateCloudSyncUI(status, customText = "") {
     );
   });
 
-  document.querySelectorAll("[data-sync-room-label]").forEach((el) => {
-    el.textContent = `Oda: ${roomCode}`;
-  });
-
   document.querySelectorAll("[data-sync-status-label]").forEach((el) => {
-    if (status === "online") el.textContent = "☁️ Bulut Bağlı";
-    else if (status === "syncing") el.textContent = "☁️ Eşitleniyor...";
-    else el.textContent = "☁️ Çevrimdışı Mod";
+    if (status === "online") el.textContent = "Bulut Senkronize";
+    else if (status === "syncing") el.textContent = "Eşitleniyor...";
+    else el.textContent = "Çevrimdışı Mod";
+  });
+}
+
+function updateAuthUI(user) {
+  const isSignedIn = Boolean(user);
+
+  document.querySelectorAll("[data-google-signin]").forEach((btn) => {
+    btn.hidden = isSignedIn;
+    btn.disabled = false;
   });
 
-  const modalStatusEl = document.getElementById("sync-modal-status-text");
-  if (modalStatusEl) {
-    if (customText) {
-      modalStatusEl.textContent = customText;
-    } else if (status === "online") {
-      modalStatusEl.textContent = `Canlı bağlı • Aktif oda: "${roomCode}"`;
-    } else if (status === "syncing") {
-      modalStatusEl.textContent = `"${roomCode}" odası eşitleniyor...`;
-    } else {
-      modalStatusEl.textContent = `Çevrimdışı (localStorage aktif) • Oda: "${roomCode}"`;
+  document.querySelectorAll("[data-auth-signed-in]").forEach((el) => {
+    el.hidden = !isSignedIn;
+  });
+
+  if (isSignedIn) {
+    const displayName = (user.displayName || user.email || "Kullanıcı").trim();
+    const initial = displayName.charAt(0).toLocaleUpperCase("tr-TR") || "K";
+    const photoURL = user.photoURL || "";
+
+    document.querySelectorAll("[data-auth-name]").forEach((el) => {
+      el.textContent = displayName;
+    });
+
+    document.querySelectorAll("[data-auth-initial]").forEach((el) => {
+      el.textContent = initial;
+      el.hidden = Boolean(photoURL);
+    });
+
+    document.querySelectorAll("[data-auth-avatar]").forEach((img) => {
+      if (photoURL) {
+        img.src = photoURL;
+        img.hidden = false;
+        img.onerror = () => {
+          img.hidden = true;
+          const fallback = img.parentElement?.querySelector("[data-auth-initial]");
+          if (fallback) fallback.hidden = false;
+        };
+      } else {
+        img.hidden = true;
+      }
+    });
+  }
+
+  refreshIcons();
+}
+
+async function signInWithGoogle() {
+  if (!auth || typeof firebase === "undefined" || !firebase.auth) {
+    alert("Google ile giriş için internet bağlantısı gereklidir. Şu an çevrimdışı moddasınız.");
+    return;
+  }
+
+  const btns = document.querySelectorAll("[data-google-signin]");
+  btns.forEach((b) => (b.disabled = true));
+
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await auth.signInWithPopup(provider);
+  } catch (err) {
+    if (
+      err &&
+      (err.code === "auth/popup-blocked" ||
+        err.code === "auth/operation-not-supported-in-this-environment")
+    ) {
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        await auth.signInWithRedirect(provider);
+        return;
+      } catch (redirErr) {
+        console.warn("Google redirect girişi başarısız:", redirErr);
+      }
+    } else if (err && err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
+      console.warn("Google ile giriş hatası:", err);
+      alert(`Google ile giriş yapılamadı: ${err.message || "Bilinmeyen hata"}`);
     }
+    btns.forEach((b) => (b.disabled = false));
   }
 }
 
-function showSyncModalBanner(message, isWarn = false) {
-  const banner = document.getElementById("sync-modal-banner");
-  if (!banner) return;
-  banner.textContent = message;
-  banner.classList.toggle("is-warn", Boolean(isWarn));
-  banner.hidden = false;
-}
-
-function openCloudSyncModal() {
-  const backdrop = document.getElementById("cloud-sync-modal-backdrop");
-  const input = document.getElementById("sync-room-code-input");
-  const banner = document.getElementById("sync-modal-banner");
-  if (!backdrop) return;
-
-  if (input) {
-    input.value = getActiveSyncRoomCode();
+async function signOutFromGoogle() {
+  if (!auth) return;
+  try {
+    stopCloudSyncListener();
+    await auth.signOut();
+  } catch (err) {
+    console.warn("Çıkış yapılırken hata oluştu:", err);
   }
-  if (banner) {
-    banner.hidden = true;
-  }
-
-  updateCloudSyncUI(db && navigator.onLine !== false ? "online" : "offline");
-  backdrop.hidden = false;
-  setTimeout(() => input?.focus(), 60);
-}
-
-function closeCloudSyncModal() {
-  const backdrop = document.getElementById("cloud-sync-modal-backdrop");
-  if (backdrop) backdrop.hidden = true;
 }
 
 function buildCoreCloudDataObject() {
@@ -4234,10 +4234,10 @@ function computeCloudPayloadHash(coreData) {
   }
 }
 
-function pushLocalStateToCloud(roomCodeOverride = null) {
-  if (!db || isApplyingRemoteSnapshot || isInitializingLocalStorage) return;
+function pushLocalStateToCloud(uidOverride = null) {
+  const uid = uidOverride || currentUser?.uid;
+  if (!db || !uid || isApplyingRemoteSnapshot || isInitializingLocalStorage) return;
 
-  const roomCode = sanitizeSyncRoomCode(roomCodeOverride || getActiveSyncRoomCode());
   const coreData = buildCoreCloudDataObject();
   const currentHash = computeCloudPayloadHash(coreData);
 
@@ -4246,7 +4246,7 @@ function pushLocalStateToCloud(roomCodeOverride = null) {
   }
 
   lastSyncedDataHash = currentHash;
-  updateCloudSyncUI("syncing");
+  updateCloudSyncStatus("syncing");
 
   const payload = {
     ...coreData,
@@ -4254,20 +4254,22 @@ function pushLocalStateToCloud(roomCodeOverride = null) {
     updatedBy: CLOUD_CLIENT_ID
   };
 
-  db.collection("workspaces")
-    .doc(roomCode)
+  db.collection("users")
+    .doc(uid)
     .set(payload, { merge: true })
     .then(() => {
-      updateCloudSyncUI("online");
+      updateCloudSyncStatus("online");
     })
     .catch((err) => {
       console.warn("Firestore yazma hatası (çevrimdışı devam ediliyor):", err);
-      updateCloudSyncUI("offline");
+      updateCloudSyncStatus("offline");
     });
 }
 
 function scheduleCloudSync() {
-  if (!db || isApplyingRemoteSnapshot || isInitializingLocalStorage) return;
+  if (!db || !currentUser || !currentUser.uid || isApplyingRemoteSnapshot || isInitializingLocalStorage) {
+    return;
+  }
 
   if (cloudSyncDebounceTimer) {
     clearTimeout(cloudSyncDebounceTimer);
@@ -4366,9 +4368,11 @@ function applyRemoteCloudData(remoteDoc) {
   }
 }
 
-function startCloudSyncListener(roomCodeOverride = null) {
-  const roomCode = sanitizeSyncRoomCode(roomCodeOverride || getActiveSyncRoomCode());
-
+function stopCloudSyncListener() {
+  if (cloudSyncDebounceTimer) {
+    clearTimeout(cloudSyncDebounceTimer);
+    cloudSyncDebounceTimer = null;
+  }
   if (typeof cloudUnsubscribe === "function") {
     try {
       cloudUnsubscribe();
@@ -4377,83 +4381,93 @@ function startCloudSyncListener(roomCodeOverride = null) {
     }
     cloudUnsubscribe = null;
   }
+}
 
-  if (!db) {
-    updateCloudSyncUI("offline", "Firebase SDK yüklenemedi — çevrimdışı localStorage aktif.");
+function startUserCloudSyncListener(uid) {
+  stopCloudSyncListener();
+  if (!db || !uid) {
+    updateCloudSyncStatus("offline");
     return;
   }
 
-  updateCloudSyncUI("syncing");
+  lastSyncedDataHash = "";
+  updateCloudSyncStatus("syncing");
 
   try {
     cloudUnsubscribe = db
-      .collection("workspaces")
-      .doc(roomCode)
+      .collection("users")
+      .doc(uid)
       .onSnapshot(
         (doc) => {
           if (!doc.exists) {
-            // Bu oda Firestore'da henüz yoksa mevcut yerel veriyi ilk kez buluta yaz
+            // Bu kullanıcı için Firestore dokümanı henüz yoksa mevcut yerel veriyi ilk kez kaydet
             lastSyncedDataHash = "";
-            pushLocalStateToCloud(roomCode);
-            updateCloudSyncUI("online");
+            pushLocalStateToCloud(uid);
+            updateCloudSyncStatus("online");
             return;
           }
 
           const remoteData = doc.data();
-          // Kendi cihazımızın henüz sunucuya ulaşmamış yerel yankısını atla
           if (
             doc.metadata &&
             doc.metadata.hasPendingWrites &&
             remoteData &&
             remoteData.updatedBy === CLOUD_CLIENT_ID
           ) {
-            updateCloudSyncUI("syncing");
+            updateCloudSyncStatus("syncing");
             return;
           }
 
           applyRemoteCloudData(remoteData);
-          updateCloudSyncUI(
+          updateCloudSyncStatus(
             doc.metadata && doc.metadata.fromCache && navigator.onLine === false
               ? "offline"
               : "online"
           );
         },
         (err) => {
-          console.warn("Firestore onSnapshot bağlantı hatası (çevrimdışı devam ediliyor):", err);
-          updateCloudSyncUI("offline");
+          console.warn("Firestore kullanıcı dinleyicisi hatası (çevrimdışı devam ediliyor):", err);
+          updateCloudSyncStatus("offline");
         }
       );
   } catch (err) {
     console.warn("Firestore dinleyicisi başlatılamadı:", err);
-    updateCloudSyncUI("offline");
+    updateCloudSyncStatus("offline");
   }
 }
 
-function changeSyncRoomCode(rawCode) {
-  const newRoom = setActiveSyncRoomCode(rawCode);
-  const input = document.getElementById("sync-room-code-input");
-  if (input) input.value = newRoom;
-
-  lastSyncedDataHash = "";
-  startCloudSyncListener(newRoom);
-  showSyncModalBanner(`"${newRoom}" odasına bağlanıldı. Tüm cihazlar bu kodla canlı eşitlenir.`, false);
-}
-
 function initCloudSync() {
-  const roomCode = getActiveSyncRoomCode();
-  updateCloudSyncUI(db && navigator.onLine !== false ? "syncing" : "offline");
+  updateAuthUI(null);
 
   window.addEventListener("online", () => {
-    updateCloudSyncUI("syncing");
-    pushLocalStateToCloud();
-    startCloudSyncListener();
+    if (currentUser && currentUser.uid) {
+      updateCloudSyncStatus("syncing");
+      pushLocalStateToCloud(currentUser.uid);
+      startUserCloudSyncListener(currentUser.uid);
+    }
   });
 
   window.addEventListener("offline", () => {
-    updateCloudSyncUI("offline");
+    if (currentUser) {
+      updateCloudSyncStatus("offline");
+    }
   });
 
-  startCloudSyncListener(roomCode);
+  if (!auth) {
+    return;
+  }
+
+  auth.onAuthStateChanged((user) => {
+    currentUser = user || null;
+    updateAuthUI(currentUser);
+
+    if (currentUser && currentUser.uid) {
+      startUserCloudSyncListener(currentUser.uid);
+    } else {
+      stopCloudSyncListener();
+      lastSyncedDataHash = "";
+    }
+  });
 }
 
 /**

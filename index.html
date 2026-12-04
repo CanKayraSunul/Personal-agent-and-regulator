@@ -123,13 +123,35 @@
       </div>
 
       <div class="sidebar-footer">
-        <button type="button" class="agent-status-card agent-sync-card-btn" data-open-sync-modal="true" title="Bulut Senkronizasyon Ayarları">
-          <div class="status-dot-live" data-sync-status-dot></div>
-          <div class="status-texts">
-            <span class="status-title" data-sync-status-label>☁️ Bulut Senkron</span>
-            <span class="status-sub" data-sync-room-label>Oda: ortak-alan</span>
+        <div class="sidebar-auth-card" id="sidebar-auth-card">
+          <button type="button" class="btn-google-signin btn-google-sidebar" data-google-signin="true">
+            <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Google ile Giriş Yap</span>
+          </button>
+
+          <div class="auth-user-panel" data-auth-signed-in hidden>
+            <div class="auth-user-info">
+              <div class="auth-avatar-wrap">
+                <img class="auth-avatar-img" data-auth-avatar src="" alt="Profil" referrerpolicy="no-referrer" hidden />
+                <span class="auth-avatar-fallback" data-auth-initial>K</span>
+                <span class="sync-status-dot is-online" data-sync-status-dot></span>
+              </div>
+              <div class="auth-user-texts">
+                <span class="auth-user-name" data-auth-name>Kullanıcı</span>
+                <span class="auth-user-sync-sub" data-sync-status-label>Bulut Senkronize</span>
+              </div>
+            </div>
+            <button type="button" class="btn-google-signout" data-google-signout="true" title="Oturumu Kapat">
+              <i data-lucide="log-out"></i>
+              <span>Çıkış Yap</span>
+            </button>
           </div>
-        </button>
+        </div>
       </div>
     </aside>
 
@@ -145,15 +167,30 @@
           <h1 id="active-page-title" class="page-main-title">Planlayıcı</h1>
         </div>
         <div class="header-actions">
-          <button
-            type="button"
-            class="cloud-sync-btn"
-            data-open-sync-modal="true"
-            title="Cihazlar Arası Canlı Bulut Senkronizasyonu"
-          >
-            <span class="sync-status-dot" data-sync-status-dot></span>
-            <span>☁️ Bulut Senkron</span>
-          </button>
+          <div class="header-auth-controls" id="header-auth-controls">
+            <button type="button" class="btn-google-signin" data-google-signin="true" title="Google ile giriş yaparak tüm cihazlarınızı senkronize edin">
+              <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Google ile Giriş Yap</span>
+            </button>
+
+            <div class="header-user-chip" data-auth-signed-in hidden>
+              <div class="auth-avatar-wrap auth-avatar-sm">
+                <img class="auth-avatar-img" data-auth-avatar src="" alt="Profil" referrerpolicy="no-referrer" hidden />
+                <span class="auth-avatar-fallback" data-auth-initial>K</span>
+                <span class="sync-status-dot is-online" data-sync-status-dot></span>
+              </div>
+              <span class="header-user-name" data-auth-name>Kullanıcı</span>
+              <button type="button" class="btn-header-signout" data-google-signout="true" title="Çıkış Yap">
+                <i data-lucide="log-out"></i>
+                <span class="btn-hide-mobile">Çıkış Yap</span>
+              </button>
+            </div>
+          </div>
           <div class="last-updated-pill" id="last-updated-badge" title="AI Ajanı Son Veri Güncellemesi">
             <i data-lucide="sparkles"></i>
             <span id="last-updated-text">Yedek Veri</span>
@@ -1188,66 +1225,9 @@
     </div>
   </div>
 
-  <!-- BULUT SENKRONİZASYON (FİRESTORE ORTAK ODA) MODALI -->
-  <div class="modal-backdrop" id="cloud-sync-modal-backdrop" hidden>
-    <div class="task-dialog api-key-dialog" role="dialog" aria-modal="true" aria-labelledby="sync-dialog-title">
-      <div class="bottom-sheet-handle" aria-hidden="true"></div>
-
-      <div class="dialog-header">
-        <div>
-          <h3 id="sync-dialog-title" class="dialog-title">☁️ Bulut Senkronizasyonu</h3>
-          <p class="dialog-subtitle">
-            Aynı oda kodunu giren PC, tablet ve telefonlar tüm verileri gerçek zamanlı paylaşır.
-          </p>
-        </div>
-        <button type="button" class="dialog-close-btn" id="close-sync-modal-btn" aria-label="Kapat">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-
-      <form id="cloud-sync-form" autocomplete="off">
-        <div class="sync-live-status-box">
-          <span class="sync-status-dot" data-sync-status-dot></span>
-          <span id="sync-modal-status-text">Bulut bağlantısı hazırlanıyor...</span>
-        </div>
-
-        <div class="form-field">
-          <label for="sync-room-code-input" class="form-label">Ortak Oda / Senkron Kodu</label>
-          <input
-            type="text"
-            id="sync-room-code-input"
-            class="fluent-input"
-            placeholder="Örn: ortak-alan veya can-2026"
-            maxlength="48"
-            autocomplete="off"
-            spellcheck="false"
-            required
-          />
-          <p class="api-key-helper-text">
-            Varsayılan oda: <code>ortak-alan</code>. Özel bir kod belirlerseniz sadece o kodu giren cihazlarınız aynı canlı veriyi görür.
-          </p>
-        </div>
-
-        <div id="sync-modal-banner" class="api-key-status-banner" hidden></div>
-
-        <div class="dialog-actions api-dialog-actions">
-          <button type="button" class="btn-dialog-secondary btn-compact" id="reset-sync-room-btn">
-            Varsayılan (ortak-alan)
-          </button>
-          <div class="api-dialog-right-btns">
-            <button type="button" class="btn-dialog-secondary" id="cancel-sync-modal-btn">Kapat</button>
-            <button type="submit" class="btn-dialog-primary">
-              <i data-lucide="refresh-cw"></i>
-              <span>Bağlan &amp; Eşitle</span>
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Firebase Compat SDK (Firestore Canlı Senkronizasyon) -->
+  <!-- Firebase Compat SDK (Auth + Firestore Kişiye Özel Canlı Senkronizasyon) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="app.js"></script>
 </body>
