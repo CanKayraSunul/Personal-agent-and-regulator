@@ -3,7 +3,7 @@
  * App Shell dosyalarını önbelleğe alır ve çevrimdışı (offline) kullanımı destekler.
  */
 
-const CACHE_NAME = "kisisel-ajan-fluent-ios18-v14";
+const CACHE_NAME = "kisisel-ajan-fluent-ios18-v15";
 const CORE_ASSETS = [
   "./",
   "./index.html",
