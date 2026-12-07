@@ -1,272 +1,346 @@
 {
-  "last_updated": "06.12.2026 16:50",
-  "daily_briefing": "Bugün teknoloji dünyasında OpenAI ve Anthropic'in kriptografi zafiyetlerine dair uyarıları ve Nvidia'nın yönetimsel krizleri öne çıkarken, Türkiye gündeminde yüksek değerli yatırım turları ve dijitalleşme hamleleri dikkat çekiyor. Küresel çip tedarik zincirindeki hareketlilik ve yapay zeka odaklı girişimlerin büyümesi, önümüzdeki dönemin en kritik ekonomik göstergeleri olmaya devam ediyor.",
+  "last_updated": "07.12.2026 18:57",
+  "daily_briefing": "Canlı RSS akışlarından 9 global teknoloji gelişmesi, 9 Türkiye gündem başlığı ve 12 seçkin fırsat (yaklaşan etkinlik + sürekli açık eğitim) derlendi.",
   "tech_ai": [
     {
       "id": "tech-live-1",
-      "title": "OpenAI ve Anthropic'ten Kriptografi Uyarısı",
-      "summary": "OpenAI ve Anthropic, internet güvenliğinin temelini oluşturan kriptografik sistemlerde tespit edilen zafiyetlere dair ortak bir açıklama yayınladı. Şirketler, bu matematiksel kusurların acil bir tehdit oluşturmadığını belirtse de federal güvenlik ajanslarını bilgilendirdiklerini duyurdu.",
-      "why_it_matters": "Dijital güvenliğin temel yapı taşlarındaki bu zafiyetler, gelecekteki kuantum saldırılarına karşı sistemlerin ne kadar savunmasız olduğunu gösteriyor.",
-      "tag": "Siber Güvenlik",
+      "title": "OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations",
+      "summary": "OpenAI seeks to dismiss the Tumbler Ridge school shooting lawsuits, denying legal responsibility days after a federal judge rejected its bid to keep excerpts of ChatGPT conversations under seal.",
+      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
-      "date": "2026-12-06"
+      "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+      "date": "2026-12-07"
     },
     {
       "id": "tech-live-2",
-      "title": "TSMC Arizona Fabrikasına 100 Milyar Dolarlık Yatırım",
-      "summary": "Küresel çip talebini karşılamak amacıyla TSMC, Arizona'daki üretim tesisine 100 milyar dolarlık devasa bir ek yatırım yapacağını duyurdu. Bu hamle, şirketin ABD'deki üretim kapasitesini stratejik olarak artırma hedefinin en büyük parçası konumunda.",
-      "why_it_matters": "Yapay zeka donanımlarına olan açlık, yarı iletken üretim kapasitesinin jeopolitik bir güç unsuru haline gelmesine neden oluyor.",
-      "tag": "Donanım",
+      "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+      "summary": "Tesla said it is also dissolving its special committee that was formed to handle the merger.",
+      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
-      "date": "2026-12-06"
+      "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+      "date": "2026-12-07"
     },
     {
       "id": "tech-live-3",
-      "title": "Nvidia'da Yönetimsel Kriz ve SEC İncelemesi",
-      "summary": "Nvidia, SEC'e sunduğu yeni dosyada çeyreklik raporların gecikmesini 'yönetim kademesindeki tavır' sorunlarına bağladı. CEO Jensen Huang'ın kongre ifadesinde 138 kez 'hatırlamıyorum' demesi, şirketin üzerindeki yasal baskıyı artırıyor.",
-      "why_it_matters": "AI pazarının lideri konumundaki bir şirketin yönetimsel şeffaflık sorunları, yatırımcı güveni ve piyasa istikrarı açısından kritik bir risk oluşturuyor.",
-      "tag": "Kurumsal",
+      "title": "Cohere updates its open-source transcription model, launches a nano version",
+      "summary": "Cohere's Transcription model has a mode to clean speech, which is suitable for dictation",
+      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
-      "date": "2026-12-06"
+      "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+      "date": "2026-12-07"
     },
     {
       "id": "tech-live-4",
-      "title": "YouTube'dan 'Tamamen Yapay Zeka' İçeriklere Kısıtlama",
-      "summary": "YouTube, tamamen yapay zeka tarafından üretilen müzik parçalarını abonelik ödemelerinden çıkarma kararı aldı. Platform, bu tür içerikleri tamamen yasaklamasa da içerik üreticilerinin gelir modellerinde önemli bir değişikliğe gidiyor.",
-      "why_it_matters": "AI üretimi içeriklerin telif ve gelir paylaşımı modelleri, içerik ekonomisinin geleceğini yeniden şekillendiriyor.",
-      "tag": "AI Araçları",
+      "title": "QIZ Security raises $19 million Series A, promising better encryption in a time of cyber anxiety",
+      "summary": "QIZ Security is honing in on an omnipresent but often overlooked part of online security: encryption.",
+      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
-      "date": "2026-12-06"
+      "url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/",
+      "date": "2026-12-07"
     },
     {
       "id": "tech-live-5",
-      "title": "Amazon'dan Yapay Zeka Destekli Üretkenlik Araçları",
-      "summary": "Amazon, dokümanlar, elektronik tablolar ve sunumlar üzerinde düzenleme yapabilen yeni yapay zeka ajanlarını tanıttı. Bu araçlar, kurumsal iş akışlarında insan müdahalesini azaltarak verimliliği artırmayı hedefliyor.",
-      "why_it_matters": "Ofis yazılımlarında AI ajanlarının kullanımı, kurumsal yazılım pazarında Microsoft ve Google ile olan rekabeti kızıştırıyor.",
-      "tag": "Yapay Zeka",
-      "source": "Ars Technica AI",
-      "url": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
-      "date": "2026-12-06"
+      "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+      "summary": "Anything is recommending that its app-building customers migrate to rival Replit.",
+      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+      "date": "2026-12-07"
     },
     {
       "id": "tech-live-6",
-      "title": "NSA'den Kuantum Güvenli Kriptografi Çağrısı",
-      "summary": "NSA, kurumların acilen kuantum güvenli kriptografi standartlarına geçiş yapması gerektiğini duyurdu. Kurum, mevcut şifreleme yöntemlerinin gelecekteki kuantum bilgisayarlar karşısında yetersiz kalacağını vurguluyor.",
-      "why_it_matters": "Kuantum bilişim tehdidi artık teorik bir risk olmaktan çıkıp, ulusal güvenlik stratejilerinin merkezine yerleşiyor.",
-      "tag": "Siber Güvenlik",
-      "source": "Ars Technica AI",
-      "url": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
-      "date": "2026-12-06"
+      "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+      "summary": "This was probably inevitable.",
+      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+      "date": "2026-12-07"
     },
     {
       "id": "tech-live-7",
-      "title": "OpenAI'ın Bağımsız Değerlendiricilere Kısıtlaması",
-      "summary": "Apollo Research yöneticileri, OpenAI'ın laboratuvarlarında bağımsız değerlendirme yapan araştırmacılara kısıtlamalar getirdiğini iddia etti. Bu durum, yapay zeka güvenliği ve şeffaflık konusunda tartışmaları alevlendirdi.",
-      "why_it_matters": "AI modellerinin güvenliğinin dış denetimle sağlanması, yapay zeka etiği açısından hayati bir öneme sahip.",
-      "tag": "Yapay Zeka",
+      "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+      "summary": "The U.S. attorney general appeared on multiple Sunday news shows to defend Nvidia.",
+      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
-      "date": "2026-12-06"
+      "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+      "date": "2026-12-07"
     },
     {
       "id": "tech-live-8",
-      "title": "Fortnite Infinite ile Yeni Bir Dönem",
-      "summary": "Epic Games, Fortnite'ın 'Infinite' adını verdiği yeni dönemini başlattı. Bu güncelleme ile oyuncular, bir maçtaki ekipmanlarını bir sonraki maça taşıyarak oyun deneyimini daha rekabetçi bir boyuta taşıyor.",
-      "why_it_matters": "Oyun içi süreklilik ve meta-oyun mekanikleri, oyuncu bağlılığını artırmak için yeni bir standart oluşturuyor.",
-      "tag": "Oyun",
+      "title": "The $3.5 trillion SpaceX-Tesla megamerger is dead before it even really started",
+      "summary": "The largest corporate merger in history is officially DOA. In a filing today with the Securities and Exchange Commission, Tesla and SpaceX confirmed that their special committees failed to agree on terms and have formally ended their talks. It was a strangely anticlimactic end to a potential blockbu",
+      "why_it_matters": "The Verge AI & Tech ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
       "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/games/1050746/fortnite-infinite-battle-royale-first-person",
-      "date": "2026-12-06"
+      "url": "https://www.theverge.com/transportation/1051196/tesla-spacex-merger-ends-elon-musk-conflict",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "tech-live-9",
+      "title": "Apple and Sony’s latest noise-canceling earbuds have never been cheaper",
+      "summary": "If all you were hoping to save big on during Black Friday was a set of great wireless earbuds, there were some great deals. Apple’s AirPods Pro 3 were one of the stars of the event, selling at multiple retailers for $149 ($100 off), marking their biggest discount yet. While that deal had a weeklong",
+      "why_it_matters": "The Verge AI & Tech ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
+      "tag": "Tech & AI",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/gadgets/1051213/apple-airpods-pro-3-sony-wf1000xm6-pixelsnap-deal-sale",
+      "date": "2026-12-07"
     }
   ],
   "turkey": [
     {
       "id": "tr-live-1",
-      "title": "Baseten 3 Milyar Dolar Yatırım Aldı",
-      "summary": "Yapay zeka çıkarım platformu Baseten, 30 milyar dolar değerleme üzerinden 3 milyar dolarlık G serisi yatırım aldı. Sands Capital ve Altimeter Capital liderliğindeki bu tur, AI altyapı girişimlerine olan ilginin sürdüğünü kanıtlıyor.",
-      "tag": "Ekonomi",
+      "title": "Meta, Avustralya'da 16 yaş altındaki gençlere ait 1,5 milyondan fazla hesabı kapattı",
+      "summary": "Meta, Avustralya'da 16 yaşından küçüklerin sosyal medya kullanımını yasaklayan düzenlemenin yürürlüğe girmesinden bu yana 1 milyon 536 bin Facebook ve Instagram hesabına erişimi engellediğini açıkladı...",
+      "tag": "Gündem & Teknoloji",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/04/baseten-30-milyar-dolar-degerleme-uzerinden-3-milyar-dolar-yatirim-aldi/",
-      "date": "2026-12-06"
+      "url": "https://webrazzi.com/2026/12/07/meta-avustralya-da-16-yas-altindaki-genclere-ait-1-5-milyondan-fazla-hesabi-kapatti/",
+      "date": "2026-12-07"
     },
     {
       "id": "tr-live-2",
-      "title": "Antidote Health 200 Milyon Dolar Yatırım Aldı",
-      "summary": "Sağlık teknolojileri girişimi Antidote Health, 1,2 milyar dolar değerleme üzerinden 200 milyon dolar B serisi yatırım topladı. Flint Capital liderliğindeki yatırım, şirketin sağlık hizmetlerini dijitalleştirme hedefini güçlendiriyor.",
-      "tag": "Teknoloji & Girişim",
+      "title": "Apple, yapay zeka ajanlarına özel bir App Store oluşturmayı değerlendiriyor",
+      "summary": "Yapay zeka alanındaki çalışmalarına hız veren Apple, yapay zeka ajanlarını uygulama ekosistemine dahil etmek için yeni bir adım atmaya hazırlanıyor. Bloomberg'den Mark Gurman'ın 6 Aralık'ta yayımladığ...",
+      "tag": "Gündem & Teknoloji",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/04/antidote-health-12-milyar-dolar-degerleme-uzerinden-200-milyon-dolar-yatirim-aldi/",
-      "date": "2026-12-06"
+      "url": "https://webrazzi.com/2026/12/07/apple-yapay-zeka-ajanlarina-ozel-bir-app-store-olusturmayi-degerlendiriyor/",
+      "date": "2026-12-07"
     },
     {
       "id": "tr-live-3",
-      "title": "Google'dan Yapay Zeka Destekli Oyun Aracı: Pillowfort",
-      "summary": "Google, oyun geliştirme süreçlerini hızlandırmak için yapay zeka destekli deneysel aracı Pillowfort'u tanıttı. Google Labs bünyesinde geliştirilen bu araç, oyun tasarımcılarına yeni bir yaratıcı alan sunuyor.",
-      "tag": "Dijitalleşme",
+      "title": "HBO Max, Türkiye'de reklam destekli abonelik paketini kullanıma sundu",
+      "summary": "HBO Max, Türkiye'deki abonelik seçeneklerini genişleterek reklam destekli yeni abonelik paketini kullanıma sunduğunu açıkladı. Mevcut Standart ve Özel paketlerin yanına eklenen Reklamlı Temel Paket, ö...",
+      "tag": "Gündem & Teknoloji",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/04/google-yapay-zeka-destekli-oyun-gelistirme-araci-pillowfortu-tanitti/",
-      "date": "2026-12-06"
+      "url": "https://webrazzi.com/2026/12/07/hbo-max-turkiyede-reklam-destekli-abonelik-paketini-kullanima-sundu/",
+      "date": "2026-12-07"
     },
     {
       "id": "tr-live-4",
-      "title": "Nvidia Sunucu Sevkiyatlarında Küresel Duraklama İddiası",
-      "summary": "Nikkei Asia'nın raporuna göre Nvidia, dünya genelinde sunucu sevkiyatlarını yeniden incelemeye aldı. Onaylanmış siparişlerin bile durdurulması, tedarik zincirinde ciddi bir belirsizliğe işaret ediyor.",
-      "tag": "Ekonomi",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/nvidia-sunucu-sevkiyati-durdurma-nikkei",
-      "date": "2026-12-06"
+      "title": "OpenAI'ın gelir artışı yavaşladı: Yıllıklandırılmış gelir 50 milyar dolarda kaldı",
+      "summary": "OpenAI'ın gelir artışı, yılın son çeyreğinde hız kaybetti. The Wall Street Journal'ın konuya yakın kaynaklara dayandırdığı haberine göre şirketin yıllıklandırılmış geliri, kasım ayı sonu itibarıyla ya...",
+      "tag": "Gündem & Teknoloji",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/07/openai-in-gelir-artisi-yavasladi-yilliklandirilmis-gelir-50-milyar-dolarda-kaldi/",
+      "date": "2026-12-07"
     },
     {
       "id": "tr-live-5",
-      "title": "Antigravity Gemini Kotası Sıfırlandı",
-      "summary": "Haftalık 5 milyon aktif kullanıcıya ulaşan Antigravity platformu, Gemini kotasını tüm kullanıcılar için sıfırladı. Ayrıca platforma terminal, Git ve tarayıcı gibi yeni yetenekler eklendi.",
-      "tag": "Teknoloji & Girişim",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/antigravity-gemini-kotasi-sifirlandi",
-      "date": "2026-12-06"
+      "title": "Blue Origin, 140 milyar doları aşan değerleme üzerinden 10 milyar dolar yatırım aldı",
+      "summary": "Jeff Bezos tarafından kurulan uzay teknolojileri şirketi Blue Origin, 10 milyar dolar yatırım aldı. Şirketin 10 milyar dolarlık A serisi yatırım turuna Coatue ve Jeff Bezos ortaklaşa liderlik etti. Bl...",
+      "tag": "Gündem & Teknoloji",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/07/blue-origin-140-milyar-dolari-asan-degerleme-uzerinden-10-milyar-dolar-yatirim-aldi/",
+      "date": "2026-12-07"
     },
     {
       "id": "tr-live-6",
-      "title": "OPPO A7 Pro Türkiye'de Satışta",
-      "summary": "OPPO A7 Pro, 36.999 TL başlangıç fiyatıyla Türkiye pazarında yerini aldı. 8.000 mAh batarya kapasitesiyle dikkat çeken cihaz, iki farklı depolama seçeneğiyle sunuluyor.",
-      "tag": "Teknoloji & Girişim",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/oppo-a7-pro-turkiye-fiyati",
-      "date": "2026-12-06"
+      "title": "YouTube, tamamen yapay zeka ile üretilen müzikleri abonelik ödemelerinin dışında bırakacak",
+      "summary": "YouTube, tamamen yapay zeka ile üretilen müzik parçalarını abonelik gelirlerinden yapılan ödemelerin dışında bırakacak. Şirket, Küresel Kayıtlı Müzik İş Geliştirme Başkanı Waleed Diab imzalı blog yazı...",
+      "tag": "Gündem & Teknoloji",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/07/youtube-tamamen-yapay-zeka-ile-uretilen-muzikleri-abonelik-odemelerinin-disinda-birakacak/",
+      "date": "2026-12-07"
     },
     {
       "id": "tr-live-7",
-      "title": "Kıbrıslı Türkler Sandık Başında",
-      "summary": "Kıbrıs'ın kuzeyinde seçmenler milletvekilliği ve yerel seçimler için oy kullanıyor. Seçim süreci, bölgedeki siyasi gelecek ve ekonomik politikalar açısından büyük önem taşıyor.",
-      "tag": "Gündem",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/c5pv97e9zlvjo?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-06"
+      "title": "OpenAI'ın geliştirdiği yeni cihaz, yapay zeka ajanı Dots'u merkeze alabilir",
+      "summary": "OpenAI'ın Apple'ın eski tasarım yöneticisi Jony Ive ile birlikte geliştirdiği donanım ürününe ilişkin yeni detaylar ortaya çıktı. Bloomberg'den Mark Gurman'ın aktardığı bilgilere göre OpenAI, 2027 yıl...",
+      "tag": "Gündem & Teknoloji",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/07/openaiin-gelistirdigi-yeni-cihaz-yapay-zeka-ajani-dotsu-merkeze-alabilir/",
+      "date": "2026-12-07"
     },
     {
       "id": "tr-live-8",
-      "title": "Çin'in Nadir Element Stratejisi",
-      "summary": "Yüksek teknoloji ürünlerinin temelini oluşturan nadir toprak metalleri konusunda Çin, Soğuk Savaş döneminden kalma bir stratejiyle küresel tedarik zincirini kontrol altında tutmaya çalışıyor.",
-      "tag": "Ekonomi",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/cv4gn97nej1wo?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-06"
+      "title": "Yenilenen Audi A3'ün Türkiye fiyatı belli oldu",
+      "summary": "Yenilenen Audi A3 ailesi Türkiye fiyat listesine girdi. Audi A3 fiyatı, Sportback Advanced sürümü için 4.278.864 TL'den başlıyor; S3 ve RS 3 de listede.",
+      "tag": "Gündem & Teknoloji",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/yenilenen-audi-a3-turkiye-fiyati",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "tr-live-9",
+      "title": "Exchange Server açığı saldırılarda kullanılıyor",
+      "summary": "Microsoft, Outlook Web Access üzerinden istismar edilen kritik bir Exchange Server açığı için uyarı yayımladı. CVSS puanı 9.3 olan açığın kalıcı yaması henüz yok, ancak sunucuları koruyan geçici bir önlem devrede.",
+      "tag": "Gündem & Teknoloji",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/exchange-server-acigi-cve-2026-145693-owa",
+      "date": "2026-12-07"
     }
   ],
   "opportunities": [
     {
       "id": "opp-live-1",
-      "title": "D&I Youthall Diversity & Inclusion Career Summit",
+      "title": "Diversity & Inclusion Career Summit",
       "type": "Teknoloji Zirvesi",
       "deadline": "10 Aralık 2026",
       "deadline_iso": "2026-12-10",
-      "urgency": "Bu Hafta",
+      "urgency": "Son 3 Gün",
       "location": "Online (TR)",
-      "agent_note": "Kariyerinde çeşitlilik ve kapsayıcılık odaklı vizyon kazanmak için bu zirveyi kaçırma.",
+      "agent_note": "Çeşitlilik ve teknoloji odağındaki bu online kariyer zirvesinde global ve yerel şirketlerin kültürlerini ve fırsatlarını keşfedin.",
       "url": "https://www.youthall.com/tr/etkinlikler/diversity-inclusion-career-summit-1/"
     },
     {
       "id": "opp-live-2",
-      "title": "22. Genç AKADEMİ Sempozyumu",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "11 Aralık 2026",
-      "deadline_iso": "2026-12-11",
-      "urgency": "Bu Hafta",
-      "location": "İstanbul",
-      "agent_note": "Akademik ve sektörel gelişmeleri takip etmek için iyi bir fırsat.",
-      "url": "https://www.youthall.com/tr/etkinlikler/22-genc-akademi/"
-    },
-    {
-      "id": "opp-live-3",
-      "title": "19. İTÜ Bilişim Teknolojileri Zirvesi",
+      "title": "İTÜ İMK 19. Bilişim Teknolojileri Zirvesi",
       "type": "Teknoloji Zirvesi",
       "deadline": "12 Aralık 2026",
       "deadline_iso": "2026-12-12",
       "urgency": "Bu Hafta",
       "location": "İstanbul",
-      "agent_note": "Türkiye'nin en köklü bilişim zirvelerinden biri, mutlaka orada olmalısın.",
+      "agent_note": "İTÜ Maçka Kampüsü'nde gerçekleşecek olan bu köklü teknoloji zirvesinde sektör liderleriyle tanışma ve networking imkanı yakalayın.",
       "url": "https://www.youthall.com/tr/etkinlikler/19-bilisim-teknolojileri-zirvesi/"
     },
     {
+      "id": "opp-live-3",
+      "title": "Build Your Content Machine with Claude Code",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "15 Aralık 2026",
+      "deadline_iso": "2026-12-15",
+      "urgency": "Bu Hafta",
+      "location": "İstanbul",
+      "agent_note": "Komünite Space Şişli'de gerçekleşecek bu etkinlikte Claude Code ile otomatize yapay zeka yazılım ve içerik akışlarını öğrenin.",
+      "url": "https://lu.ma/istanbul"
+    },
+    {
       "id": "opp-live-4",
-      "title": "Youthall YouTalkZ Online Zirve",
+      "title": "YouTalkZ Online Kariyer ve Teknoloji Zirvesi",
       "type": "Teknoloji Zirvesi",
       "deadline": "16 Aralık 2026",
       "deadline_iso": "2026-12-16",
-      "urgency": "Başvurular Açık",
+      "urgency": "Bu Hafta",
       "location": "Online (TR)",
-      "agent_note": "Sektör liderlerini dinlemek ve networking yapmak için ajandana ekle.",
+      "agent_note": "Geleceğin iş dünyası ve teknoloji trendlerinin ele alındığı interaktif online zirveye katılarak vizyonunuzu genişletin.",
       "url": "https://www.youthall.com/tr/etkinlikler/youtalkz/"
     },
     {
       "id": "opp-live-5",
-      "title": "Herkes İçin Yapay Zeka Kulübü Bootcamp",
+      "title": "The Build Year by FN: 2026'ya Bakış, 2027'ye Yön Veren Fikirler",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "18 Aralık 2026",
+      "deadline_iso": "2026-12-18",
+      "urgency": "Bu Hafta",
+      "location": "İstanbul",
+      "agent_note": "Bahçeşehir Üniversitesi Club Lounge'ta teknoloji kurucuları ve geliştiricileriyle bir araya gelebileceğiniz yıl sonu buluşması.",
+      "url": "https://lu.ma/istanbul"
+    },
+    {
+      "id": "opp-live-6",
+      "title": "Angel Summit 2026 - ENVC Boğaziçi",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "20 Aralık 2026",
+      "deadline_iso": "2026-12-20",
+      "urgency": "Başvurular Açık",
+      "location": "İstanbul",
+      "agent_note": "Boğaziçi Üniversitesi kampüsünde teknoloji girişimleri ve melek yatırımcıları buluşturan prestijli bir ekosistem etkinliği.",
+      "url": "https://lu.ma/istanbul"
+    },
+    {
+      "id": "opp-live-7",
+      "title": "Show Yourself '26 Kariyer ve Teknoloji Günleri",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "21 Aralık 2026",
+      "deadline_iso": "2026-12-21",
+      "urgency": "Başvurular Açık",
+      "location": "İstanbul",
+      "agent_note": "Yıldız Teknik Üniversitesi'nde düzenlenecek bu fiziksel etkinlikte teknoloji firmalarıyla doğrudan buluşma şansı elde edin.",
+      "url": "https://www.youthall.com/tr/etkinlikler/show-yourself-2/"
+    },
+    {
+      "id": "opp-live-8",
+      "title": "Herkes İçin Yapay Zeka Kulübü Topluluğu & Bootcamp",
       "type": "Bootcamp",
       "deadline": "31 Aralık 2026",
       "deadline_iso": "2026-12-31",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Yapay zeka dünyasına giriş yapmak için harika bir fırsat, yıl bitmeden yerini ayırtmalısın.",
+      "agent_note": "Techcareer tarafından düzenlenen bu kapsamlı bootcamp ve topluluk programı ile yapay zeka dönüşümünde yerinizi alın.",
       "url": "https://go.techcareer.net/wFlIh6"
     },
     {
-      "id": "opp-live-6",
-      "title": "L'Oréal Brandstorm 2027",
+      "id": "opp-live-9",
+      "title": "Audit Career Summit 2027",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "07 Ocak 2027",
+      "deadline_iso": "2027-01-07",
+      "urgency": "Başvurular Açık",
+      "location": "Online (TR)",
+      "agent_note": "Teknoloji, veri analitiği ve denetim alanında kariyer hedefleyen gençler için kaçırılmayacak bir online zirve programı.",
+      "url": "https://www.youthall.com/tr/etkinlikler/audit-career-summit-2/"
+    },
+    {
+      "id": "opp-live-10",
+      "title": "Software Engineering Career Days 2027",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "15 Ocak 2027",
+      "deadline_iso": "2027-01-15",
+      "urgency": "Başvurular Açık",
+      "location": "Online (TR)",
+      "agent_note": "Coderspace tarafından düzenlenen ve yazılım mühendisliğindeki en güncel fırsatların konuşulacağı online kariyer etkinliği.",
+      "url": "https://coderspace.io/etkinlikler/software-engineering-career-days-2027/"
+    },
+    {
+      "id": "opp-live-11",
+      "title": "L'Oréal Brandstorm 2027 İnovasyon ve Teknoloji Yarışması",
       "type": "Case Study",
       "deadline": "28 Şubat 2027",
       "deadline_iso": "2027-02-28",
       "urgency": "Başvurular Açık",
-      "location": "Online (Global)",
-      "agent_note": "Global bir markada inovasyon projeleri geliştirmek istiyorsan hemen başvur.",
+      "location": "Online (TR)",
+      "agent_note": "Teknoloji ve inovasyon odaklı vaka analizi yarışmasında ekibinizle küresel ölçekte yarışma şansı yakalayın.",
       "url": "https://www.youthall.com/tr/etkinlikler/l-oreal-brandstorm-2027/"
     },
     {
-      "id": "opp-live-7",
-      "title": "Kız Kardeşim Projesi: Üretken Yapay Zekâ Araçları ile İş Verimliliği",
-      "type": "Eğitim",
+      "id": "opp-live-12",
+      "title": "5 Free Zoomcamps: From Data Pipelines to AI Agents",
+      "type": "Bootcamp",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
-      "urgency": "Hemen Başla",
-      "location": "Online (TR)",
-      "agent_note": "Yapay zeka araçlarını iş verimliliğinde kullanmayı öğrenmek için harika bir kısa eğitim.",
-      "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
+      "urgency": "Sürekli Açık",
+      "location": "Online (Global)",
+      "agent_note": "Veri mühendisliğinden AI Agent geliştirmeye kadar 5 farklı alanda pratik odaklı ücretsiz açık kaynak bootcamp serisi.",
+      "url": "https://www.kdnuggets.com/"
     },
     {
-      "id": "opp-live-8",
-      "title": "Google Play & Unity: African Game Devs Training",
-      "type": "Eğitim",
+      "id": "opp-live-13",
+      "title": "Professional Data Engineering Free Course",
+      "type": "Sertifika",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Hemen Başla",
       "location": "Online (Global)",
-      "agent_note": "Oyun geliştirme dünyasına girmek isteyenler için ücretsiz ve kaliteli bir kaynak.",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOc081Sl94R21EZHBISWJMeWFMVWc2RE4wdlZvOWhSX3BfRk5lVVNGeFRkOHV6UXd1b2ZrUXFTTzRONVgwNnZhYW0wQWxWMmhOMzRhZlRwUXdOM2FkNGMzZ0NwMXRLdTdENFkyelA3V0Q1dWUzdnhxQ0ZkQV9NdGNTV1B4VDAyWlAwLV9YM0hmclY1VjFlaUVpXzNyb1I?oc=5"
+      "agent_note": "Profesyonel seviyede veri mühendisi olmak isteyenler için sıfırdan ileri seviyeye hazırlanan kapsamlı ücretsiz müfredat.",
+      "url": "https://www.kdnuggets.com/"
     },
     {
-      "id": "opp-live-9",
+      "id": "opp-live-14",
+      "title": "7 Free AI Courses That Teach You New Skills & Offer Certificates",
+      "type": "Sertifika",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Sürekli Açık",
+      "location": "Online (Global)",
+      "agent_note": "Özgeçmişinizi güçlendirecek, yapay zeka becerileri kazandıran ve ücretsiz sertifika sunan 7 seçkin online ders serisi.",
+      "url": "https://substack.com/"
+    },
+    {
+      "id": "opp-live-15",
       "title": "Microsoft Datacenter Academy Skilling Bootcamp",
       "type": "Bootcamp",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
-      "urgency": "Hemen Başla",
+      "urgency": "Başvurular Açık",
       "location": "Online (Global)",
-      "agent_note": "Bulut teknolojileri ve veri merkezi yönetimi konusunda uzmanlaşmak için ideal.",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaGFDNnVfb0hCai14NHFWeU5xOXJoUjdLRGxHSW02NVY4ZklWcy1DOHlodFJOUGFINFB3N1FSTEpFcUFHYUwzaktvLVdPOXpsY1BaSkljSzNDbG1tZDlxOXRVV05CVGw0c3RRRmR2ZjZLVWZGQ2pHbGFZLUdJdjVvUmlqRk51dHc1SXJyVDZMZFREQkljTm94dThwWUhoS0pBeF9xQ3RyaE1zVFZ1WXFkcHFXWnBrYkZ1al9CQXAzZXo?oc=5"
-    },
-    {
-      "id": "opp-live-10",
-      "title": "Professional Data Engineer Free Course (KDnuggets)",
-      "type": "Eğitim",
-      "deadline": "Sürekli Açık",
-      "deadline_iso": "evergreen",
-      "urgency": "Hemen Başla",
-      "location": "Online (Global)",
-      "agent_note": "Veri mühendisliği kariyeri için en kapsamlı ücretsiz kaynaklardan biri.",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOM2MxeE9iM05wRU1ET0REb29wV0E4VEJnRjFRdERFd2pwR1RCakNsNWRVWG5CVzVRNUJiOGZEQ25LT2xnMk1BX0EtcUpaT1AtY19GTVk3VjlURW5uenFNdVpCZ1h6SVVWVGFKU3RFeDVhdE5wT3A2OGVFVm5KUjN5SFp5WkZTTTA5bU9ma2s2bXBORjhGTTNrZVp3?oc=5"
+      "agent_note": "Bulut bilişim ve veri merkezi altyapıları konusunda uzmanlaşmak isteyenler için 12 haftalık ücretsiz yetkinlik programı.",
+      "url": "https://msmeafricaonline.com/"
     }
   ]
 }
