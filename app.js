@@ -55,6 +55,10 @@ try {
 
 const CLOUD_CLIENT_ID = "client-" + Math.random().toString(36).slice(2, 10);
 let currentUser = null;
+let sharedCloudApiKeys = {
+  groqApiKey: "",
+  tavilyApiKey: ""
+};
 let cloudUnsubscribe = null;
 let cloudSyncDebounceTimer = null;
 let isApplyingRemoteSnapshot = false;
@@ -3260,8 +3264,16 @@ function clearUserGeminiApiKey() {
   scheduleCloudSync();
 }
 
+function getEffectiveGroqApiKey() {
+  return getUserGeminiApiKey() || sharedCloudApiKeys.groqApiKey || "";
+}
+
+function getEffectiveTavilyApiKey() {
+  return getUserTavilyApiKey() || sharedCloudApiKeys.tavilyApiKey || "";
+}
+
 function updateApiKeyIndicators() {
-  const hasKey = Boolean(getUserGeminiApiKey());
+  const hasKey = Boolean(getEffectiveGroqApiKey());
   document.querySelectorAll("[data-api-key-dot]").forEach((dot) => {
     dot.classList.toggle("is-ready", hasKey);
   });
@@ -3318,7 +3330,10 @@ function openApiKeyModal() {
 
   const existing = getUserGeminiApiKey();
   const existingTavily = getUserTavilyApiKey();
+  const hasSharedGroq = Boolean(sharedCloudApiKeys.groqApiKey);
+  const hasSharedTavily = Boolean(sharedCloudApiKeys.tavilyApiKey);
 
+  // Güvenlik: input kutularına sadece kullanıcının kendi anahtarları yazılır, ortak anahtarlar asla açık gösterilmez
   if (input) {
     input.type = "password";
     input.value = existing;
@@ -3329,9 +3344,21 @@ function openApiKeyModal() {
   }
   if (banner) {
     if (existing && existingTavily) {
-      showApiModalBanner("Groq ve Tavily Web Arama anahtarlarınız aktif durumda.", false);
+      showApiModalBanner("Kişisel Groq ve Tavily Web Arama anahtarlarınız aktif durumda.", false);
     } else if (existing) {
-      showApiModalBanner("Groq API anahtarınız aktif. Web araması için opsiyonel Tavily anahtarı ekleyebilirsiniz.", false);
+      showApiModalBanner(
+        hasSharedTavily
+          ? "Kişisel Groq anahtarınız ve ortak Tavily Web Arama anahtarı aktif durumda."
+          : "Kişisel Groq API anahtarınız aktif. Web araması için opsiyonel Tavily anahtarı ekleyebilirsiniz.",
+        false
+      );
+    } else if (hasSharedGroq) {
+      showApiModalBanner(
+        hasSharedTavily
+          ? "Ortak bulut Groq & Tavily API anahtarları aktif (hazır). İsterseniz kendi özel anahtarınızı girip öncelik verebilirsiniz."
+          : "Ortak bulut Groq API anahtarı aktif (hazır). İsterseniz kendi özel anahtarınızı girip öncelik verebilirsiniz.",
+        false
+      );
     } else {
       showApiModalBanner("Henüz Groq API anahtarı girilmedi. Groq Console anahtarınızı (gsk_...) yapıştırıp kaydedin.", true);
     }
@@ -3988,7 +4015,7 @@ async function handleAssistantCommandSubmit(rawText, source = "quick") {
   const command = String(rawText || "").trim();
   if (!command || state.assistantBusy) return;
 
-  const apiKey = getUserGeminiApiKey();
+  const apiKey = getEffectiveGroqApiKey();
   if (!apiKey) {
     const warnMsg =
       "Komut çalıştırabilmek için önce Groq API anahtarınızı (gsk_...) kaydetmelisiniz. Sağ üstteki '⚙️ API Anahtarı' penceresinden anahtarınızı girebilirsiniz.";
@@ -3998,7 +4025,7 @@ async function handleAssistantCommandSubmit(rawText, source = "quick") {
   }
 
   const useWebSearch = Boolean(state.assistantWebSearchEnabled);
-  const tavilyKey = getUserTavilyApiKey();
+  const tavilyKey = getEffectiveTavilyApiKey();
   if (useWebSearch && !tavilyKey) {
     const warnMsg =
       "Web araması için ⚙️ API Anahtarı kısmından Tavily anahtarınızı ekleyin.";
@@ -4436,12 +4463,32 @@ function startUserCloudSyncListener(uid) {
   }
 }
 
+async function loadSharedCloudApiKeys() {
+  if (!db) return;
+  try {
+    const doc = await db.collection("config").doc("api").get();
+    if (doc.exists) {
+      const data = doc.data() || {};
+      sharedCloudApiKeys = {
+        groqApiKey: typeof data.groqApiKey === "string" ? data.groqApiKey.trim() : "",
+        tavilyApiKey: typeof data.tavilyApiKey === "string" ? data.tavilyApiKey.trim() : ""
+      };
+    } else {
+      sharedCloudApiKeys = { groqApiKey: "", tavilyApiKey: "" };
+    }
+  } catch (err) {
+    console.warn("Ortak bulut API anahtarları okunamadı:", err);
+  }
+  updateApiKeyIndicators();
+}
+
 function initCloudSync() {
   updateAuthUI(null);
 
   window.addEventListener("online", () => {
     if (currentUser && currentUser.uid) {
       updateCloudSyncStatus("syncing");
+      loadSharedCloudApiKeys();
       pushLocalStateToCloud(currentUser.uid);
       startUserCloudSyncListener(currentUser.uid);
     }
@@ -4462,10 +4509,13 @@ function initCloudSync() {
     updateAuthUI(currentUser);
 
     if (currentUser && currentUser.uid) {
+      loadSharedCloudApiKeys();
       startUserCloudSyncListener(currentUser.uid);
     } else {
       stopCloudSyncListener();
+      sharedCloudApiKeys = { groqApiKey: "", tavilyApiKey: "" };
       lastSyncedDataHash = "";
+      updateApiKeyIndicators();
     }
   });
 }
