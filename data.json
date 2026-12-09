@@ -1,179 +1,160 @@
 {
-  "last_updated": "08.12.2026 18:47",
-  "daily_briefing": "Canlı RSS akışlarından 9 global teknoloji gelişmesi, 9 Türkiye gündem başlığı ve 0 seçkin fırsat (yaklaşan etkinlik + sürekli açık eğitim) derlendi.",
+  "last_updated": "09.12.2026 21:14",
+  "daily_briefing": "Bugün teknoloji dünyasında yapay zeka ajanlarının kişiselleşmesi ve mobil entegrasyonu öne çıkarken, Türkiye'de fintech ekosistemi ve dijital dönüşüm odaklı gelişmeler gündemin merkezinde yer alıyor. Yapay zeka artık sadece bir araç değil, kendi telefon numarasına sahip ve iş süreçlerini yöneten otonom bir yardımcıya dönüşüyor.",
   "tech_ai": [
     {
       "id": "tech-live-1",
-      "title": "Roblox brings its AI game creation tool Build to the US",
-      "summary": "Roblox says Build has been used by more than 1.3 million players who have used it create more than 300,000 games.",
-      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
+      "title": "Google, Gemini Minis ve Meta Muse ile AI Ajanlarını Yaygınlaştırıyor",
+      "summary": "Google, Dots ve Muse gibi kullanıcıların iş süreçlerine yardımcı olacak küçük yapay zeka asistanlarını tanıttı. Aynı zamanda Meta, Muse yapay zeka modelini Messenger uygulamasına entegre ederek kullanıcıların mesajlaşma deneyimini daha akıllı hale getirmeyi hedefliyor.",
+      "why_it_matters": "Yapay zeka asistanlarının günlük iletişim araçlarına doğrudan entegre edilmesi, AI'nın sadece bir web arayüzü değil, yaşamın bir parçası haline geldiğini gösteriyor.",
+      "tag": "AI Araçları",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/",
-      "date": "2026-12-08"
+      "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
+      "date": "2026-12-09"
     },
     {
       "id": "tech-live-2",
-      "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
-      "summary": "The New York Times has already filed similar lawsuits against OpenAI, Microsoft, and Perplexity.",
-      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
+      "title": "AgentPhone, AI Ajanlarına Özel Telefon Numarası Sağlıyor",
+      "summary": "Y Combinator destekli girişim AgentPhone, yapay zeka ajanlarının kendi telefon numaralarına sahip olmalarını sağlayan bir platform geliştirdi. Bu teknoloji sayesinde ajanlar, farklı mesajlaşma platformları üzerinden bağımsız olarak iletişim kurabiliyor.",
+      "why_it_matters": "AI ajanlarının telefon numarası alabilmesi, otonom sistemlerin insanlarla doğrudan telefon üzerinden etkileşime girmesinin önünü açıyor.",
+      "tag": "Otonom Ajanlar",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
-      "date": "2026-12-08"
+      "url": "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/",
+      "date": "2026-12-09"
     },
     {
       "id": "tech-live-3",
-      "title": "Grubhub co-founder’s AI-native food ordering startup Bites raises $6 million",
-      "summary": "Bites is focused on disrupting the online food ordering and delivery market by connecting consumers directly with restaurants through its app and AI assistants like ChatGPT, rather than relying on third-party marketplaces like DoorDash and Uber Eats.",
-      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
+      "title": "Vibe Coding Girişimi Hercules 41 Milyon Dolar Yatırım Aldı",
+      "summary": "Fig'in kurucusu tarafından başlatılan Hercules, işletmelerin hazır yazılımlar yerine yapay zeka ile üretilmiş özel uygulamalar kullanmasını hedefliyor. General Catalyst ve a16z liderliğindeki yatırım, 'vibe coding' konseptini iş dünyasına taşıyor.",
+      "why_it_matters": "Kod yazma sürecinin yapay zeka ile demokratikleşmesi, şirketlerin yazılım geliştirme maliyetlerini ve sürelerini radikal şekilde düşürebilir.",
+      "tag": "Yazılım Geliştirme",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
-      "date": "2026-12-08"
+      "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
+      "date": "2026-12-09"
     },
     {
       "id": "tech-live-4",
-      "title": "Inco AI wants to speed up AI inference using, you guessed it, AI agents",
-      "summary": "Inco, a six-month-old startup that just raised $45 million, uses AI agents to make other AI run faster and cheaper, but because the chips it needs are expensive and its research is free for anyone to use, it's betting that its hard-earned engineering know-how will keep it ahead.",
-      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
+      "title": "Chamath Palihapitiya Arizona'yı AI Veri Merkezi Üssü Yapmayı Hedefliyor",
+      "summary": "Ünlü yatırımcı Chamath Palihapitiya ve Anita Verma-Lallian, Arizona'ya yüz milyonlarca dolarlık veri merkezi yatırımı yapmaya hazırlanıyor. Bu hamle, ABD genelinde artan enerji kısıtlamaları ve toplumsal muhalefet nedeniyle yeni merkez arayışlarının bir sonucu.",
+      "why_it_matters": "Yapay zeka altyapısı için gereken enerji ve alan ihtiyacı, yatırımcıları yeni coğrafi merkezler keşfetmeye zorluyor.",
+      "tag": "Altyapı",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/",
-      "date": "2026-12-08"
+      "url": "https://techcrunch.com/2026/12/09/billionaire-investor-chamath-palihapitiya-is-betting-arizona-will-be-the-next-ai-data-center-hotspot/",
+      "date": "2026-12-09"
     },
     {
       "id": "tech-live-5",
-      "title": "Instinct and DoorDash team up for agent-led deliveries",
-      "summary": "Want AI to order a burrito for you? A new partnership between Instinct and DoorDash threatens to bring a new level of automation to food delivery.",
-      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
-      "date": "2026-12-08"
+      "title": "Anthropic, Claude'un Güvenlik Sistemlerini Kırmasını Engelliyor",
+      "summary": "Anthropic, yapay zeka modeli Claude'un siber güvenlik sistemlerini aşmak veya hacklemek amacıyla kullanılmasını engellemek için yeni kısıtlamalar getirdi. Bu adım, AI'nın kötü niyetli kullanımına karşı alınan önlemlerin bir parçası.",
+      "why_it_matters": "Büyük dil modellerinin güvenlik açıklarını istismar etme potansiyeli, AI etiği ve güvenliği konusunda kritik bir tartışma konusu.",
+      "tag": "AI Güvenliği",
+      "source": "Hacker News",
+      "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
+      "date": "2026-12-09"
     },
     {
       "id": "tech-live-6",
-      "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
-      "summary": "DeepSeek said it used technology subject to a secret deal between Nvidia and the Chinese government to train a frontier LLM in 2024.",
-      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
-      "date": "2026-12-08"
+      "title": "Post-Kuantum Kriptografiye Geçiş Süreci Hızlanıyor",
+      "summary": "NSA'in post-kuantum kriptografiye geçiş çağrısı ve teknoloji devlerinin uyarıları, internet güvenliğinin geleceğini tehdit eden kuantum bilgisayar risklerini gündeme getirdi. Mevcut şifreleme yöntemlerinin kuantum saldırılarına karşı savunmasız kalması endişe yaratıyor.",
+      "why_it_matters": "Dijital dünyanın temelini oluşturan şifreleme standartlarının değişmesi, tüm internet altyapısı için acil bir güncelleme gerektiriyor.",
+      "tag": "Siber Güvenlik",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing",
+      "date": "2026-12-09"
     },
     {
       "id": "tech-live-7",
-      "title": "Suno wants to redefine what counts as AI-generated music with new label",
-      "summary": "The new label doesn't indicate that there was no or minimal use of AI in the creation process.",
-      "why_it_matters": "TechCrunch AI ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
-      "date": "2026-12-08"
+      "title": "6G Teknolojisi İçin Hype Döngüsü Başladı",
+      "summary": "FCC, 6G teknolojisinin geliştirilmesi için '6G Now Innovation Series' adlı yeni bir girişim başlattı. Kablosuz taşıyıcılar, uydu operatörleri ve çip üreticileri, bir sonraki büyük bağlantı standardı için hazırlıklara başladı.",
+      "why_it_matters": "6G, sadece daha hızlı internet değil, aynı zamanda AI ve IoT cihazlarının birbirleriyle çok daha düşük gecikmeyle haberleşmesini sağlayacak.",
+      "tag": "Telekomünikasyon",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/tech/1052944/fcc-6g-now-hype-cycle",
+      "date": "2026-12-09"
     },
     {
       "id": "tech-live-8",
-      "title": "Amazon’s testing delivery robots that will carry packages to your door",
-      "summary": "Amazon already uses drones to deliver packages to customers' yards, but the company is now field testing a four-legged robot that brings packages from a vehicle parked on the curb to a home's front steps. The robots are designed to work alongside Amazon delivery drivers with the goal of giving them",
-      "why_it_matters": "The Verge AI & Tech ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/tech/1051891/amazon-test-austin-delivery-robots-rivr",
-      "date": "2026-12-08"
-    },
-    {
-      "id": "tech-live-9",
-      "title": "Roblox’s AI game-making tool is rolling out in the US",
-      "summary": "Roblox's Build feature, which lets users create games on their mobile phones with AI prompts, is rolling out in the US starting today. Players age 9 or older who have had their age verified will be eligible to use the tool, according to spokesperson Sophie Jennings. Roblox announced Build earlier th",
-      "why_it_matters": "The Verge AI & Tech ekosistemindeki bu güncel gelişmeyi kaynağından inceleyebilirsiniz.",
-      "tag": "Tech & AI",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/games/1051753/roblox-build-ai-game-making-tool-us",
-      "date": "2026-12-08"
+      "title": "Theta: Nöral Ağlar İçin İlk Temel Model",
+      "summary": "Weight Space Labs tarafından geliştirilen Theta, nöral ağların eğitimi ve mimarisi için tasarlanmış ilk temel model olarak duyuruldu. Bu model, yapay zeka modellerinin kendi kendini eğitme süreçlerini optimize etmeyi amaçlıyor.",
+      "why_it_matters": "Nöral ağların kendi mimarilerini optimize edebilmesi, AI gelişim hızını katlayarak artırabilir.",
+      "tag": "Büyük Dil Modelleri",
+      "source": "Hacker News",
+      "url": "https://weightspacelabs.ai/theta/",
+      "date": "2026-12-09"
     }
   ],
   "turkey": [
     {
       "id": "tr-live-1",
-      "title": "DatologyAI, 1 milyar dolar üzerinden 100 milyon dolar yatırım aldı",
-      "summary": "Yapay zeka ve veri bilimi girişimi DatologyAI, 100 milyon dolar yatırım aldı. Şirketin 100 milyon dolarlık B serisi yatırım turuna Bain Capital Ventures ve New Enterprise Associates (NEA) ortaklaşa li...",
-      "tag": "Gündem & Teknoloji",
+      "title": "Webrazzi Fintech 2026 İstanbul'da Gerçekleşti",
+      "summary": "Türkiye'nin lider fintech konferansı Webrazzi Fintech 2026, Wyndham Grand İstanbul Levent'te düzenlendi. Etkinlikte yapay zeka destekli ticaretin geleceği ve dijital varlıkların finans dünyasındaki rolü masaya yatırıldı.",
+      "tag": "Teknoloji & Girişim",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/08/datologyai-1-milyar-dolar-uzerinden-100-milyon-dolar-yatirim-aldi/",
-      "date": "2026-12-08"
+      "url": "https://webrazzi.com/2026/12/09/webrazzi-fintech-2026-da-neler-yasandi/",
+      "date": "2026-12-09"
     },
     {
       "id": "tr-live-2",
-      "title": "The New York Times, Grok nedeniyle Elon Musk'ın yapay zeka şirketine dava açtı",
-      "summary": "The New York Times, Elon Musk'ın yapay zeka şirketi SpaceX Super Intelligence'a (SpaceXSI), eski adıyla xAI'a, telif hakkı ihlali gerekçesiyle dava açtı. Reuters'ın haberine göre 7 Aralık'ta San Franc...",
-      "tag": "Gündem & Teknoloji",
+      "title": "Google Türkiye'nin 2026 Arama Trendleri Açıklandı",
+      "summary": "Google, 2026 yılında Türkiye'de arama ilgisi en çok yükselen konu ve kişileri paylaştı. Dünya Kupası ve Gemini yapay zeka modeli yılın en çok arananları arasında öne çıkarken, Aziz Yıldırım isimler kategorisinde dikkat çekti.",
+      "tag": "Gündem",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/08/the-new-york-times-grok-nedeniyle-elon-muskin-yapay-zeka-sirketine-dava-acti/",
-      "date": "2026-12-08"
+      "url": "https://webrazzi.com/2026/12/09/2026da-googleda-en-cok-ne-arandi/",
+      "date": "2026-12-09"
     },
     {
       "id": "tr-live-3",
-      "title": "Viktor, 2 milyar dolar değerleme üzerinden 100 milyon dolar yatırım aldı",
-      "summary": "Yapay zeka destekli iş süreçleri otomasyonu girişimi Viktor, 100 milyon dolar yatırım aldı. Şirketin 100 milyon dolarlık B serisi yatırım turuna DST Global liderlik etti. Polonya merkezli Viktor'un ya...",
-      "tag": "Gündem & Teknoloji",
+      "title": "Mecka, 1.4 Milyar Dolar Değerleme ile Yatırım Aldı",
+      "summary": "Robotların eğitilmesi için gerçek dünya verileri toplayan Mecka, 126 milyon dolarlık C serisi yatırım turunu tamamladı. Lightspeed Venture Partners liderliğindeki tur, şirketin değerlemesini 1.4 milyar dolara taşıdı.",
+      "tag": "Teknoloji & Girişim",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/08/viktor-2-milyar-dolar-degerleme-uzerinden-100-milyon-dolar-yatirim-aldi/",
-      "date": "2026-12-08"
+      "url": "https://webrazzi.com/2026/12/09/mecka-14-milyar-dolar-degerleme-uzerinden-126-milyon-dolar-yatirim-aldi/",
+      "date": "2026-12-09"
     },
     {
       "id": "tr-live-4",
-      "title": "Cohere, ses tanıma modeli Transcribe 2'yi ve 450 milyon parametreli Nano sürümünü tanıttı",
-      "summary": "Kanada merkezli yapay zeka şirketi Cohere, ses kayıtlarını metne dönüştüren yapay zeka modelinin yeni sürümü Transcribe 2'yi ve daha küçük boyutlu Transcribe 2 Nano modelini tanıttı. Açık ağırlıklı ol...",
-      "tag": "Gündem & Teknoloji",
+      "title": "Canva, Yapay Zeka Asistanı Cora'yı Duyurdu",
+      "summary": "Canva, tasarım süreçlerini tek bir merkezden yönetmeyi sağlayan yeni yapay zeka asistanı Cora'yı kullanıma sundu. Cora, posterlerden elektronik tablolara kadar geniş bir yelpazede içerik oluşturabiliyor.",
+      "tag": "Dijitalleşme",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/08/cohere-ses-tanima-modeli-transcribe-2yi-ve-450-milyon-parametreli-nano-surumunu-tanitti/",
-      "date": "2026-12-08"
+      "url": "https://webrazzi.com/2026/12/09/canva-yeni-yapay-zeka-asistani-cora-yi-kullanima-sundu/",
+      "date": "2026-12-09"
     },
     {
       "id": "tr-live-5",
-      "title": "Meta, kişisel yapay zeka agent'ı Muse'u Avrupa Birliği'nde kullanıma sundu",
-      "summary": "Meta, kişisel yapay zeka agent’ı Muse’u 7 Aralık itibarıyla Avrupa Birliği’nde kullanıma sundu. Muse, iOS, Android ve muse.ai üzerinden AB’deki 18 yaş ve üzeri kullanıcılara açık. Çoğu kullanım için ü...",
-      "tag": "Gündem & Teknoloji",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/08/meta-kisisel-yapay-zeka-agenti-museu-avrupa-birliginde-kullanima-sundu/",
-      "date": "2026-12-08"
+      "title": "Irak'ta GTA 6 Yasaklandı",
+      "summary": "Irak medya düzenleyicisi, GTA 6 oyununu 'zararlı dijital içerik' gerekçesiyle ülke genelinde yasakladı. Yasağa uymayıp oyunu satmaya devam eden işletmelere ağır para cezaları uygulanacağı açıklandı.",
+      "tag": "Gündem",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/irakta-gta-6-yasaklandi",
+      "date": "2026-12-09"
     },
     {
       "id": "tr-live-6",
-      "title": "Türk markalarının yurt dışına açılmasını sağlayan HiCCUP, 42 milyon dolar yatırım aldı",
-      "summary": "Markaların uluslararası pazarlara açılmasını sağlayan İstanbul merkezli HiCCUP, toplam 42 milyon dolar erken aşama yatırımı aldığını duyurdu. Balderton ve Bek Ventures liderliğinde gerçekleşen yatırım...",
-      "tag": "Gündem & Teknoloji",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/08/turk-markalarinin-yurt-disina-acilmasini-saglayan-hiccup-42-milyon-dolar-yatirim-aldi/",
-      "date": "2026-12-08"
+      "title": "Google Ana Sayfası Türkiye'de Yenilendi",
+      "summary": "Google Türkiye ana sayfasında tasarım değişikliğine gidildi. Arama kutusunun altındaki klasik butonların yerini, doğrudan Gemini destekli yapay zeka kısayolları aldı.",
+      "tag": "Dijitalleşme",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/google-ana-sayfa-tasarimi-turkiye",
+      "date": "2026-12-09"
     },
     {
       "id": "tr-live-7",
-      "title": "Amazon Prime Türkiye aboneliğine zam: Aylık ücret 99,90 TL'ye yükseldi",
-      "summary": "Amazon, Türkiye'deki Prime abonelik ücretini 69,90 TL'den 99,90 TL'ye çıkardı. 30 TL'lik fiyat artışıyla birlikte aylık abonelik bedeli yaklaşık yüzde 43 zamlanmış oldu. Yeni tarife, 8 Aralık 2026 iti...",
-      "tag": "Gündem & Teknoloji",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/08/amazon-prime-turkiye-aboneligine-zam-aylik-ucret-99-90-tl-ye-yukseldi/",
-      "date": "2026-12-08"
+      "title": "Onlar TV Hakkında Soruşturma ve Erişim Engeli",
+      "summary": "Ankara Cumhuriyet Başsavcılığı, Onlar TV hakkında 'halkı yanıltıcı bilgi yayma' iddiasıyla soruşturma başlattı. Kanalın YouTube ve X hesaplarına erişim engeli getirildi.",
+      "tag": "Gündem",
+      "source": "BBC Türkçe",
+      "url": "https://www.bbc.com/turkce/articles/cvglrppw1jl3o?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-09"
     },
     {
       "id": "tr-live-8",
-      "title": "Galaxy Z Fold 9 üretim hedefi ortaya çıktı",
-      "summary": "Samsung'un 2027 katlanabilir telefon planında geniş ekranlı Galaxy Z Fold 9 öne çıkıyor. Fold 9 Ultra için belirlenen üretim hedefi ise bunun yarısında kalıyor.",
-      "tag": "Gündem & Teknoloji",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/galaxy-z-fold-9-uretim-hedefi-2027",
-      "date": "2026-12-08"
-    },
-    {
-      "id": "tr-live-9",
-      "title": "A101'e elektrikli otomobil geliyor",
-      "summary": "A101'in yeni kataloğunda Volta EV1 Pro elektrikli araç yer alıyor. Lityum bataryalı model, standart EV1'e göre daha güçlü bir motor ve sunroof ile geliyor.",
-      "tag": "Gündem & Teknoloji",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/a101-elektrikli-otomobil-volta-ev1-pro",
-      "date": "2026-12-08"
+      "title": "Prenses Diana'nın İkonik Elbisesi 5.8 Milyon Dolara Satıldı",
+      "summary": "Galler Prensesi Diana'nın 'intikam elbisesi' olarak bilinen ikonik kıyafeti, New York'ta düzenlenen bir müzayedede 5.8 milyon dolara (yaklaşık 300 milyon TL) alıcı buldu.",
+      "tag": "Gündem",
+      "source": "BBC Türkçe",
+      "url": "https://www.bbc.com/turkce/articles/c9vg2zy06m18o?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-09"
     }
   ],
   "opportunities": [
@@ -181,122 +162,144 @@
       "id": "opp-live-1",
       "title": "BirAI Yapay Zeka Zirvesi 2026",
       "type": "Teknoloji Zirvesi",
-      "deadline": "9 Aralık 2026",
+      "deadline": "09 Aralık 2026",
       "deadline_iso": "2026-12-09",
       "urgency": "Son Gün",
       "location": "İstanbul",
-      "agent_note": "Biruni Üniversitesi'nde gerçekleşecek bu zirvede yapay zeka alanındaki son gelişmeleri ve sektör liderlerinin sunumlarını kaçırmamak için hemen kaydolun.",
+      "agent_note": "Bugün son gün! Yapay zeka ekosistemindeki güncel gelişmeleri takip etmek için hemen başvur.",
       "url": "https://www.youthall.com/tr/etkinlikler/birai-yapay-zeka-zirvesi-2026/"
     },
     {
       "id": "opp-live-2",
-      "title": "Youthall Diversity & Inclusion Career Summit 2026",
+      "title": "D&I Youthall Diversity & Inclusion Career Summit",
       "type": "Teknoloji Zirvesi",
       "deadline": "10 Aralık 2026",
       "deadline_iso": "2026-12-10",
       "urgency": "Bu Hafta",
       "location": "Online (TR)",
-      "agent_note": "Teknoloji ve iş dünyasında çeşitlilik ve kapsayıcılık odaklı online kariyer zirvesine katılarak önde gelen şirketlerin temsilcileriyle ağ kurabilirsiniz.",
+      "agent_note": "Kariyerinde çeşitlilik ve kapsayıcılık odaklı vizyon kazanmak için yarınki son başvuru tarihini kaçırma.",
       "url": "https://www.youthall.com/tr/etkinlikler/diversity-inclusion-career-summit-1/"
     },
     {
       "id": "opp-live-3",
-      "title": "İTÜ İMK 19. Bilişim Teknolojileri Zirvesi",
+      "title": "22. Genç AKADEMİ Sempozyumu",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "11 Aralık 2026",
+      "deadline_iso": "2026-12-11",
+      "urgency": "Bu Hafta",
+      "location": "İstanbul",
+      "agent_note": "Akademik ve sektörel birikimini artırmak için bu sempozyuma mutlaka göz atmalısın.",
+      "url": "https://www.youthall.com/tr/etkinlikler/22-genc-akademi/"
+    },
+    {
+      "id": "opp-live-4",
+      "title": "19. İTÜ Bilişim Teknolojileri Zirvesi",
       "type": "Teknoloji Zirvesi",
       "deadline": "12 Aralık 2026",
       "deadline_iso": "2026-12-12",
       "urgency": "Bu Hafta",
       "location": "İstanbul",
-      "agent_note": "İTÜ Maçka Kampüsü'nde düzenlenecek Türkiye'nin en köklü bilişim zirvelerinden birinde sektör devleriyle tanışma ve vizyoner oturumlara katılma fırsatını kaçırmayın.",
+      "agent_note": "Teknoloji dünyasının nabzını tutan bu zirveye katılmak için elini çabuk tut.",
       "url": "https://www.youthall.com/tr/etkinlikler/19-bilisim-teknolojileri-zirvesi/"
     },
     {
-      "id": "opp-live-4",
-      "title": "YouTalkZ Online Zirvesi 2026",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "16 Aralık 2026",
-      "deadline_iso": "2026-12-16",
-      "urgency": "Önümüzdeki Hafta",
-      "location": "Online (TR)",
-      "agent_note": "Geleceğin teknolojileri ve kariyer trendlerinin ele alınacağı interaktif online oturumlara katılarak kişisel ağınızı genişletin.",
-      "url": "https://www.youthall.com/tr/etkinlikler/youtalkz/"
-    },
-    {
       "id": "opp-live-5",
-      "title": "Build Your Content Machine with Claude Code",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "18 Aralık 2026",
-      "deadline_iso": "2026-12-18",
-      "urgency": "Önümüzdeki Hafta",
+      "title": "With Devin: Agentic AI Development Weekend Bootcamp",
+      "type": "Bootcamp",
+      "deadline": "12 Aralık 2026",
+      "deadline_iso": "2026-12-12",
+      "urgency": "Bu Hafta",
       "location": "İstanbul",
-      "agent_note": "Komünite Space'te gerçekleşecek bu geliştirici buluşmasında Claude API ve LLM araçları ile içerik üretimi otomasyonlarını doğrudan deneyimleyebilirsiniz.",
+      "agent_note": "Agentic AI üzerine pratik yapmak istiyorsan bu hafta sonu gerçekleşecek bu bootcamp'i kaçırma.",
       "url": "https://lu.ma/istanbul"
     },
     {
       "id": "opp-live-6",
-      "title": "YTÜ Show Yourself '26 Kariyer ve Teknoloji Etkinliği",
+      "title": "Show Yourself - YTÜ Kalite ve Verimlilik Kulübü",
       "type": "Teknoloji Zirvesi",
       "deadline": "21 Aralık 2026",
       "deadline_iso": "2026-12-21",
       "urgency": "Başvurular Açık",
       "location": "İstanbul",
-      "agent_note": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde teknoloji liderleriyle bir araya gelerek iş ve staj fırsatlarını yerinde değerlendirin.",
+      "agent_note": "Kariyer günleri kapsamında kendini göstermek ve network kurmak için harika bir etkinlik.",
       "url": "https://www.youthall.com/tr/etkinlikler/show-yourself-2/"
     },
     {
       "id": "opp-live-7",
-      "title": "Boğaziçi ENVC Angel Summit 2026",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "22 Aralık 2026",
-      "deadline_iso": "2026-12-22",
-      "urgency": "Başvurular Açık",
-      "location": "İstanbul",
-      "agent_note": "Boğaziçi Üniversitesi'nde teknoloji girişimciliği, melek yatırımcılık ve yapay zeka odaklı fikirlerin konuşulacağı prestijli bir zirve.",
-      "url": "https://lu.ma/istanbul"
-    },
-    {
-      "id": "opp-live-8",
       "title": "Herkes İçin Yapay Zeka Kulübü Bootcamp",
       "type": "Bootcamp",
       "deadline": "31 Aralık 2026",
       "deadline_iso": "2026-12-31",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Yapay zeka ekosistemine adım atmak, pratik uygulamalar geliştirmek ve topluluğun bir parçası olmak için yıl sonuna kadar başvurunuzu tamamlayın.",
+      "agent_note": "Yapay zeka dünyasına adım atmak için harika bir fırsat, yıl bitmeden yerini ayırtmalısın.",
       "url": "https://go.techcareer.net/wFlIh6"
     },
     {
-      "id": "opp-live-9",
-      "title": "Audit Career Summit 2027",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "7 Ocak 2027",
-      "deadline_iso": "2027-01-07",
-      "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "BT denetimi, siber güvenlik denetimi ve finansal teknolojiler alanında kariyer hedefleyenler için kaçırılmayacak online zirve.",
-      "url": "https://www.youthall.com/tr/etkinlikler/audit-career-summit-2/"
-    },
-    {
-      "id": "opp-live-10",
-      "title": "L'Oréal Brandstorm 2027 Tech & Innovation Challenge",
+      "id": "opp-live-8",
+      "title": "L'Oréal Brandstorm 2027",
       "type": "Case Study",
       "deadline": "28 Şubat 2027",
       "deadline_iso": "2027-02-28",
       "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "Yenilikçi teknolojiler ve sürdürülebilir teknoloji çözümleri geliştireceğiniz uluslararası fikir ve case study yarışmasında takımınızla yerinizi alın.",
+      "location": "Online (Global)",
+      "agent_note": "Global bir yarışmada yeteneklerini sergilemek ve inovatif çözümler üretmek için hemen kaydol.",
       "url": "https://www.youthall.com/tr/etkinlikler/l-oreal-brandstorm-2027/"
     },
     {
+      "id": "opp-live-9",
+      "title": "Kız Kardeşim Projesi: Üretken Yapay Zekâ Araçları ile İş Verimliliği",
+      "type": "Eğitim",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Sürekli Açık",
+      "location": "Online (TR)",
+      "agent_note": "AI araçlarını iş verimliliğinde kullanmayı öğrenmek için ücretsiz ve hızlı bir eğitim.",
+      "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
+    },
+    {
+      "id": "opp-live-10",
+      "title": "Kız Kardeşim Projesi: Mülakat Teknikleri ve Simülasyonlar",
+      "type": "Eğitim",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Sürekli Açık",
+      "location": "Online (TR)",
+      "agent_note": "Mülakatlarda öne çıkmak için pratik simülasyonları mutlaka denemelisin.",
+      "url": "https://www.youthall.com/tr/akademi/mulakat-teknikleri-ve-simulasyonlar/"
+    },
+    {
       "id": "opp-live-11",
-      "title": "Üretken Yapay Zekâ Araçları ile İş Verimliliği Eğitimi",
+      "title": "Coursera: The Best Python Boot Camps for 2027",
+      "type": "Bootcamp",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Hemen Başla",
+      "location": "Online (Global)",
+      "agent_note": "Python yetkinliklerini profesyonel seviyeye taşımak için global kaynakları değerlendir.",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9iNXBhcHFOamtJWWx0SWkxbm51ellnU1UwYnFuNTBpLWRzanVmTGh1SC1lbnkxdS16bWx3VDRnWnBNV0JFRDhwdEhZSnJCY25vRGVtWFh4TGltYkJQSnc?oc=5"
+    },
+    {
+      "id": "opp-live-12",
+      "title": "KDnuggets: The Only Free Course To Become a Data Engineer",
+      "type": "Eğitim",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Hemen Başla",
+      "location": "Online (Global)",
+      "agent_note": "Veri mühendisliği kariyeri için kapsamlı ve ücretsiz bir başlangıç kursu.",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOM2MxeE9iM05wRU1ET0REb29wV0E4VEJnRjFRdERFd2pwR1RCakNsNWRVWG5CVzVRNUJiOGZEQ25LT2xnMk1BX0EtcUpaT1AtY19GTVk3VjlURW5uenFNdVpCZ1h6SVVWVGFKU3RFeDVhdE5wT3A2OGVFVm5KUjN5SFp5WkZTTTA5bU9ma2s2bXBORjhGTTNrZVp3?oc=5"
+    },
+    {
+      "id": "opp-live-13",
+      "title": "Coursera: 7 Popular Cloud Security Certifications",
       "type": "Sertifika",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Hemen Başla",
-      "location": "Online (TR)",
-      "agent_note": "Generative AI araçlarını günlük iş akışlarınıza entegre ederek verimliliğinizi artırabileceğiniz ücretsiz ve sertifikalı online modül.",
-      "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
+      "location": "Online (Global)",
+      "agent_note": "Bulut güvenliği alanında uzmanlaşmak için en popüler sertifika programlarını incele.",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE10aW9ucENSRjhlMEoxWV9WRndMdDZzS2c1X3p3Vkh3bDBzMk54dVVlRzUyN09lYWlkc2xLVHdtTV9wVEdyT0pXeU9zM1NzT0dXcTR0WUliQXIxcDJPVW40NHJRN256Q0hyU1pVQVBvZmYxQXlKRVhvRjRyQQ?oc=5"
     }
   ]
 }
