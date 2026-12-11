@@ -1,220 +1,198 @@
 {
-  "last_updated": "10.12.2026 23:00",
-  "daily_briefing": "Bugün teknoloji dünyasında yapay zeka ajanlarının günlük iş akışlarına entegrasyonu hız kazanırken, kurumsal yazılım ve veri merkezi yatırımları stratejik bir dönemece girdi. Türkiye gündeminde ise yerli çip teknolojilerindeki somut ilerlemeler ve teknoloji girişimlerine yönelik büyük ölçekli yatırımlar öne çıkıyor.",
+  "last_updated": "12.12.2026 00:13",
+  "daily_briefing": "Bugün teknoloji dünyası OpenAI'ın video ve ses yetenekli yeni modeli GPT-6.3 Astra ile sarsılırken, Türkiye'de TÜBİTAK'ın yerli dil modeli BİLGE'nin kullanıma sunulması dijital egemenlik adına kritik bir adım oldu. Yapay zeka yatırımları ve donanım dünyasındaki hareketlilik, sektörün 2027'ye girerken hız kesmeyeceğini gösteriyor.",
   "tech_ai": [
     {
       "id": "tech-live-1",
-      "title": "Gemini in Chrome, AI yeteneklerini otomatik uygulama özelliğine kavuştu",
-      "summary": "Google, Chrome tarayıcısı içindeki Gemini entegrasyonunu güncelleyerek kullanıcıların kaydedilmiş AI becerilerini otomatik olarak uygulamasını sağladı. Kullanıcılar artık Gemini ile sohbet ederek yeni beceriler oluşturabiliyor ve talimatlarının yanına referans dosyaları ekleyerek daha hassas sonuçlar alabiliyor.",
-      "why_it_matters": "Tarayıcı tabanlı iş akışlarını otomatize ederek kullanıcıların verimliliğini artırıyor ve kişiselleştirilmiş AI asistan deneyimini web ortamına taşıyor.",
-      "tag": "AI Araçları",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
-      "date": "2026-12-10"
+      "title": "OpenAI, GPT-6.3 Astra modelini duyurdu",
+      "summary": "OpenAI, yeni amiral gemisi modeli GPT-6.3 Astra'yı piyasaya sürdü. Bu model, ses ve video verilerini artık parçalara ayırmadan doğrudan ve yerel olarak işleyebilme yeteneğine sahip olmasıyla önceki sürümlerden ayrılıyor.",
+      "why_it_matters": "Multimodal (çok modlu) işleme yeteneğinin yerel hale gelmesi, yapay zeka asistanlarının gerçek zamanlı tepki sürelerini ve anlama kapasitesini önemli ölçüde artırıyor.",
+      "tag": "Büyük Dil Modelleri",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "date": "2026-12-12"
     },
     {
       "id": "tech-live-2",
-      "title": "Instinct, Google Mesajlar ile RCS desteğine kavuştu",
-      "summary": "Yapay zeka asistanı Instinct, Google ile yapılan stratejik ortaklık sayesinde artık RCS (Zengin İletişim Hizmetleri) üzerinden doğrudan Google Mesajlar uygulaması içinde kullanılabiliyor. Kullanıcıların ek bir uygulama indirmesine gerek kalmadan, mesajlaşma arayüzü üzerinden AI ile etkileşime girmesine olanak tanınıyor.",
-      "why_it_matters": "AI asistanlarının ekosistem bağımsız, doğal iletişim kanallarına entegre edilmesi, kullanıcı benimseme oranlarını ciddi ölçüde artıracaktır.",
-      "tag": "AI Araçları",
+      "title": "SpaceX veri merkezleri için devasa duvar inşa ediyor",
+      "summary": "SpaceX, Colossus veri merkezlerinin çevresine 64 feet (yaklaşık 19,5 metre) yüksekliğinde bir duvar inşa etmeye başladı. Bu adım, veri merkezinin yarattığı gürültü nedeniyle bölge sakinleri tarafından açılan davalara bir yanıt niteliği taşıyor.",
+      "why_it_matters": "Büyük ölçekli yapay zeka altyapılarının çevresel etkileri ve yerel topluluklarla olan çatışmaları, teknoloji devlerinin fiziksel altyapı yönetiminde yeni zorluklarla karşılaştığını gösteriyor.",
+      "tag": "Donanım",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
-      "date": "2026-12-10"
+      "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+      "date": "2026-12-12"
     },
     {
       "id": "tech-live-3",
-      "title": "Google, yeni Gemini Transcribe modellerini duyurdu",
-      "summary": "Google, sesli transkripsiyon için geliştirdiği 'Gemini Transcribe Live 1' ve 'Gemini Transcribe 1' modellerini Gemini uygulamasına entegre etti. Bu modeller, yüksek doğruluk oranlarının yanı sıra 1.000'e kadar özel terim ekleme desteği sunarak profesyonel kullanım için optimize edildi.",
-      "why_it_matters": "Canlı konuşma ve uzun kayıtların metne dökülmesinde özelleştirilebilir terim desteği, özellikle teknik ve hukuki alanlarda büyük kolaylık sağlıyor.",
-      "tag": "Büyük Dil Modelleri",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
-      "date": "2026-12-10"
+      "title": "RISC-V ISA standartları ISO/IEC 26791 olarak onaylandı",
+      "summary": "Açık kaynaklı işlemci mimarisi RISC-V, ISA (Instruction Set Architecture) kılavuzlarının ISO/IEC 26791 uluslararası standardı olarak resmen onaylandığını duyurdu. Bu gelişme, mimarinin küresel endüstriyel kabulünü perçinliyor.",
+      "why_it_matters": "İşlemci tasarımında açık kaynaklı standartların uluslararası kabul görmesi, donanım dünyasında bağımlılıkları azaltarak inovasyonu hızlandıracak bir dönüm noktasıdır.",
+      "tag": "Açık Kaynak",
+      "source": "Hacker News",
+      "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
+      "date": "2026-12-12"
     },
     {
       "id": "tech-live-4",
-      "title": "Nscale, Nvidia'nın tasarruf politikaları nedeniyle Anthropic veri merkezini durdurdu",
-      "summary": "Nvidia'nın son dönemdeki mali disiplin ve tasarruf önlemleri, altyapı sağlayıcısı Nscale'i doğrudan etkiledi. Şirket, Anthropic için inşa edilmekte olan veri merkezi projesindeki çalışmaları belirsiz bir süreliğine durdurduğunu açıkladı.",
-      "why_it_matters": "AI endüstrisinin en büyük oyuncularından biri olan Anthropic'in altyapı genişleme planlarının sekteye uğraması, sektördeki donanım tedarik krizinin sürdüğünü gösteriyor.",
-      "tag": "Donanım",
+      "title": "SpaceX destekli ısı pompası girişimi 320 milyon dolar yatırım aldı",
+      "summary": "Karman adlı girişim, veri merkezlerini soğutmak için geliştirdiği yeni nesil ısı pompası teknolojisiyle 320 milyon dolar yatırım topladı. Şirket, 10 megavatlık ısıyı taşıyabilen sistemlerinin geleneksel soğutuculara göre %10 daha az enerji tükettiğini iddia ediyor.",
+      "why_it_matters": "Yapay zeka modellerinin artan enerji ihtiyacı, veri merkezi soğutma teknolojilerini sürdürülebilirlik açısından en kritik teknoloji alanlarından biri haline getiriyor.",
+      "tag": "AI Araçları",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
-      "date": "2026-12-10"
+      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+      "date": "2026-12-12"
     },
     {
       "id": "tech-live-5",
-      "title": "DeepSeek, 250 milyar dolar değerleme ile halka arz planlıyor",
-      "summary": "Yapay zeka girişimi DeepSeek, Şanghay borsasında gerçekleştirmeyi planladığı halka arz ile 250 milyar dolarlık bir piyasa değerine ulaşmayı hedefliyor. Şirketin bu iddialı hedefi, küresel AI pazarındaki rekabetin ne kadar büyük ölçekli sermayelerle döndüğünü kanıtlıyor.",
-      "why_it_matters": "Çin merkezli bir AI şirketinin bu denli yüksek değerleme hedefi, küresel AI yarışında ABD dışındaki merkezlerin de devasa yatırımlar topladığını gösteriyor.",
-      "tag": "Ekonomi",
-      "source": "Hacker News",
-      "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
-      "date": "2026-12-10"
+      "title": "LiveWire iflas bayrağını çekti",
+      "summary": "Harley-Davidson'ın elektrikli motosiklet girişimi LiveWire, artan işletme zararları ve negatif nakit akışı nedeniyle Chapter 11 iflas koruma başvurusunda bulundu. Şirket, Ekim ayından bu yana operasyonlarını sürdürmekte zorlanıyordu.",
+      "why_it_matters": "Elektrikli araç pazarındaki rekabetin yoğunluğu ve yüksek maliyetler, köklü markaların yan kuruluşlarının bile ayakta kalmasını zorlaştırıyor.",
+      "tag": "Donanım",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/transportation/1055143/harley-davidson-livewire-bankruptcy",
+      "date": "2026-12-12"
     },
     {
       "id": "tech-live-6",
-      "title": "Muse, Adobe ve HubSpot gibi iş platformlarıyla entegre oluyor",
-      "summary": "İş dünyasına yönelik AI platformu Muse, Shopify ve Slack gibi mevcut entegrasyonlarına Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero ve Zendesk'i de ekledi. Bu genişleme, Muse'un kurumsal iş akışlarında merkezi bir otomasyon katmanı olma hedefini güçlendiriyor.",
-      "why_it_matters": "Kurumsal yazılımların birbirleriyle AI aracılığıyla konuşabilmesi, operasyonel verimliliği artırarak manuel veri girişini minimize ediyor.",
+      "title": "Yapay zekanın ulusallaştırılması tartışmaları",
+      "summary": "ABD yetkilileri, yapay zeka araştırmalarını 'yumuşak ulusallaştırma' yoluyla kontrol altına almayı tartışıyor. Ancak araştırmacıların yabancı uyruklu olması veya yaşam tarzları gibi güvenlik taraması kriterleri, sektörde yetenek kaybı endişesi yaratıyor.",
+      "why_it_matters": "AI teknolojisinin stratejik bir ulusal güvenlik unsuru haline gelmesi, Silikon Vadisi'ndeki küresel yetenek havuzunun yönetimi konusunda ciddi bir politika krizine yol açıyor.",
       "tag": "AI Araçları",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
-      "date": "2026-12-10"
+      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
+      "date": "2026-12-12"
     },
     {
       "id": "tech-live-7",
-      "title": "ABD'de açık kaynaklı yapay zekaya yönelik yeni yasal kısıtlamalar",
-      "summary": "ABD Temsilciler Meclisi'ne sunulan iki yeni yasa tasarısı, açık ağırlıklı (open-weight) yapay zeka modellerini hedef alıyor. Tasarılar, KYC (Müşterini Tanı) kontrolleri ve belirli model ağırlıklarının yayınlanmasına yasak getirilmesini öngörüyor.",
-      "why_it_matters": "Açık kaynaklı AI topluluğu için ciddi bir tehdit oluşturan bu düzenlemeler, yapay zeka geliştirme süreçlerinde devlet denetiminin artacağını işaret ediyor.",
-      "tag": "Açık Kaynak",
-      "source": "Hacker News",
-      "url": "https://twitter.com/superalesha/status/2130956967006908910",
-      "date": "2026-12-10"
+      "title": "Matic, ev işleri için insansı robot geliştiriyor",
+      "summary": "Robot süpürge dünyasının tanınan ismi Matic, ev işlerine yardımcı olacak yeni insansı robotunu tanıttı. Küçük boyutlu, kameralı ve gözleri olan bu robot, ev içi temizlik ve düzenleme görevlerini üstlenmeyi hedefliyor.",
+      "why_it_matters": "Ev içi robotik çözümlerin basit süpürme işlerinden karmaşık ev yönetimi görevlerine evrilmesi, tüketici elektroniğinde yeni bir pazar segmenti oluşturuyor.",
+      "tag": "Donanım",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/tech/1055093/matic-droid-robot-tidier-teaser",
+      "date": "2026-12-12"
     },
     {
       "id": "tech-live-8",
-      "title": "Apple'ın 'Yönetilen Finansman' programı ödeme aksatıldığında uygulamaları kısıtlıyor",
-      "summary": "Apple'ın yeni 'Managed Financing' programı kapsamında satın alınan iPhone'lar, ödeme gecikmesi durumunda 'Kısıtlı Mod'a geçiyor. Bu modda telefon, sadece temel iletişim uygulamalarına izin vererek diğer tüm uygulamaları devre dışı bırakıyor.",
-      "why_it_matters": "Donanım ve finansal hizmetlerin bu denli sıkı bir şekilde birbirine bağlanması, kullanıcı hakları ve cihaz sahipliği konusunda yeni tartışmaları beraberinde getiriyor.",
+      "title": "Jensen Huang'ın Kongre sınavı sürüyor",
+      "summary": "Nvidia CEO'su Jensen Huang, çip sevkiyatı ve şirket yönetimiyle ilgili iddialar nedeniyle bu ay üçüncü kez Kongre'de ifade verdi. Şirketin hisseleri, Huang'ın Kasım sonundaki çıkışından sonra kazandığı tüm değeri geri verdi.",
+      "why_it_matters": "Yapay zeka donanım pazarının lideri olan Nvidia'nın yasal ve finansal baskı altında olması, tüm küresel AI tedarik zincirini etkileyebilecek bir risk faktörü oluşturuyor.",
       "tag": "Donanım",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/tech/1053739/apple-iphone-managed-financing-disable-apps",
-      "date": "2026-12-10"
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+      "date": "2026-12-12"
     }
   ],
   "turkey": [
     {
       "id": "tr-live-1",
-      "title": "Hercules, 41 milyon dolar yatırım aldı",
-      "summary": "Yapay zeka destekli kurumsal yazılım geliştirme girişimi Hercules, General Catalyst liderliğindeki A serisi yatırım turunda 41 milyon dolar fon sağladı. ABD merkezli şirket, aldığı bu yatırımla kurumsal yazılım süreçlerini AI ile modernize etmeyi hedefliyor.",
+      "title": "TÜBİTAK'ın yerli dil modeli BİLGE kullanıma sunuldu",
+      "summary": "TÜBİTAK BİLGEM tarafından geliştirilen Türkçe büyük dil modeli ailesi BİLGE, Türkçenin dil yapısını ve kültürel kodlarını merkeze alarak kullanıma açıldı. Model, yerli veri setleriyle eğitilerek Türkiye'nin dijital dil egemenliğini güçlendirmeyi hedefliyor.",
       "tag": "Teknoloji & Girişim",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/10/yapay-zeka-destekli-kurumsal-yazilim-gelistirme-girisimi-hercules-41-milyon-dolar-yatirim-aldi/",
-      "date": "2026-12-10"
+      "url": "https://webrazzi.com/2026/12/11/tubitakin-gelistirdigi-turkce-buyul-dil-modeli-ailesi-bilge-kullanima-sunuldu/",
+      "date": "2026-12-12"
     },
     {
       "id": "tr-live-2",
-      "title": "Bakan Kacır'dan yerli çip ve beyin çipi açıklaması",
-      "summary": "Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, Meclis'te yaptığı konuşmada ODTÜ MEMS bünyesinde üretilen yerli çiplerin detaylarını paylaştı. Füze çiplerinin yanı sıra nörolojik hastalıkların tedavisinde kullanılacak beyin çipi çalışmalarının devam ettiğini belirtti.",
-      "tag": "Teknoloji & Girişim",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/bakan-kacir-meclis-cip-cips-odtu-mems-beyin-cipi",
-      "date": "2026-12-10"
+      "title": "Yapay zeka destekli fintech girişimi Rogo 400 milyon dolar yatırım aldı",
+      "summary": "Fintech dünyasında yapay zeka çözümleri sunan Rogo, 3,75 milyar dolar değerleme üzerinden 400 milyon dolarlık E serisi yatırım turunu tamamladı. Bessemer Venture Partners ve General Catalyst liderliğindeki tur, girişimin küresel ölçekte büyümesini destekleyecek.",
+      "tag": "Ekonomi",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/11/rogo-3-75-milyar-dolar-degerleme-uzerinden-400-milyon-dolar-yatirim-aldi/",
+      "date": "2026-12-12"
     },
     {
       "id": "tr-live-3",
-      "title": "OpenAI, ChatGPT'de şiddet riskine karşı yeni önlemler alıyor",
-      "summary": "OpenAI, Moonshot ile iş birliği yaparak ChatGPT'de şiddet riski taşıyan davranışları tespit edip engellemek için yeni güvenlik protokollerini devreye alıyor. Şirket, riskli konuşmaları daha erken aşamada tespit ederek müdahale etmeyi amaçlıyor.",
+      "title": "Grok Bot artık Apple Watch'ta",
+      "summary": "xAI'ın geliştirdiği Grok Bot, Apple Watch uygulamasıyla giyilebilir teknoloji dünyasına adım attı. Kullanıcılar saat üzerinden sesli komutlarla etkileşime geçebilirken, yanıtlar metin olarak ekrana yansıtılıyor.",
       "tag": "Dijitalleşme",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/10/openai-siddet-riskine-karsi-chatgptde-yeni-guvenlik-onlemlerini-devreye-aliyor/",
-      "date": "2026-12-10"
+      "url": "https://webrazzi.com/2026/12/11/grok-bot-apple-watch-a-geldi/",
+      "date": "2026-12-12"
     },
     {
       "id": "tr-live-4",
-      "title": "Exa, 7 milyar dolar değerleme ile 500 milyon dolar yatırım aldı",
-      "summary": "Yapay zeka şirketi Exa, Menlo Ventures liderliğindeki D serisi yatırım turunda 500 milyon dolar yatırım alarak şirket değerlemesini 7 milyar dolara taşıdı. 2021 yılında kurulan şirket, hızlı büyümesiyle dikkat çekiyor.",
-      "tag": "Ekonomi",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/10/exa-7-milyar-dolar-degerleme-uzerinden-500-milyon-dolar-yatirim-aldi/",
-      "date": "2026-12-10"
+      "title": "Bartın'da maden kazası: 3 işçi hayatını kaybetti",
+      "summary": "Bartın'ın Amasra ilçesinde Hattat Holding iştiraki Hema Enerji'ye ait maden ocağında meydana gelen kazada 3 işçi yaşamını yitirdi. Yaralanan 13 işçinin hastanelerdeki tedavisi kritik durumda devam ediyor.",
+      "tag": "Gündem",
+      "source": "BBC Türkçe",
+      "url": "https://www.bbc.com/turkce/articles/c9kgm7vz3k1mo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-12"
     },
     {
       "id": "tr-live-5",
-      "title": "Google Gemini Transcribe modelleri Türkçe desteğiyle geldi",
-      "summary": "Google'ın yeni duyurduğu Gemini Transcribe Live 1 ve Gemini Transcribe 1 modelleri, Türkçe dahil onlarca dilde canlı konuşmaları ve 8 saate kadar olan ses kayıtlarını metne çevirebiliyor. Bu özellik, yerel kullanıcılar için büyük bir kolaylık sağlıyor.",
-      "tag": "Dijitalleşme",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/google-gemini-transcribe-1-live-1-turkce",
-      "date": "2026-12-10"
+      "title": "Dünya liderlerinin pasaport bilgileri sızdırıldı iddiası",
+      "summary": "Siber güvenlik araştırmacısı Eaton Zveare, dünya liderleri ve kraliyet ailesi mensuplarına ait pasaport ve vize bilgilerinin internette yayımlandığını iddia etti. Olay, küresel çapta büyük bir güvenlik tartışmasını tetikledi.",
+      "tag": "Gündem",
+      "source": "BBC Türkçe",
+      "url": "https://www.bbc.com/turkce/articles/ck8682x3e1zeo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-12"
     },
     {
       "id": "tr-live-6",
-      "title": "Mardin ve Siirt Belediye Başkanları görevlerine iade edildi",
-      "summary": "İçişleri Bakanlığı, Mardin Büyükşehir Belediye Başkanı Ahmet Türk ve Siirt Belediye Başkanı Sofya Alağaş'ın görevlerine iade edildiğini açıkladı. Ahmet Türk, kararın ardından yaptığı açıklamada Bahçeli'ye teşekkürlerini iletti.",
-      "tag": "Gündem",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/cjy5xvw41344o?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-10"
+      "title": "Kurumsal yapay zeka güvenliği şirketi Runlayer 90 milyon dolar yatırım aldı",
+      "summary": "Yapay zeka sistemlerinin güvenliğini sağlamaya odaklanan Runlayer, Iconiq liderliğindeki B serisi turda 90 milyon dolar yatırım aldı. Şirket, 850 milyon dolar değerlemeye ulaşarak kurumsal AI güvenliği alanındaki iddiasını artırdı.",
+      "tag": "Teknoloji & Girişim",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/11/runlayer-850-milyon-dolar-degerleme-uzerinden-90-milyon-dolar-yatirim-aldi/",
+      "date": "2026-12-12"
     },
     {
       "id": "tr-live-7",
-      "title": "Garanti BBVA Yatırım'dan algoritmik işlem robotları",
-      "summary": "Garanti BBVA Yatırım, eTrader platformu üzerinden piyasaları 7/24 takip eden ve yatırımcıların belirlediği stratejilere göre alım-satım sinyalleri üreten yeni algoritmik işlem hizmetini kullanıma sundu.",
-      "tag": "Ekonomi",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/10/garanti-bbva-yatirimdan-algoritmik-islemler-deneyimi-piyasalari-sizin-icin-takip-eden-sinyal-robotlari-etraderda/",
-      "date": "2026-12-10"
+      "title": "Samsung'dan motorlu katlanabilir telefon patenti",
+      "summary": "Samsung, yeni patent başvurusunda motor, mıknatıs ve sensörler kullanarak kendi kendine açılıp kapanabilen bir menteşe mekanizmasını tanıttı. Bu teknoloji, katlanabilir telefonların kullanım ömrünü ve konforunu artırmayı amaçlıyor.",
+      "tag": "Teknoloji & Girişim",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/samsung-katlanabilir-telefon-motorlu-mentese-patent",
+      "date": "2026-12-12"
     },
     {
       "id": "tr-live-8",
-      "title": "NASA'nın Ay Üssü projesinde İtalyan imzası",
-      "summary": "NASA'nın Ay'da kurmayı planladığı astronot yaşam ünitelerinin ilk 'astronot evi'nin İtalya'da üretilmesi için anlaşma sağlandı. Proje, derin uzay keşifleri için kritik bir adım olarak görülüyor.",
-      "tag": "Teknoloji & Girişim",
+      "title": "Ukrayna'da üst düzey askeri yetkililere bombalı saldırı",
+      "summary": "Kiev'de gerçekleşen bombalı araç saldırısında aralarında bir tuğgeneral ve bir albayın da bulunduğu dört kişi hayatını kaybetti. Ukraynalı yetkililer saldırıyı 'ulusal kahramanlara' yönelik bir suikast olarak nitelendirdi.",
+      "tag": "Gündem",
       "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/c9kgm745nvgvo?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-10"
+      "url": "https://www.bbc.com/turkce/articles/cm1dv157lxlro?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-12"
     }
   ],
   "opportunities": [
     {
       "id": "opp-live-1",
-      "title": "22. Genç AKADEMİ Sempozyumu",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "11 Aralık 2026",
-      "deadline_iso": "2026-12-11",
-      "urgency": "Bu Hafta",
-      "location": "İstanbul",
-      "agent_note": "Akademik ve teknolojik vizyonunu geliştirmek için yarınki son başvuru tarihini kaçırmadan incele.",
-      "url": "https://www.youthall.com/tr/etkinlikler/22-genc-akademi/"
-    },
-    {
-      "id": "opp-live-2",
-      "title": "19. İTÜ Bilişim Teknolojileri Zirvesi",
+      "title": "19. Bilişim Teknolojileri Zirvesi",
       "type": "Teknoloji Zirvesi",
       "deadline": "12 Aralık 2026",
       "deadline_iso": "2026-12-12",
-      "urgency": "Bu Hafta",
+      "urgency": "Son Gün",
       "location": "İstanbul",
-      "agent_note": "Sektörün öncü isimlerini dinlemek ve networking yapmak için İTÜ Maçka'daki bu zirveyi kaçırma.",
+      "agent_note": "Bugün son gün! İTÜ'deki bu zirveyi kaçırmamak için hemen kaydını tamamla.",
       "url": "https://www.youthall.com/tr/etkinlikler/19-bilisim-teknolojileri-zirvesi/"
     },
     {
-      "id": "opp-live-3",
-      "title": "With Devin: Agentic AI Development Weekend Bootcamp",
-      "type": "Bootcamp",
-      "deadline": "12 Aralık 2026",
-      "deadline_iso": "2026-12-12",
-      "urgency": "Bu Hafta",
-      "location": "İstanbul",
-      "agent_note": "Agentic AI üzerine uygulamalı bir hafta sonu geçirmek istiyorsan AltTab Kuluçka Merkezi'ndeki bu etkinliğe mutlaka göz at.",
-      "url": "https://lu.ma/istanbul"
-    },
-    {
-      "id": "opp-live-4",
+      "id": "opp-live-2",
       "title": "Youthall YouTalkZ Online Zirve",
       "type": "Teknoloji Zirvesi",
       "deadline": "16 Aralık 2026",
       "deadline_iso": "2026-12-16",
-      "urgency": "Başvurular Açık",
+      "urgency": "Bu Hafta",
       "location": "Online (TR)",
-      "agent_note": "Kariyer yolculuğunda ilham alabileceğin bu online zirveye kayıt olmayı unutma.",
+      "agent_note": "Kariyerini şekillendirecek bu online zirve için ajandana not almayı unutma.",
       "url": "https://www.youthall.com/tr/etkinlikler/youtalkz/"
     },
     {
-      "id": "opp-live-5",
+      "id": "opp-live-3",
       "title": "Show Yourself - YTÜ Kalite ve Verimlilik Kulübü",
       "type": "Teknoloji Zirvesi",
       "deadline": "21 Aralık 2026",
       "deadline_iso": "2026-12-21",
       "urgency": "Başvurular Açık",
       "location": "İstanbul",
-      "agent_note": "Kariyer günleri kapsamında şirketlerle tanışmak ve kendini göstermek için harika bir etkinlik.",
+      "agent_note": "Yıldız Teknik Üniversitesi'ndeki bu kariyer günleri, sektör profesyonelleriyle tanışmak için ideal.",
       "url": "https://www.youthall.com/tr/etkinlikler/show-yourself-2/"
     },
     {
-      "id": "opp-live-6",
+      "id": "opp-live-4",
       "title": "Herkes İçin Yapay Zeka Kulübü Bootcamp",
       "type": "Bootcamp",
       "deadline": "31 Aralık 2026",
@@ -225,48 +203,70 @@
       "url": "https://go.techcareer.net/wFlIh6"
     },
     {
+      "id": "opp-live-5",
+      "title": "Audit Career Summit",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "07 Ocak 2027",
+      "deadline_iso": "2027-01-07",
+      "urgency": "Başvurular Açık",
+      "location": "Online (TR)",
+      "agent_note": "Denetim ve teknoloji dünyasının kesişimini merak ediyorsan bu zirve tam sana göre.",
+      "url": "https://www.youthall.com/tr/etkinlikler/audit-career-summit-2/"
+    },
+    {
+      "id": "opp-live-6",
+      "title": "Women in Engineering Career Summit",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "04 Şubat 2027",
+      "deadline_iso": "2027-02-04",
+      "urgency": "Başvurular Açık",
+      "location": "Online (TR)",
+      "agent_note": "Mühendislik alanında kariyer yapan kadınlar için ilham verici bir platform.",
+      "url": "https://www.youthall.com/tr/etkinlikler/women-in-engineering-career-summit/"
+    },
+    {
       "id": "opp-live-7",
+      "title": "Global Impact Career Summit",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "17 Şubat 2027",
+      "deadline_iso": "2027-02-17",
+      "urgency": "Başvurular Açık",
+      "location": "Online (TR)",
+      "agent_note": "Küresel ölçekte etki yaratmak isteyen teknoloji tutkunları için kaçırılmayacak bir zirve.",
+      "url": "https://www.youthall.com/tr/etkinlikler/global-impact-career-summit-1/"
+    },
+    {
+      "id": "opp-live-8",
+      "title": "L'Oréal Brandstorm 2027",
+      "type": "Case Study",
+      "deadline": "28 Şubat 2027",
+      "deadline_iso": "2027-02-28",
+      "urgency": "Başvurular Açık",
+      "location": "Online (TR)",
+      "agent_note": "İnovasyon ve teknoloji odaklı bu yarışma, portfolyon için harika bir deneyim olabilir.",
+      "url": "https://www.youthall.com/tr/etkinlikler/l-oreal-brandstorm-2027/"
+    },
+    {
+      "id": "opp-live-9",
       "title": "Kız Kardeşim Projesi: Üretken Yapay Zekâ Araçları ile İş Verimliliği",
       "type": "Eğitim",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
-      "urgency": "Sürekli Açık",
+      "urgency": "Hemen Başla",
       "location": "Online (TR)",
       "agent_note": "Yapay zeka araçlarını iş verimliliğinde kullanmayı öğrenmek için ücretsiz ve hızlı bir eğitim.",
       "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
     },
     {
-      "id": "opp-live-8",
-      "title": "Microsoft Datacenter Academy Skilling Bootcamp",
-      "type": "Bootcamp",
-      "deadline": "Sürekli Açık",
-      "deadline_iso": "evergreen",
-      "urgency": "Sürekli Açık",
-      "location": "Online (Global)",
-      "agent_note": "Bulut teknolojileri ve datacenter yönetimi üzerine uzmanlaşmak isteyenler için global bir fırsat.",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNdF9nME11LWtuQ2RYVFNyOWl3ZGZpVkFqYlEta3dXMjFCQXN6c2l1NjQxakthQVpqSENBc0pVZXNDWVdFdE9zdmFOcXVzTjZVZDlVRVAzLUF0M3ZKT1g4ZHN1dkNXRHhfSnZmVjJNczJoVWRKNTZDUkFnTHNwdE4zYW42YVQ2NU5SV1FmdDVJZnBnMTZCYjhKd0xDaXIxbldjcVd0MlNsdzBHMW1fcjlWb3RfbkZNRkJNZ0Vqeg"
-    },
-    {
-      "id": "opp-live-9",
-      "title": "Google Cloud Data Engineer Professional Course",
-      "type": "Eğitim",
-      "deadline": "Sürekli Açık",
-      "deadline_iso": "evergreen",
-      "urgency": "Sürekli Açık",
-      "location": "Online (Global)",
-      "agent_note": "Veri mühendisliği kariyeri için en temel ve profesyonel eğitimlerden biri, mutlaka incele.",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOM2MxeE9iM05wRU1ET0REb29wV0E4VEJnRjFRdERFd2pwR1RCakNsNWRVWG5CVzVRNUJiOGZEQ25LT2xnMk1BX0EtcUpaT1AtY19GTVk3VjlURW5uenFNdVpCZ1h6SVVWVGFKU3RFeDVhdE5wT3A2OGVFVm5KUjN5SFp5WkZTTTA5bU9ma2s2bXBORjhGTTNrZVp3"
-    },
-    {
       "id": "opp-live-10",
-      "title": "Claude Code Course 2027",
-      "type": "Eğitim",
+      "title": "Coursera: Cloud Security Certifications",
+      "type": "Sertifika",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
-      "urgency": "Sürekli Açık",
+      "urgency": "Hemen Başla",
       "location": "Online (Global)",
-      "agent_note": "Yapay zeka destekli kodlama dünyasına adım atmak için güncel bir kaynak.",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQUZCUjRwOUVGcFdfMzd0bVY2ZEtzWklrbTJVV3ZvbjNDQVMxbUtoWVFOMEN3YjJ0S2ZvdjRLaXpJZ2ZqTWtqeHRtYmZSd0d5OW1sei0yZ2p5dlhESFdVbUpEcXNHa0lHdUhmNnZxbk9hbjVDS0dHMTZ3OGwwVURnVEx1Zw"
+      "agent_note": "Bulut güvenliği alanında uzmanlaşmak istiyorsan bu sertifika programlarına mutlaka göz at.",
+      "url": "https://www.coursera.org"
     }
   ]
 }
