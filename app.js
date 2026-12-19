@@ -3510,6 +3510,38 @@ function showQuickAssistantFeedback({ text, badges = [], isError = false, isLoad
  * Gemini'nin doğal dil tarih ifadelerini ("yarın", "pazartesi", "haftaya cuma")
  * %100 doğru YYYY-MM-DD tarihine çevirebilmesi için 14 günlük takvim referansı üretir.
  */
+function buildAssistantDataContext() {
+  const todayISO = getRelativeDateISO(0);
+
+  const tasksList = (state.tasks || []).slice(0, 40).map((t) => {
+    const done = isTaskCompletedOnDate(t, todayISO) ? "tamamlandı" : "aktif";
+    const rep = t.repeat && t.repeat !== "once" ? `, ${t.repeat}` : "";
+    return `[${t.id}] ${t.title} (${t.date || ""} ${t.time || ""}, ${t.category || ""}${rep}, ${done})`;
+  });
+
+  const notesList = (state.notes || []).slice(0, 40).map((n) => {
+    const preview = String(n.content || "").replace(/\s+/g, " ").trim().slice(0, 45);
+    return `[${n.id}] ${n.title || "Başlıksız"} (${n.category || "Genel"}${preview ? ` — ${preview}` : ""})`;
+  });
+
+  const tasteList = (state.tasteItems || []).slice(0, 40).map((item) => {
+    const kind = item.listType === "media" ? "film/dizi" : "yemek/mekan";
+    const sc = item.score !== "" && item.score !== null && item.score !== undefined ? `, ${item.score}/100` : "";
+    return `[${item.id}] ${item.name || "İsimsiz"} (${kind}${sc})`;
+  });
+
+  const shoppingList = (state.wishlistItems || []).slice(0, 40).map((item) => {
+    const st = item.bought ? "alındı" : "bekliyor";
+    return `[${item.id}] ${item.name || "İsimsiz"} (${item.category || "Ev"}, ${st})`;
+  });
+
+  return `MEVCUT KAYITLAR (Silme işlemlerinde buradaki id ve isimleri kullan):
+- Görevler/Rutinler: ${tasksList.length ? tasksList.join("; ") : "Yok"}
+- Notlarım: ${notesList.length ? notesList.join("; ") : "Yok"}
+- Film & Yemek: ${tasteList.length ? tasteList.join("; ") : "Yok"}
+- Alınacaklar: ${shoppingList.length ? shoppingList.join("; ") : "Yok"}`;
+}
+
 function buildAssistantSystemPrompt() {
   const now = new Date();
   const todayISO = toISODateString(now);
@@ -3528,18 +3560,23 @@ function buildAssistantSystemPrompt() {
     .map((c) => c.key)
     .join(" | ");
 
+  const dataContext = buildAssistantDataContext();
+
   return `Kişisel Ajan komut asistanısın. Bugün: ${todayISO} ${weekdayToday}, Saat: ${timeNow}.
 Takvim: ${days.join(", ")}.
 Önceki sohbet bağlamını hatırla. Yanıtını SADECE geçerli bir JSON objesi olarak döndür:
 {"reply":"Kısa ve net Türkçe yanıt/onay","actions":[{"type":"...","data":{...}}]}
 
+${dataContext}
+
 KURALLAR:
-- Sitedeki 4 ana modülün TAMAMINA (Planlayıcı, Notlarım, Film & Yemek, Alınacaklar) kayıt ekleyebilirsin.
-- Tek mesajda birden fazla farklı modüle talimat varsa HEPSİNİ sırayla "actions" dizisine ekle.
+- Sitedeki 4 ana modülün TAMAMINA (Planlayıcı, Notlarım, Film & Yemek, Alınacaklar) kayıt EKLEYEBİLİR ve mevcut kayıtlardan SİLEBİLİRSİN.
+- Tek mesajda birden fazla ekleme veya silme talimatı varsa (ör. "tamamlanan görevleri sil" veya "şu iki ürünü çıkar") HEPSİNİ sırayla "actions" dizisine ayrı aksiyonlar halinde ekle.
+- Silme komutlarında yukarıdaki MEVCUT KAYITLAR listesinden eşleşen kaydın tam "id" değerini ve başlık/isim bilgisini ("query") gönder. Eşleşen kayıt listede yoksa yine de "query" ile silme aksiyonu gönder veya kullanıcıya bulunamadığını belirt.
 - Sadece sohbet veya güncel bilgi sorusuysa "actions": [] döndür.
 - Alınacaklar için mevcut kategoriler: [${currentShoppingCats}]. Kullanıcı bu listede OLMAYAN bir kategori söylerse (ör. Giyim, Saat, Mutfak), ÖNCE "add_shopping_category" aksiyonuyla o kategoriyi uygun bir emojiyle oluştur, ARDINDAN "add_shopping" ile ürünü o kategoriye ekle.
 
-AKSİYON ŞEMALARI:
+AKSİYON ŞEMALARI (EKLEME):
 1) Planlayıcı / Takvim ("add_task"):
    {"title":"","category":"İş/Ders|Ödev/Sunum|İlaç|Spor|Kişisel","date":"YYYY-MM-DD","time":"HH:MM","repeat":"once|daily|weekly|monthly","persistent":true,"weekdays":[1,3,5],"notes":""} (0=Paz,1=Pzt,2=Sal,3=Çar,4=Per,5=Cum,6=Cmt)
 2) Notlarım ("add_note"):
@@ -3549,7 +3586,17 @@ AKSİYON ŞEMALARI:
 4) Alınacaklar Yeni Kategori ("add_shopping_category"):
    {"name":"Kategori Adı","emoji":"🏷️"}
 5) Alınacaklar Ürün Ekle ("add_shopping"):
-   {"category":"Mevcut veya yeni kategori adı","name":"","price":0,"note":""}`;
+   {"category":"Mevcut veya yeni kategori adı","name":"","price":0,"note":""}
+
+AKSİYON ŞEMALARI (SİLME):
+6) Görev / Rutin Sil ("delete_task"):
+   {"id":"kayıt-id","query":"görev başlığı"}
+7) Not Sil ("delete_note"):
+   {"id":"kayıt-id","query":"not başlığı veya içeriği"}
+8) Film / Yemek Puanı Sil ("delete_rating"):
+   {"id":"kayıt-id","query":"film/dizi veya mekan adı","listType":"food|media"}
+9) Alınacak Ürün Sil ("delete_shopping"):
+   {"id":"kayıt-id","query":"ürün adı"}`;
 }
 
 /**
@@ -3797,14 +3844,78 @@ function normalizeWishlistCategory(rawCat) {
   return category ? category.key : "Ev";
 }
 
+function findItemIndexForDeletion(list, id, query, primaryFields = ["title", "name"], secondaryFields = []) {
+  if (!Array.isArray(list) || list.length === 0) return -1;
+
+  const cleanId = String(id || "").trim();
+  if (cleanId) {
+    const exactIdx = list.findIndex((item) => item && String(item.id || "").trim() === cleanId);
+    if (exactIdx !== -1) return exactIdx;
+  }
+
+  const cleanQuery = String(query || "").trim().toLocaleLowerCase("tr-TR");
+  if (!cleanQuery) return -1;
+
+  const primaryIdx = list.findIndex((item) => {
+    if (!item) return false;
+    return primaryFields.some((field) =>
+      String(item[field] || "").toLocaleLowerCase("tr-TR").includes(cleanQuery)
+    );
+  });
+  if (primaryIdx !== -1) return primaryIdx;
+
+  if (secondaryFields.length > 0) {
+    return list.findIndex((item) => {
+      if (!item) return false;
+      return secondaryFields.some((field) =>
+        String(item[field] || "").toLocaleLowerCase("tr-TR").includes(cleanQuery)
+      );
+    });
+  }
+
+  return -1;
+}
+
+function resolveDeleteActionType(rawType, data) {
+  if (
+    rawType === "delete_task" ||
+    rawType === "delete_note" ||
+    rawType === "delete_rating" ||
+    rawType === "delete_shopping"
+  ) {
+    return rawType;
+  }
+  if (rawType !== "delete") return rawType;
+
+  const cat = String(data.category || data.module || data.target || "").toLocaleLowerCase("tr-TR");
+  if (cat.includes("task") || cat.includes("görev") || cat.includes("rutin") || cat.includes("takvim") || cat.includes("plan")) {
+    return "delete_task";
+  }
+  if (cat.includes("note") || cat.includes("not")) {
+    return "delete_note";
+  }
+  if (cat.includes("rating") || cat.includes("taste") || cat.includes("film") || cat.includes("dizi") || cat.includes("yemek") || cat.includes("mekan")) {
+    return "delete_rating";
+  }
+  if (cat.includes("shop") || cat.includes("wish") || cat.includes("alın") || cat.includes("ürün")) {
+    return "delete_shopping";
+  }
+  return rawType;
+}
+
 /**
- * Groq'tan dönen `actions` dizisindeki tüm işlemleri sırayla uygular,
- * ilgili localStorage anahtarlarına kaydeder ve tüm arayüzü anında günceller.
+ * Groq'tan dönen `actions` dizisindeki tüm ekleme/silme işlemlerini sırayla uygular,
+ * ilgili localStorage anahtarlarına + Firestore'a kaydeder ve tüm arayüzü anında günceller.
  */
 function executeAssistantActions(actions) {
-  if (!Array.isArray(actions) || actions.length === 0) return [];
+  if (!Array.isArray(actions) || actions.length === 0) {
+    return { appliedBadges: [], deletedConfirmations: [], deleteNotFoundCount: 0, totalDeleteActions: 0 };
+  }
 
   const appliedBadges = [];
+  const deletedConfirmations = [];
+  let deleteNotFoundCount = 0;
+  let totalDeleteActions = 0;
   let tasksChanged = false;
   let notesChanged = false;
   let tasteChanged = false;
@@ -3813,8 +3924,9 @@ function executeAssistantActions(actions) {
 
   actions.forEach((actionObj) => {
     if (!actionObj || typeof actionObj !== "object") return;
-    const type = String(actionObj.type || "").trim();
-    const data = actionObj.data && typeof actionObj.data === "object" ? actionObj.data : {};
+    const rawType = String(actionObj.type || "").trim();
+    const data = actionObj.data && typeof actionObj.data === "object" ? actionObj.data : actionObj;
+    const type = resolveDeleteActionType(rawType, data);
     const now = Date.now();
 
     if (type === "add_task") {
@@ -3969,6 +4081,80 @@ function executeAssistantActions(actions) {
       appliedBadges.push(
         `Alınacak (${category}): ${name}${price !== "" ? ` (${formatTRY(price)} ₺)` : ""}`
       );
+    } else if (type === "delete_task") {
+      totalDeleteActions += 1;
+      const query = data.query || data.title || data.name || "";
+      const idx = findItemIndexForDeletion(state.tasks, data.id, query, ["title"], ["notes"]);
+      if (idx !== -1) {
+        const [removed] = state.tasks.splice(idx, 1);
+        tasksChanged = true;
+        const label = removed.title || "Görev";
+        appliedBadges.push(`Silindi (Görev): ${label}`);
+        deletedConfirmations.push(`✅ '${label}' görevi silindi.`);
+      } else {
+        deleteNotFoundCount += 1;
+      }
+    } else if (type === "delete_note") {
+      totalDeleteActions += 1;
+      const query = data.query || data.title || data.name || "";
+      const idx = findItemIndexForDeletion(state.notes, data.id, query, ["title"], ["content"]);
+      if (idx !== -1) {
+        const [removed] = state.notes.splice(idx, 1);
+        if (state.editingNoteId === removed.id) {
+          resetNoteFormState();
+        }
+        notesChanged = true;
+        const label = removed.title || "Not";
+        appliedBadges.push(`Silindi (Not): ${label}`);
+        deletedConfirmations.push(`✅ '${label}' notu silindi.`);
+      } else {
+        deleteNotFoundCount += 1;
+      }
+    } else if (type === "delete_rating") {
+      totalDeleteActions += 1;
+      const query = data.query || data.name || data.title || "";
+      const rawListType = String(data.listType || "").toLocaleLowerCase("tr-TR");
+      let idx = -1;
+      if (data.id) {
+        idx = findItemIndexForDeletion(state.tasteItems, data.id, "", ["name"], ["note"]);
+      }
+      if (idx === -1 && (rawListType === "food" || rawListType === "media")) {
+        const cleanQuery = String(query || "").trim().toLocaleLowerCase("tr-TR");
+        if (cleanQuery) {
+          idx = state.tasteItems.findIndex(
+            (item) =>
+              item &&
+              item.listType === rawListType &&
+              String(item.name || "").toLocaleLowerCase("tr-TR").includes(cleanQuery)
+          );
+        }
+      }
+      if (idx === -1) {
+        idx = findItemIndexForDeletion(state.tasteItems, "", query, ["name"], ["note"]);
+      }
+      if (idx !== -1) {
+        const [removed] = state.tasteItems.splice(idx, 1);
+        tasteChanged = true;
+        const typeTR = removed.listType === "food" ? "Yemek/Mekan" : "Film/Dizi";
+        const label = removed.name || "Kayıt";
+        appliedBadges.push(`Silindi (${typeTR}): ${label}`);
+        deletedConfirmations.push(`✅ '${label}' (${typeTR}) kaydı silindi.`);
+      } else {
+        deleteNotFoundCount += 1;
+      }
+    } else if (type === "delete_shopping") {
+      totalDeleteActions += 1;
+      const query = data.query || data.name || data.title || "";
+      const idx = findItemIndexForDeletion(state.wishlistItems, data.id, query, ["name"], ["note"]);
+      if (idx !== -1) {
+        const [removed] = state.wishlistItems.splice(idx, 1);
+        wishlistChanged = true;
+        const label = removed.name || "Ürün";
+        appliedBadges.push(`Silindi (Alınacak): ${label}`);
+        deletedConfirmations.push(`✅ '${label}' alınacaklar listesinden silindi.`);
+      } else {
+        deleteNotFoundCount += 1;
+      }
     }
   });
 
@@ -4000,7 +4186,7 @@ function executeAssistantActions(actions) {
   }
 
   updateSummaryCounters();
-  return appliedBadges;
+  return { appliedBadges, deletedConfirmations, deleteNotFoundCount, totalDeleteActions };
 }
 
 function setAssistantBusyState(isBusy) {
@@ -4072,15 +4258,26 @@ async function handleAssistantCommandSubmit(rawText, source = "quick") {
 
     const result = await callGeminiAssistantAPI(command, apiKey, webSearchContext);
     const actions = Array.isArray(result?.actions) ? result.actions : [];
-    const appliedBadges = executeAssistantActions(actions);
+    const execResult = executeAssistantActions(actions);
+    const appliedBadges = execResult.appliedBadges;
     if (useWebSearch && webSearchContext) {
       appliedBadges.unshift("🌐 Web'de Arandı (Tavily)");
     }
-    const replyText =
-      String(result?.reply || "").trim() ||
-      (appliedBadges.length > 0
-        ? "Talimatınız başarıyla uygulandı."
-        : "Mesajınız alındı.");
+
+    let replyText = String(result?.reply || "").trim();
+    if (execResult.totalDeleteActions > 0 && execResult.deletedConfirmations.length === 0) {
+      // Silme komutu verildi ama hiçbir kayıt eşleşmedi
+      replyText = "Silinecek eşleşen bir kayıt bulunamadı.";
+    } else if (execResult.deletedConfirmations.length > 0) {
+      const confirmBlock = execResult.deletedConfirmations.join("\n");
+      const hasOtherActions = appliedBadges.length > execResult.deletedConfirmations.length;
+      replyText = hasOtherActions && replyText ? `${replyText}\n${confirmBlock}` : confirmBlock;
+    } else if (!replyText) {
+      replyText =
+        appliedBadges.length > 0
+          ? "Talimatınız başarıyla uygulandı."
+          : "Mesajınız alındı.";
+    }
 
     state.assistantMessages.push({
       id: "msg-a-" + Date.now(),
