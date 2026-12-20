@@ -1,198 +1,165 @@
 {
-  "last_updated": "19.12.2026 13:14",
-  "daily_briefing": "Bugün teknoloji dünyasında yapay zeka modellerinin gerçek zamanlı etkileşim yetenekleri ve güvenlik tartışmaları öne çıkarken, Türkiye'de fintech yatırımları ve savunma sanayii başarıları dikkat çekiyor. Yapay zeka entegrasyonları hem bireysel kullanıcı deneyimini hem de kurumsal iş akışlarını kökten dönüştürmeye devam ediyor.",
+  "last_updated": "20.12.2026 13:19",
+  "daily_briefing": "Bugün teknoloji dünyasında yapay zeka modellerinin entegrasyonu ve güvenlik tartışmaları ön plandayken, Türkiye'de fintech yatırımları ve dijital dönüşüm odaklı gelişmeler dikkat çekiyor. Yapay zeka araçlarının günlük iş akışlarına dahil edilmesi, hem verimlilik hem de etik denetim süreçlerini yeni bir boyuta taşıyor.",
   "tech_ai": [
     {
       "id": "tech-live-1",
-      "title": "OpenAI, ChatGPT'ye Canlı Video Sohbet Özelliğini Ekledi",
-      "summary": "OpenAI, ChatGPT platformuna kullanıcıların telefon kameraları aracılığıyla çevrelerini göstermelerine olanak tanıyan canlı video sohbet özelliğini entegre etti. Bu sayede model, kullanıcının gördüğü nesneleri veya ortamı analiz ederek gerçek zamanlı yanıtlar verebiliyor.",
-      "why_it_matters": "Yapay zekanın görsel dünyayı anlamlandırma yeteneği, asistanların fiziksel dünyadaki görevlerde daha aktif rol almasını sağlıyor.",
+      "title": "OpenAI, ChatGPT'ye Canlı Video Sohbet Özelliği Ekledi",
+      "summary": "OpenAI, ChatGPT platformuna gerçek zamanlı video sohbet yeteneği kazandırdı. Kullanıcılar, telefon kameralarını kullanarak çevrelerindeki nesneleri veya durumları yapay zekaya gösterebiliyor ve bu görsel veriler üzerinden anlık analiz ve yanıt alabiliyorlar.",
+      "why_it_matters": "Multimodal yapay zeka etkileşimini bir adım öteye taşıyarak, yapay zekanın fiziksel dünyayı anlama kapasitesini artırıyor.",
       "tag": "AI Araçları",
       "source": "TechCrunch AI",
       "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
-      "date": "2026-12-19"
+      "date": "2026-12-20"
     },
     {
       "id": "tech-live-2",
-      "title": "Thinking Machines Gerçek Zamanlı AI Modelini Başlattı",
-      "summary": "Mira Murati liderliğindeki Thinking Machines, uzun süredir beklenen gerçek zamanlı yapay zeka modelini sınırlı ön izlemeye açtı. Model, düşük gecikme süresiyle dinleme, konuşma ve ekran izleme gibi karmaşık görevleri eş zamanlı olarak gerçekleştirebiliyor.",
-      "why_it_matters": "Gerçek zamanlı etkileşim, yapay zeka asistanlarının doğal bir çalışma arkadaşı gibi konumlanmasına olanak tanıyor.",
-      "tag": "Büyük Dil Modelleri",
+      "title": "FAA Çalışanı, Hava Trafik Kontrolünde Yapay Zeka Karmaşasına Dikkat Çekti",
+      "summary": "Federal Havacılık İdaresi'nden (FAA) bir ihbarcı, SMART adlı yapay zeka aracının hava trafik kontrol sistemlerine aceleyle entegre edilmesinin operasyonel karmaşaya yol açtığını belirtti. Kontrolörlerin bu yeni sistem nedeniyle ciddi bir hayal kırıklığı yaşadığı ifade ediliyor.",
+      "why_it_matters": "Kritik altyapılarda yapay zeka kullanımının güvenlik ve insan-makine iş birliği açısından taşıdığı riskleri gözler önüne seriyor.",
+      "tag": "AI Güvenliği",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-      "date": "2026-12-19"
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "date": "2026-12-20"
     },
     {
       "id": "tech-live-3",
-      "title": "ChatGPT'nin Skydive Ses Kontrolü Windows'a Geldi",
-      "summary": "OpenAI, daha önce sadece macOS için yayınlanan Skydive ses kontrol modunu Windows masaüstü uygulamasına getirdi. Şirket ayrıca bu gelişmiş ses özelliğini daha uygun fiyatlı abonelik planlarına da geçici süreliğine açtı.",
-      "why_it_matters": "Sesli etkileşimin masaüstü platformlarda yaygınlaşması, üretkenlik araçlarının kullanımını daha erişilebilir kılıyor.",
-      "tag": "AI Araçları",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
-      "date": "2026-12-19"
+      "title": "EFF, Google Arama'dan Yapay Zeka Özetlerini Kaldıran Eklenti Çıkardı",
+      "summary": "Elektronik Sınır Vakfı (EFF), Google ve Bing arama sonuçlarında yer alan yapay zeka tarafından oluşturulmuş özetleri kaldırmak isteyen kullanıcılar için ücretsiz bir tarayıcı eklentisi yayınladı. Vakıf, Google'ı yapay zeka özetlerini devre dışı bırakma seçeneği sunmaya çağırıyor.",
+      "why_it_matters": "Kullanıcıların dijital içerik üzerindeki kontrolünü ve arama deneyimindeki tarafsızlığı savunması açısından önemli bir adım.",
+      "tag": "Dijital Haklar",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+      "date": "2026-12-20"
     },
     {
       "id": "tech-live-4",
-      "title": "Gitlab.com Artık Kuantum Sonrası SSH Anahtarlarını Destekliyor",
-      "summary": "Gitlab, gelecekteki kuantum bilgisayarların oluşturabileceği şifreleme risklerine karşı önlem olarak post-quantum (kuantum sonrası) SSH anahtarı desteğini platformuna ekledi. Bu adım, geliştiricilerin kod depolarını daha güvenli hale getirmeyi amaçlıyor.",
-      "why_it_matters": "Kuantum bilgisayarların mevcut şifreleme standartlarını kırma potansiyeline karşı proaktif bir güvenlik önlemi niteliğinde.",
-      "tag": "Siber Güvenlik",
-      "source": "Hacker News",
-      "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
-      "date": "2026-12-19"
+      "title": "Thinking Machines, Gerçek Zamanlı Yapay Zeka Modelini Yayınladı",
+      "summary": "Murati liderliğindeki Thinking Machines, yedi ay önce duyurduğu gerçek zamanlı yapay zeka modelini sınırlı önizleme ile kullanıma sundu. Şirket, zorlu bir yılın ardından bu hamleyle teknolojik kapasitesini kanıtlamayı hedefliyor.",
+      "why_it_matters": "Düşük gecikmeli yapay zeka modellerinin rekabetçi piyasadaki yerini sağlamlaştırması açısından kritik bir gelişme.",
+      "tag": "Büyük Dil Modelleri",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "date": "2026-12-20"
     },
     {
       "id": "tech-live-5",
-      "title": "EFF, Google'dan Arama Sonuçlarında AI Özetlerini Kapatma Seçeneği İstiyor",
-      "summary": "Dijital haklar grubu EFF, Google'ın arama sonuçlarındaki yapay zeka özetlerini devre dışı bırakma seçeneği sunması gerektiğini savunuyor. Bu amaçla, tarayıcılardan AI özetlerini kaldıran ücretsiz bir eklenti yayınladılar.",
-      "why_it_matters": "Kullanıcıların bilgiye erişim yöntemleri üzerinde kontrol sahibi olması, dijital haklar ve şeffaflık açısından kritik önem taşıyor.",
-      "tag": "AI Araçları",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
-      "date": "2026-12-19"
+      "title": "TypeScript İçin Yeni Content Mapper API",
+      "summary": "TypeScript ekosistemine eklenen yeni Content Mapper API, geliştiricilerin veri eşleme süreçlerini ciddi oranda kolaylaştırıyor. Geliştiriciler, bu yeni araçla karmaşık veri yapılarını daha verimli bir şekilde yönetebilecek.",
+      "why_it_matters": "Yazılım geliştirme süreçlerinde tip güvenliğini ve veri işleme hızını artırarak geliştirici verimliliğine doğrudan katkı sağlıyor.",
+      "tag": "Yazılım Geliştirme",
+      "source": "Hacker News",
+      "url": "https://colinhacks.com/essays/typescript-content-mappers",
+      "date": "2026-12-20"
     },
     {
       "id": "tech-live-6",
-      "title": "FTC ve DOJ'dan 'Ters Satın Alımlar' İçin Antitröst Uyarısı",
-      "summary": "ABD'nin düzenleyici kurumları FTC ve DOJ, büyük teknoloji şirketlerinin yapay zeka girişimlerini yetenek ve teknoloji transferi amacıyla satın aldığı 'ters satın alımların' (reverse acquihires) artık daha sıkı antitröst incelemesine tabi tutulacağını açıkladı.",
-      "why_it_matters": "Bu düzenleme, yapay zeka pazarındaki tekelleşmeyi engellemek ve rekabeti korumak adına önemli bir hukuki adım.",
-      "tag": "Politika & Hukuk",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-      "date": "2026-12-19"
+      "title": "AMD'nin Venice SoC Mimarisi Detaylandı",
+      "summary": "Chips and Cheese analizi, AMD'nin yeni Venice SoC (System on Chip) mimarisinin veri kanalları üzerindeki optimizasyonlarını inceledi. Yeni mimari, yüksek performanslı veri işleme görevlerinde önemli mimari iyileştirmeler sunuyor.",
+      "why_it_matters": "Donanım dünyasında işlemci mimarilerinin veri trafiğini yönetme biçimi, gelecekteki yapay zeka iş yükleri için belirleyici olacak.",
+      "tag": "Donanım",
+      "source": "Hacker News",
+      "url": "https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data",
+      "date": "2026-12-20"
     },
     {
       "id": "tech-live-7",
-      "title": "Anthropic AI Araştırmalarında Güvenlik Önlemlerini Genişletiyor",
-      "summary": "Anthropic, yapay zeka modellerinin geliştirilme hızına dair endişeler üzerine güvenlik protokollerini güncellediğini duyurdu. Şirket, modellerin daha güvenli ve kontrollü bir şekilde eğitilmesi için yeni kısıtlamalar ve denetim mekanizmaları getiriyor.",
-      "why_it_matters": "Yapay zeka güvenliği, modellerin kontrolsüz gelişimini engellemek için sektör genelinde standart haline gelmeye başlıyor.",
-      "tag": "Büyük Dil Modelleri",
+      "title": "ESP-DECT: 5 Dolarlık ESP32-S3 ile DECT İstasyonu",
+      "summary": "Geliştiriciler, özel bir DECT çipine ihtiyaç duymadan, sadece 5 dolarlık bir ESP32-S3 mikrodenetleyici kullanarak bir DECT baz istasyonu oluşturmayı başardı. Bu proje, donanım hackleme dünyasında düşük maliyetli çözümler için yeni bir kapı açıyor.",
+      "why_it_matters": "Düşük maliyetli donanımların karmaşık iletişim protokollerini yazılım tabanlı olarak yönetebileceğini kanıtlıyor.",
+      "tag": "Donanım",
       "source": "Hacker News",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "date": "2026-12-19"
+      "url": "https://github.com/gianklug/esp-dect",
+      "date": "2026-12-20"
     },
     {
       "id": "tech-live-8",
-      "title": "Martin Casado: AI Güvenlik Kıyametinden Korkmamalıyız",
-      "summary": "Andreessen Horowitz'in önde gelen yatırımcılarından Martin Casado, yapay zekanın yaratabileceği güvenlik riskleri hakkındaki endişelerin abartılı olduğunu savunuyor. Casado, yapay zekanın sunduğu fırsatların, potansiyel güvenlik tehditlerinden çok daha büyük olduğunu belirtiyor.",
-      "why_it_matters": "Sektörün önde gelen isimlerinin risk algısını anlamak, teknoloji yatırımlarının yönünü belirlemek açısından değerlidir.",
+      "title": "Anthropic ve Güvenlik Odaklı Geliştirme Tartışmaları",
+      "summary": "Anthropic, yapay zeka geliştirme hızını yavaşlatma ve güvenlik önlemlerini artırma stratejisini savunurken, Wall Street yatırımcıları trilyon dolarlık gelir beklentisiyle hızlanma yanlısı bir tavır sergiliyor. Şirket, popüler olmayan bu yaklaşımın uzun vadeli güvenlik için gerekli olduğunu belirtiyor.",
+      "why_it_matters": "Yapay zeka etiği ile ticari büyüme arasındaki çatışmanın kurumsal düzeydeki en somut örneklerinden birini oluşturuyor.",
       "tag": "AI Araçları",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
-      "date": "2026-12-19"
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+      "date": "2026-12-20"
     }
   ],
   "turkey": [
     {
       "id": "tr-live-1",
-      "title": "Yapay Zeka Destekli Fintech Girişimi Crux 100 Milyon Dolar Yatırım Aldı",
-      "summary": "Türkiye merkezli yapay zeka destekli fintech girişimi Crux, C serisi yatırım turunda 100 milyon dolar fon topladı. Yatırım turuna G2 Venture Partners ve California State Teachers Retirement System gibi önemli kurumlar katıldı.",
+      "title": "Fintech Girişimi Crux'tan 100 Milyon Dolar Yatırım",
+      "summary": "Yapay zeka destekli fintech girişimi Crux, G2 Venture Partners ve California State Teachers Retirement System liderliğindeki C serisi yatırım turunda 100 milyon dolar fon sağladı. Şirket, bu yatırımı yapay zeka tabanlı finansal çözümlerini ölçeklendirmek için kullanacak.",
       "tag": "Teknoloji & Girişim",
       "source": "Webrazzi",
       "url": "https://webrazzi.com/2026/12/18/yapay-zeka-destekli-fintech-girisimi-crux-100-milyon-dolar-yatirim-aldi/",
-      "date": "2026-12-19"
+      "date": "2026-12-20"
     },
     {
       "id": "tr-live-2",
-      "title": "ASELSAN TOLUN F, F-16'dan Dörtlü Atış Testini Başarıyla Tamamladı",
-      "summary": "ASELSAN tarafından geliştirilen TOLUN F akıllı mühimmatı, F-16 savaş uçağından yapılan dörtlü salvo atış testini başarıyla geçti. Mühimmat, tek koordinat üzerinden birden fazla hedefe aynı anda angaje olabilme yeteneğiyle dikkat çekiyor.",
-      "tag": "Dijitalleşme",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/aselsan-tolun-f-f-16-dan-tek-atista-dort-vurus-yapti",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "tr-live-3",
-      "title": "OpenAI, ChatGPT'nin Dots Asistanını Apple Watch'a Getirdi",
-      "summary": "OpenAI, kişisel yapay zeka ajanı Dots'u Apple Watch kullanıcılarına sundu. Kullanıcılar artık iPhone'a ihtiyaç duymadan saat üzerinden Dots ile sesli mesajlaşabiliyor ve hızlı yanıtlar alabiliyor.",
-      "tag": "Teknoloji & Girişim",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/18/openai-chatgpt-nin-dots-asistanini-apple-watch-a-getirdi/",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "tr-live-4",
-      "title": "Turknet Tek Fiyat Dönemini Sonlandırıyor",
-      "summary": "Turknet, 2027 yılı itibarıyla yeni bir fiyatlandırma modeline geçeceğini duyurdu. Şirket, altyapı türüne göre farklılaşan bir ücretlendirme politikası uygulayarak tek fiyat dönemini sona erdiriyor.",
-      "tag": "Ekonomi",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/turknet-tek-fiyat-donemi-sona-eriyor-gigafiber-e-zam-yok",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "tr-live-5",
-      "title": "Mistral AI'dan İki Yeni Yapay Zeka Modeli: 5 Nano ve 5 Flash",
-      "summary": "Fransız yapay zeka girişimi Mistral AI, Nvidia iş birliğiyle geliştirdiği Mistral 5 Nano ve Mistral 5 Flash modellerini tanıttı. Bu açık ağırlıklı modeller, yüksek performans ve verimlilik odaklı geliştirildi.",
-      "tag": "Teknoloji & Girişim",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/18/mistral-iki-yeni-yapay-zeka-modeli-tanitti/",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "tr-live-6",
-      "title": "Konut Fiyat Endeksi Verileri Açıklandı",
-      "summary": "TCMB verilerine göre Konut Fiyat Endeksi kasım ayında aylık %1,3 artış gösterdi. Yıllık nominal artış %19,5 seviyesinde gerçekleşirken, enflasyondan arındırılmış reel değişim %8,1 oranında düşüş kaydetti.",
-      "tag": "Ekonomi",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/cqdj147x9ljwo?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "tr-live-7",
-      "title": "Meta, Muse Realtime Voice Modelini Geliştiricilere Açtı",
-      "summary": "Meta, Muse asistanında kullanılan gerçek zamanlı ses modelini API üzerinden geliştiricilerin kullanımına sundu. Speech-to-speech teknolojisi ile çalışan model, farklı uygulamalara entegre edilebilecek.",
-      "tag": "Teknoloji & Girişim",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/18/meta-muse-realtime-voice-modelini-gelistiricilerin-kullanimina-acti/",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "tr-live-8",
       "title": "Lovable ile Native Mobil Uygulama Geliştirme Dönemi",
-      "summary": "Yapay zeka destekli yazılım platformu Lovable, kullanıcıların iOS ve Android için native uygulamalar geliştirmesine olanak tanıyan yeni özelliğini duyurdu. Bu özellik, tüm abonelik planlarında aktif hale getirildi.",
+      "summary": "Yapay zeka destekli yazılım platformu Lovable, kullanıcıların kodlama bilgisine ihtiyaç duymadan iOS ve Android için native mobil uygulamalar geliştirmesine olanak tanıyan yeni özelliğini duyurdu. Platform, tüm abonelik planlarında bu desteği sunuyor.",
       "tag": "Dijitalleşme",
       "source": "Webrazzi",
       "url": "https://webrazzi.com/2026/12/18/lovable-ile-artik-ios-ve-android-uygulamalari-gelistirilebiliyor/",
-      "date": "2026-12-19"
+      "date": "2026-12-20"
+    },
+    {
+      "id": "tr-live-3",
+      "title": "Newsweek'ten OpenAI'a Telif Davası",
+      "summary": "ABD'li haber dergisi Newsweek, OpenAI'ın on binlerce makalesini izinsiz şekilde yapay zeka modellerini eğitmek için kullandığı gerekçesiyle toplu dava açtı. Dava, lisans anlaşması yapmayan yüzlerce yayıncıyı kapsayabilecek bir emsal teşkil edebilir.",
+      "tag": "Gündem",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/newsweek-openai-davasi-telif-toplu-dava",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "tr-live-4",
+      "title": "Google Finance iOS Uygulaması Yayında",
+      "summary": "Google, finansal verileri takip etmeyi kolaylaştıran Google Finance uygulamasını dünya genelinde iOS kullanıcıları için kullanıma sundu. Uygulama, hem App Store hem de Google Play üzerinden erişilebilir durumda.",
+      "tag": "Ekonomi",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/18/google-finance-uygulamasini-iphone-icin-dunya-genelinde-kullanima-sundu/",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "tr-live-5",
+      "title": "Meta, Muse Realtime Voice Modelini Geliştiricilere Açtı",
+      "summary": "Meta, Muse asistanında kullanılan gerçek zamanlı ses modelini API üzerinden geliştiricilerin kullanımına sundu. Speech-to-speech teknolojisine dayanan bu model, artık üçüncü taraf uygulamalara entegre edilebiliyor.",
+      "tag": "Teknoloji & Girişim",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/18/meta-muse-realtime-voice-modelini-gelistiricilerin-kullanimina-acti/",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "tr-live-6",
+      "title": "Steam Kış İndirimleri Başladı",
+      "summary": "Steam Türkiye'de Kış İndirimleri kapsamında Baldur's Gate 3, Cyberpunk 2077 ve RDR 2 gibi popüler oyunlar büyük indirimlerle sunuluyor. İndirim dönemi 4 Ocak 2027 tarihine kadar devam edecek.",
+      "tag": "Gündem",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/steam-kis-indirimi-5-buyuk-oyun-2026",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "tr-live-7",
+      "title": "Van'da 5.7 Büyüklüğünde Deprem",
+      "summary": "Van'ın Muradiye ilçesinde meydana gelen 5,7 büyüklüğündeki depremde İçişleri Bakanlığı'nın açıklamasına göre herhangi bir can kaybı yaşanmadı. Bölgedeki hasar tespit çalışmaları devam ediyor.",
+      "tag": "Gündem",
+      "source": "BBC Türkçe",
+      "url": "https://www.bbc.com/turkce/articles/cmgqq2257qq9o?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "tr-live-8",
+      "title": "Google AI Studio: Türkiye'den Erişim ve Kullanım",
+      "summary": "Google AI Studio platformu, Gemini Helium ve Hydrogen modelleriyle Türkiye'den ücretsiz erişime açıldı. Kullanıcılar API anahtarı alarak kendi web ve Android uygulamalarını geliştirebiliyor.",
+      "tag": "Dijitalleşme",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/google-ai-studio-nedir-nasil-kullanilir",
+      "date": "2026-12-20"
     }
   ],
   "opportunities": [
     {
       "id": "opp-live-1",
-      "title": "DevFest Istanbul 2026",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "19 Aralık 2026",
-      "deadline_iso": "2026-12-19",
-      "urgency": "Bugün",
-      "location": "İstanbul",
-      "agent_note": "Teknoloji ve inovasyonun zirvesi bugün gerçekleşiyor, kaçırmaman gereken bir networking ortamı.",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQb3YyODdQZXRQWDZwOGlDaFVWcDFQUk5sN3RrYk50Q1Nlblo0QU1vQUdqZDhXZzNqbU9wSDRzTWZzLUdmYkMxODZHczZ2UW1Mdzl5bHZwMk5FYmRoc0xpRjJzQmNzMmJ1MmRjNGFpRXU0WlkzYXVxM3F1UElqWWh4UVBRR3luQ25WampPVEY2M1JUVTE5ck9xNDhWb1VFN3hZ?oc=5"
-    },
-    {
-      "id": "opp-live-2",
-      "title": "YTÜ Kalite ve Verimlilik Kulübü Show Yourself",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "21 Aralık 2026",
-      "deadline_iso": "2026-12-21",
-      "urgency": "Bu Hafta",
-      "location": "İstanbul",
-      "agent_note": "Kariyer günleri kapsamında sektör profesyonelleriyle tanışmak için son başvuru tarihini geçirme.",
-      "url": "https://www.youthall.com/tr/etkinlikler/show-yourself-2/"
-    },
-    {
-      "id": "opp-live-3",
-      "title": "Tüpraş Teknik Gezi",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "27 Aralık 2026",
-      "deadline_iso": "2026-12-27",
-      "urgency": "Bu Hafta",
-      "location": "İstanbul",
-      "agent_note": "Endüstriyel teknoloji ve rafineri sistemlerini yerinde görmek için teknik geziye başvurabilirsin.",
-      "url": "https://www.youthall.com/tr/etkinlikler/tupras-teknik-gezi/"
-    },
-    {
-      "id": "opp-live-4",
       "title": "Herkes İçin Yapay Zeka Kulübü Bootcamp",
       "type": "Bootcamp",
       "deadline": "31 Aralık 2026",
@@ -203,114 +170,70 @@
       "url": "https://go.techcareer.net/wFlIh6"
     },
     {
-      "id": "opp-live-5",
-      "title": "Audit Career Summit 2027",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "07 Ocak 2027",
-      "deadline_iso": "2027-01-07",
-      "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "Denetim ve teknoloji kesişiminde kariyer planlıyorsan bu online zirveye mutlaka katılmalısın.",
-      "url": "https://www.youthall.com/tr/etkinlikler/audit-career-summit-2/"
-    },
-    {
-      "id": "opp-live-6",
-      "title": "Women in Engineering Career Summit",
+      "id": "opp-live-2",
+      "title": "Youthall Women in Engineering Career Summit",
       "type": "Teknoloji Zirvesi",
       "deadline": "04 Şubat 2027",
       "deadline_iso": "2027-02-04",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Mühendislik alanında kadınların rolünü güçlendiren bu zirve, kariyerin için önemli bir vizyon katacaktır.",
+      "agent_note": "Mühendislik kariyerinde kadınların gücünü keşfetmek ve networking yapmak için bu zirveye mutlaka katıl.",
       "url": "https://www.youthall.com/tr/etkinlikler/women-in-engineering-career-summit/"
     },
     {
-      "id": "opp-live-7",
-      "title": "Global Impact Career Summit",
+      "id": "opp-live-3",
+      "title": "Youthall Global Impact Career Summit",
       "type": "Teknoloji Zirvesi",
       "deadline": "17 Şubat 2027",
       "deadline_iso": "2027-02-17",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Global ölçekte etki yaratmak isteyen teknoloji tutkunları için harika bir online zirve.",
+      "agent_note": "Global ölçekte etki yaratacak kariyer fırsatları için bu zirve senin için bir dönüm noktası olabilir.",
       "url": "https://www.youthall.com/tr/etkinlikler/global-impact-career-summit-1/"
     },
     {
-      "id": "opp-live-8",
-      "title": "Hiring Summit: MT & Internship Program",
+      "id": "opp-live-4",
+      "title": "Youthall Hiring Summit: MT & Internship Program",
       "type": "Teknoloji Zirvesi",
       "deadline": "26 Şubat 2027",
       "deadline_iso": "2027-02-26",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Staj ve MT programları için şirketlerle doğrudan iletişim kurabileceğin bu zirveyi takvimine ekle.",
+      "agent_note": "Staj ve MT programları için şirketlerle doğrudan tanışma fırsatı, hazırlıklı ol!",
       "url": "https://www.youthall.com/tr/etkinlikler/hiring-summit-mt-internship-program/"
     },
     {
-      "id": "opp-live-9",
+      "id": "opp-live-5",
       "title": "L'Oréal Brandstorm 2027",
-      "type": "Hackathon",
+      "type": "Ideathon",
       "deadline": "28 Şubat 2027",
       "deadline_iso": "2027-02-28",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Yenilikçi fikirlerini teknoloji ile birleştirip global bir yarışmada sergilemek için harika bir fırsat.",
+      "agent_note": "İnovatif fikirlerini global bir platformda sergilemek istiyorsan bu yarışma tam sana göre.",
       "url": "https://www.youthall.com/tr/etkinlikler/l-oreal-brandstorm-2027/"
     },
     {
-      "id": "opp-live-10",
-      "title": "Google Cloud Next 2027",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "evergreen",
-      "deadline_iso": "evergreen",
-      "urgency": "Sürekli Açık",
-      "location": "Online (Global)",
-      "agent_note": "Bulut teknolojilerindeki en yeni gelişmeleri takip etmek için bu global etkinliğe kaydını hemen yaptır.",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTFEtN1pfeHhud3ZKVDczSTNkWExOYjZWekFQMjBtM2JtRm1oNmhWa0dPQ0tPM3FjLUNOd3NOZ3Q5alBXSUdjNWJiaTFBZk1FOU8wNUh1WG9OTzZ1bU5UaWJ0Mm05SXRlVG80Zi1xMTk0WVM4SkVWdVdhUEVyalNvRmNkSVEteURlVTVPLTdoRkQ2OXlicmM5WmZWajY?oc=5"
-    },
-    {
-      "id": "opp-live-11",
-      "title": "BTK Akademi Sertifika Programları",
+      "id": "opp-live-6",
+      "title": "Yapay Zekâ Okuryazarlığı Mikro Yeterlilik Sertifika Programı",
       "type": "Sertifika",
-      "deadline": "evergreen",
+      "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (TR)",
-      "agent_note": "e-Devlet onaylı sertifikalarla yazılım ve teknoloji yetkinliklerini belgelendirmek için en güvenilir kaynak.",
+      "agent_note": "Anadolu Üniversitesi ve BTK Akademi iş birliğiyle sunulan bu ücretsiz sertifika, CV'n için oldukça değerli.",
       "url": "https://www.btkakademi.gov.tr/"
     },
     {
-      "id": "opp-live-12",
-      "title": "Kız Kardeşim Projesi: Üretken Yapay Zekâ Araçları",
-      "type": "Eğitim",
-      "deadline": "evergreen",
+      "id": "opp-live-7",
+      "title": "Google Cloud Next 2027",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Hemen Başla",
-      "location": "Online (TR)",
-      "agent_note": "İş verimliliğini artırmak için üretken yapay zeka araçlarını öğrenmek istiyorsan bu ücretsiz eğitimi kaçırma.",
-      "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
-    },
-    {
-      "id": "opp-live-13",
-      "title": "Coursera Python Boot Camps",
-      "type": "Bootcamp",
-      "deadline": "evergreen",
-      "deadline_iso": "evergreen",
-      "urgency": "Sürekli Açık",
       "location": "Online (Global)",
-      "agent_note": "Python yeteneklerini profesyonel seviyeye taşımak için global standartlarda bir eğitim.",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9iNXBhcHFOamtJWWx0SWkxbm51ellnU1UwYnFuNTBpLWRzanVmTGh1SC1lbnkxdS16bWx3VDRnWnBNV0JFRDhwdEhZSnJCY25vRGVtWFh4TGltYkJQSnc?oc=5"
-    },
-    {
-      "id": "opp-live-14",
-      "title": "AWS Certified AI Practitioner Training",
-      "type": "Sertifika",
-      "deadline": "evergreen",
-      "deadline_iso": "evergreen",
-      "urgency": "Sürekli Açık",
-      "location": "Online (Global)",
-      "agent_note": "Yapay zeka alanında AWS sertifikası almak, kariyerinde seni birkaç adım öne taşıyacaktır.",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQM2VaQ3pTVkNuemtJTTBBWVgzMG1FdkxKVmRkel9EU2E5Rm9hTjdZWllqOHptbHhCdGhUdWM3OHU1dWxpLVVuR1k2MG9iRG1sY0s4OHRGY3U5NF8tUlUyQlJFRThYSE5LNlBNTG52dzRsUE1ocjBaVUhxbmpFUEFha1pqRzN2WTgwMkhmTVFqQldwcEhkdTNSSTJfZXVzS1NOZmVYWDJDYVN3VjVIZDVXWGc5VUF3Mkg0LV9FQzcxbnRaRUdwOUhyVmJPUDVkbmpHMlQ4LTdWZFQyei0yZC1iVmJmVzVkbU1aVGQw?oc=5"
+      "agent_note": "Bulut teknolojilerindeki en son gelişmeleri takip etmek için kayıtlar açıldı, kaçırma.",
+      "url": "https://cloud.withgoogle.com/"
     }
   ]
 }
