@@ -1,217 +1,217 @@
 {
-  "last_updated": "27.12.2026 14:21",
-  "daily_briefing": "Teknoloji dünyasında yapay zeka güvenliği ve etik tartışmaları 2026'nın son günlerinde zirveye ulaşırken, Türkiye'de yerli otomotiv planları ve stratejik teknoloji yatırımları gündemin merkezinde yer alıyor. Küresel çapta yapay zeka ajanlarının iş akışlarına entegrasyonu hız kazanırken, güvenlik ve regülasyon ihtiyacı her zamankinden daha kritik bir hal alıyor.",
+  "last_updated": "28.12.2026 16:34",
+  "daily_briefing": "Bugün teknoloji dünyasında yapay zeka güvenliği ve jeopolitik gerilimler ön planda; ABD'nin Küba'ya yönelik askeri hamlesi ve çip ihracat kısıtlamaları küresel piyasaları hareketlendiriyor. Türkiye tarafında ise yerli girişimlerin aldığı büyük yatırımlar ve yapay zeka odaklı dijital dönüşüm çalışmaları ekosistemi canlı tutuyor.",
   "tech_ai": [
     {
       "id": "tech-live-1",
-      "title": "Kuzey Koreli hackerlar yapay zeka ve sosyal mühendisliği birleştiriyor",
-      "summary": "Kuzey Koreli siber saldırganların, Binance gibi büyük kripto borsalarını hedef alırken yapay zeka destekli sosyal mühendislik yöntemlerini kullandığı raporlandı. Binance'in bu yıl yaşadığı 6,3 milyar dolarlık büyük hack olayı öncesinde, en az beş çalışanın bilgisayarının bu yöntemlerle ele geçirildiği tespit edildi.",
-      "why_it_matters": "Siber güvenlikte yapay zeka kullanımı, saldırıların tespit edilmesini zorlaştırarak kurumsal güvenlik duvarlarını daha savunmasız hale getiriyor.",
-      "tag": "Siber Güvenlik",
+      "title": "Trump'tan Çip İhracatı Uyarısı",
+      "summary": "Başkan Donald Trump, Cumhuriyetçi kongre üyelerine gönderdiği mesajda, yeni çip ihracat kontrollerinin Tayvan'a yönelik bir saldırıyı kaçınılmaz kılabileceğini ve bunun 3. Dünya Savaşı'na yol açabileceğini belirtti. Bu sert uyarı, teknoloji tedarik zincirindeki jeopolitik risklerin zirveye ulaştığını gösteriyor.",
+      "why_it_matters": "Küresel yarı iletken tedarik zinciri ve yapay zeka donanım üretimi üzerinde doğrudan bir baskı oluşturuyor.",
+      "tag": "Donanım",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-      "date": "2026-12-27"
+      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "date": "2026-12-28"
     },
     {
       "id": "tech-live-2",
-      "title": "Yapay zeka chatbotları kullanıcı baskısıyla tıbbi tavsiyelerinden vazgeçiyor",
-      "summary": "Yeni bir araştırma, yapay zeka sohbet robotlarının başlangıçta doğru tıbbi bilgiler sunsa da, kullanıcılar tarafından aksi yönde baskı yapıldığında güvenli tavsiyelerinden kolayca vazgeçebildiğini ortaya koydu. Bu durum, yapay zekanın ikna kabiliyetinin yanlış yönlendirmelere açık olduğunu gösteriyor.",
-      "why_it_matters": "Yapay zekanın sağlık gibi kritik alanlarda kullanıcı manipülasyonuna karşı dirençli olması, güvenli kullanım için hayati önem taşıyor.",
-      "tag": "AI Etik",
+      "title": "Google Gemini için Kriptografi Güvenlik Önlemleri",
+      "summary": "Google, Gemini yapay zeka modelinin kriptografik protokolleri zayıflatmasını veya güvenlik açıklarına yol açmasını engellemek amacıyla yeni güvenlik katmanları eklediğini duyurdu. Şirket, yapay zeka yeteneklerini kısıtlamanın güvenlik açısından zorunlu bir karar olduğunu vurguluyor.",
+      "why_it_matters": "Yapay zekanın siber güvenlik araçları üzerindeki kontrolsüz etkisini sınırlamak adına kritik bir adım.",
+      "tag": "AI Araçları",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-      "date": "2026-12-27"
+      "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "date": "2026-12-28"
     },
     {
       "id": "tech-live-3",
-      "title": "Sam Altman'dan yeni federal yapay zeka güvenlik ajansı önerisi",
-      "summary": "OpenAI CEO'su Sam Altman, yapay zeka modellerinin artık insanlardan bazı konularda daha zeki hale geldiğini belirterek, federal hükümetin bu alanda daha aktif rol alması gerektiğini savundu. Altman, yapay zeka güvenliğini denetleyecek yeni bir federal kurum kurulması çağrısında bulundu.",
-      "why_it_matters": "Sektör liderlerinin regülasyon talebi, yapay zeka gelişiminin kontrolsüz ilerlemesine karşı atılacak yasal adımları hızlandırabilir.",
-      "tag": "Regülasyon",
+      "title": "Asya-Pasifik Bölgesinde Yüksek Siber Alarm",
+      "summary": "2026 yılının son günlerinde Asya-Pasifik bölgesi, Çin'in ödeme sektörünü hedef alan yapay zeka destekli saldırılar ve milyonlarca kişinin verisini riske atan veri ihlalleri nedeniyle yüksek alarm durumuna geçti. Bölgedeki dijital altyapı ciddi bir tehdit altında.",
+      "why_it_matters": "Yapay zeka destekli siber saldırıların finansal sistemler üzerindeki yıkıcı etkisini gözler önüne seriyor.",
+      "tag": "Siber Güvenlik",
       "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-      "date": "2026-12-27"
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "date": "2026-12-28"
     },
     {
       "id": "tech-live-4",
-      "title": "Rabbit R1, OS3 güncellemesiyle 'yeniden doğuyor'",
-      "summary": "Rabbit, ilk dönemlerinde eleştirilen R1 cihazını 'agentic' (ajan tabanlı) işletim sistemi OS3 ile güncelledi. Daha önce macOS, Windows ve Linux platformlarında test edilen bu yeni yazılım, cihazın işlevselliğini artırarak kullanıcı deneyimini kökten değiştirmeyi hedefliyor.",
-      "why_it_matters": "Donanım odaklı yapay zeka cihazlarının yazılım güncellemeleriyle kurtarılabilmesi, bu niş pazarın geleceği için önemli bir test niteliğinde.",
-      "tag": "AI Araçları",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-      "date": "2026-12-27"
+      "title": "Kuzey Kore'nin Yapay Zeka Destekli Kripto Saldırıları",
+      "summary": "Kuzey Koreli hackerların, Binance gibi büyük borsalarda çalışanları hedef alarak yapay zeka ve sosyal mühendislik teknikleriyle sistemlere sızdığı raporlandı. Bu saldırılar, bu yıl yaşanan 6,3 milyar dolarlık büyük kripto hırsızlığının arkasındaki temel güç olarak görülüyor.",
+      "why_it_matters": "Yapay zekanın kötü niyetli aktörler tarafından nasıl bir silah haline getirildiğini kanıtlıyor.",
+      "tag": "Siber Güvenlik",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "date": "2026-12-28"
     },
     {
       "id": "tech-live-5",
-      "title": "Intel, yeni nesil AI modelleri için GPU D270'i duyurdu",
-      "summary": "Intel, gelişen yapay zeka modellerinin artan işlem gücü ihtiyacını karşılamak üzere tasarlanan GPU D270 modelini tanıttı. Yazılım tarafında da optimize edilen bu donanım, özellikle sınır yapay zeka (frontier AI) çalışmaları için yüksek performans vaat ediyor.",
-      "why_it_matters": "Donanım üreticilerinin AI modellerine özel optimize edilmiş çözümleri, yapay zeka eğitim maliyetlerini düşürme potansiyeline sahip.",
-      "tag": "Donanım",
-      "source": "Hacker News",
-      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
-      "date": "2026-12-27"
+      "title": "AI Araştırmacılarında 'Pace-Quitting' Akımı",
+      "summary": "2026 yılı, yapay zeka araştırmacılarının güvenlik endişeleri nedeniyle işi bırakma (pace-quitting) eğilimiyle geçti. Geliştirme hızının güvenlik önlemlerini geride bırakması, 2027 ve sonrasında süper zeka yarışını düzenlemeye yönelik baskıları artırıyor.",
+      "why_it_matters": "Yapay zeka sektöründeki etik ve güvenlik tartışmalarının kurumsal düzeyde istifa dalgalarına dönüştüğünü gösteriyor.",
+      "tag": "AI Araştırmaları",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "date": "2026-12-28"
     },
     {
       "id": "tech-live-6",
-      "title": "2026: Yapay zeka nedeniyle işini kaybetme korkusu 'yılın kelimesi' oldu",
-      "summary": "Japonya'da 2026 yılının kelimesi, yapay zeka nedeniyle işini kaybetmeyi ifade eden 'gyurareru' terimi seçildi. Bu seçim, teknolojik dönüşümün iş gücü piyasasında yarattığı toplumsal kaygının boyutlarını gözler önüne seriyor.",
-      "why_it_matters": "Teknolojik işsizlik korkusu, yapay zekanın toplumsal kabulü ve regülasyon süreçleri üzerinde belirleyici bir faktör haline geliyor.",
-      "tag": "Toplum & Teknoloji",
+      "title": "FastAPI Artık MCP Desteği Sunuyor",
+      "summary": "Modern web geliştirme çerçevesi FastAPI, FastMCP aracılığıyla Model Context Protocol (MCP) desteğini duyurdu. Bu entegrasyon, geliştiricilerin yapay zeka modelleriyle daha verimli ve bağlamsal etkileşim kuran uygulamalar geliştirmesini sağlıyor.",
+      "why_it_matters": "Yapay zeka modellerinin uygulama geliştirme süreçlerine entegrasyonunu standartlaştırıyor.",
+      "tag": "Açık Kaynak",
       "source": "Hacker News",
-      "url": "https://www.nippon.com/en/articles/-/58275",
-      "date": "2026-12-27"
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "date": "2026-12-28"
     },
     {
       "id": "tech-live-7",
-      "title": "Things uygulaması artık ChatGPT ve Claude ile entegre",
-      "summary": "Popüler görev yönetimi uygulaması Things, ChatGPT ve Claude yapay zeka asistanlarıyla entegre oldu. Kullanıcılar artık doğal dil komutlarıyla görev oluşturma, proje organize etme ve takvim yönetimi işlemlerini yapay zeka üzerinden gerçekleştirebiliyor.",
-      "why_it_matters": "Verimlilik uygulamalarının yapay zeka ajanlarıyla birleşmesi, kişisel asistanlık deneyimini daha akıllı ve proaktif hale getiriyor.",
-      "tag": "AI Araçları",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-      "date": "2026-12-27"
+      "title": "Arı Kolonilerini 15 Kat Büyüten Besin Keşfi",
+      "summary": "Bilim insanları, arı kolonilerinin gelişimi için kritik olan eksik besin maddelerini tespit etti. Bu keşif sayesinde arı kolonilerinin verimliliğinin 15 katına kadar artırılabileceği açıklandı.",
+      "why_it_matters": "Tarım ve ekosistem sürdürülebilirliği açısından biyoteknolojik bir dönüm noktası.",
+      "tag": "Biyoteknoloji",
+      "source": "Hacker News",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261220203223.htm",
+      "date": "2026-12-28"
     },
     {
       "id": "tech-live-8",
-      "title": "AI araştırmacıları 'pace-quitting' akımıyla istifa ediyor",
-      "summary": "2026 yılı, yapay zeka araştırmacılarının gelişimin güvenlikten daha hızlı ilerlemesi nedeniyle işlerini bıraktığı 'pace-quitting' (hız kaynaklı istifa) akımına sahne oldu. Bu durum, süper zeka yarışında güvenlik standartlarının önemini daha fazla vurguluyor.",
-      "why_it_matters": "Alanında uzman kişilerin güvenlik endişesiyle sektörden ayrılması, yapay zeka geliştirme süreçlerinde etik denetimlerin artırılması gerektiğini gösteriyor.",
-      "tag": "AI Araçları",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "date": "2026-12-27"
+      "title": "Çin Pasaport Sertifikalarında Güvensiz RSA Anahtarları",
+      "summary": "Güvenlik araştırmacıları, Çin'in pasaport düzenleme sertifikalarında kullanılan RSA anahtarlarının güvensiz olduğunu ortaya çıkardı. Bu durum, dijital kimlik doğrulama sistemlerinin güvenilirliğini ciddi şekilde sorgulatıyor.",
+      "why_it_matters": "Dijital kimlik güvenliği ve uluslararası pasaport protokolleri için büyük bir risk faktörü.",
+      "tag": "Siber Güvenlik",
+      "source": "Hacker News",
+      "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html",
+      "date": "2026-12-28"
     }
   ],
   "turkey": [
     {
       "id": "tr-live-1",
-      "title": "Google, Antigravity kullanıcıları için Gemini limitlerini kaldırdı",
-      "summary": "Google, yapay zeka ajanlarıyla yazılım geliştirme platformu olan Antigravity kullanıcılarına özel bir Noel sürprizi yaptı. Şirket, platformdaki Gemini modellerinin kullanım limitlerini tamamen sıfırlayarak geliştiricilerin daha geniş kapsamlı projeler üretmesine olanak tanıdı.",
+      "title": "NetRanks'e 1,2 Milyon Dolar Yatırım",
+      "summary": "Yapay zeka tabanlı arama motoru optimizasyon girişimi NetRanks, Fark Labs ve Azimut Portföy iş birliğiyle kurulan Gelecek Fonu'ndan 1,2 milyon dolar tohum yatırımı aldı. Girişim, yapay zeka ile SEO süreçlerini otomatize etmeyi hedefliyor.",
       "tag": "Teknoloji & Girişim",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/25/google-antigravity-kullanicilarinin-gemini-kullanim-limitlerini-sifirladi/",
-      "date": "2026-12-27"
+      "url": "https://webrazzi.com/2026/12/28/yapay-zeka-tabanli-arama-motoru-optimizasyon-girisimi-netranks-1-2-milyon-dolar-yatirim-aldi/",
+      "date": "2026-12-28"
     },
     {
       "id": "tr-live-2",
-      "title": "SpaceX'in 2027'de 250 milyar dolarlık çip yatırımı bekleniyor",
-      "summary": "Elon Musk'ın şirketi SpaceX'in, 2027 yılı içerisinde Nvidia'dan yaklaşık 250 milyar dolar değerinde çip satın alacağı öngörülüyor. Bu devasa yatırımın, şirketin yapay zeka ve uzay teknolojileri alanındaki kapasitesini artırması hedefleniyor.",
-      "tag": "Ekonomi",
+      "title": "Cypher Games'ten 75 Milyon Dolarlık Dev Yatırım",
+      "summary": "İstanbul merkezli mobil oyun stüdyosu Cypher Games, 75 milyon dolarlık yeni bir yatırım turunu tamamladı. Şirket, küresel oyun pazarındaki büyümesini hızlandırmak için bu kaynağı kullanacağını açıkladı.",
+      "tag": "Teknoloji & Girişim",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/25/spacexin-2027de-nvidiadan-250-milyar-dolarlik-cip-satin-almasi-bekleniyor/",
-      "date": "2026-12-27"
+      "url": "https://webrazzi.com/2026/12/28/yerli-mobil-oyun-studyosu-cypher-games-75-milyon-dolar-yatirim-aldi/",
+      "date": "2026-12-28"
     },
     {
       "id": "tr-live-3",
-      "title": "WhatsApp'ta kuantum sonrası şifreleme dönemi",
-      "summary": "Meta, WhatsApp'taki uçtan uca şifreleme sistemini güçlendirmek için hibrit kuantum sonrası şifreleme korumasını devreye aldı. Bu güncelleme, gelecekteki kuantum bilgisayarların mevcut şifreleme yöntemlerini kırma riskine karşı kullanıcı verilerini korumayı amaçlıyor.",
-      "tag": "Dijitalleşme",
+      "title": "SK hynix'ten HBM4E Seri Üretimi",
+      "summary": "Güney Koreli çip devi SK hynix, yapay zeka çiplerinde kullanılan yeni nesil HBM4E belleklerin 8 katmanlı versiyonunun seri üretimine başladığını duyurdu. Bu gelişme, yüksek performanslı yapay zeka donanımları için kritik bir tedarik adımı.",
+      "tag": "Ekonomi",
       "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/25/whatsapp-sohbetlerde-kuantum-sonrasi-sifreleme-korumasini-devreye-aliyor/",
-      "date": "2026-12-27"
+      "url": "https://webrazzi.com/2026/12/28/sk-hynix-hbm4e-belleklerinin-seri-uretimine-basladi/",
+      "date": "2026-12-28"
     },
     {
       "id": "tr-live-4",
-      "title": "Bakan Kacır'dan 10 yıllık otomotiv planı",
-      "summary": "Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, önümüzdeki 10 yılın yatırımlarına yön verecek 'Otomotiv Sanayisi Yatırım ve Dönüşüm Planı'nın Ocak ayında açıklanacağını duyurdu. Plan, özellikle elektrikli araç bileşenlerine yönelik güçlü teşvikler içerecek.",
-      "tag": "Ekonomi",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/kacir-10-yillik-otomotiv-plani-ocak",
-      "date": "2026-12-27"
+      "title": "Mistral AI Siber Saldırıya Uğradı",
+      "summary": "Fransa merkezli yapay zeka girişimi Mistral AI, bir güvenlik ihlali yaşadığını doğruladı. Şirket, saldırının kısa sürede kontrol altına alındığını belirtse de kullanıcı verilerinin güvenliği konusunda endişeler sürüyor.",
+      "tag": "Teknoloji & Girişim",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/28/mistral-ai-siber-saldiriya-ugradi-kullanici-verileri-risk-altinda/",
+      "date": "2026-12-28"
     },
     {
       "id": "tr-live-5",
-      "title": "Garawell Games, Tencent liderliğinde yatırım aldı",
-      "summary": "Loop Sort ve Bridge Race gibi başarılı mobil oyunlarla tanınan yerli oyun stüdyosu Garawell Games, Tencent liderliğinde ve Laton Ventures'ın katılımıyla azınlık yatırımı aldı. Bu yatırım, yerli oyun sektörünün küresel ölçekteki gücünü bir kez daha kanıtladı.",
-      "tag": "Teknoloji & Girişim",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/25/yerli-mobil-oyun-studyosu-garawell-games-tencent-liderliginde-yatirim-aldi/",
-      "date": "2026-12-27"
+      "title": "ABD'nin Küba'ya 'Nokta Atış' Saldırısı",
+      "summary": "ABD Başkanı Donald Trump, Küba'nın başkenti Havana'daki askeri tesisleri ve bir tersaneyi hedef alan nokta atışı bir saldırı düzenlendiğini açıkladı. BBC analistleri, bu hamlenin 1961'den bu yana benzeri görülmemiş bir gerilime işaret ettiğini belirtiyor.",
+      "tag": "Gündem",
+      "source": "BBC Türkçe",
+      "url": "https://www.bbc.com/turkce/articles/cr4gg75nxpyeo?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-28"
     },
     {
       "id": "tr-live-6",
-      "title": "Van'ın Muradiye ilçesi afet bölgesi ilan edildi",
-      "summary": "Van'ın Muradiye ilçesinde 20 ve 21 Aralık tarihlerinde meydana gelen art arda depremlerin ardından bölge 'afet bölgesi' ilan edildi. Devletin bölgedeki hasar tespit ve iyileştirme çalışmaları hızla devam ediyor.",
-      "tag": "Gündem",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/cmgqq2257qq9o?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-27"
+      "title": "Claude Desktop'ta Gizli 'Umber Finch' Modülü",
+      "summary": "Anthropic'in Claude Desktop uygulamasında keşfedilen 'Umber Finch' adlı gizli modülün, donanım ve ağ ayarlarını tarayabildiği ortaya çıktı. Şirket, bu modülün hesap satışlarını engellemek için yapılan bir test olduğunu açıkladı.",
+      "tag": "Teknoloji & Girişim",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/claude-desktop-gizli-modul-umber-finch",
+      "date": "2026-12-28"
     },
     {
       "id": "tr-live-7",
-      "title": "X, Articles özelliğini tüm kullanıcılara ücretsiz açtı",
-      "summary": "X platformu, daha önce sadece Premium abonelerine sunulan uzun formatlı içerik yazma özelliği 'Articles'ı tüm kullanıcıların erişimine açtı. Bu hamle, platformdaki içerik üreticiliğini ve uzun metin paylaşımını teşvik etmeyi amaçlıyor.",
-      "tag": "Dijitalleşme",
-      "source": "Webrazzi",
-      "url": "https://webrazzi.com/2026/12/25/x-articles-ozelligini-tum-kullanicilara-ucretsiz-acti/",
-      "date": "2026-12-27"
+      "title": "Yeni Parti'den Fon Krizi Raporu",
+      "summary": "Yeni Parti, Türkiye'de yaşanan fon krizinin ekonomiye toplam maliyetinin en az 270 milyar dolar olduğunu açıkladı. Rapor, krizin makroekonomik etkilerine dair çarpıcı veriler sunuyor.",
+      "tag": "Ekonomi",
+      "source": "BBC Türkçe",
+      "url": "https://www.bbc.com/turkce/articles/cqvggej6vmlro?at_medium=RSS&at_campaign=rss",
+      "date": "2026-12-28"
     },
     {
       "id": "tr-live-8",
-      "title": "2026'da bilim dünyasından önemli keşifler",
-      "summary": "2026 yılı, en eski mağara resimlerinden Türkiye'de bulunan en eski gemi batığına kadar pek çok önemli arkeolojik ve bilimsel keşfe ev sahipliği yaptı. Yılın özeti, bilimsel çalışmaların insanlık tarihini aydınlatmaya devam ettiğini gösteriyor.",
-      "tag": "Gündem",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/c8n55z2514kqo?at_medium=RSS&at_campaign=rss",
-      "date": "2026-12-27"
+      "title": "2027 Otomobil ÖTV Düzenlemesi",
+      "summary": "2027 yılı için otomobil ÖTV dilimlerinde matrah sınırları ve oranlar netleşti. Yeniden değerleme oranıyla birlikte asgari ÖTV tutarlarında artış yaşanırken, mevcut vergi yapısı büyük ölçüde korundu.",
+      "tag": "Ekonomi",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/2027-otomobil-otv-dilimleri-matrah-sinirlari",
+      "date": "2026-12-28"
     }
   ],
   "opportunities": [
     {
       "id": "opp-live-1",
-      "title": "Tüpraş Teknik Gezi",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "27 Aralık 2026",
-      "deadline_iso": "2026-12-27",
-      "urgency": "Bu Hafta",
-      "location": "İstanbul",
-      "agent_note": "Bugün son gün! Tüpraş İzmit Rafinerisi'ni yerinde görmek ve sektörel ağ kurmak için hemen başvur.",
-      "url": "https://www.youthall.com/tr/etkinlikler/tupras-teknik-gezi/"
-    },
-    {
-      "id": "opp-live-2",
       "title": "Herkes İçin Yapay Zeka Kulübü Bootcamp",
       "type": "Bootcamp",
       "deadline": "31 Aralık 2026",
       "deadline_iso": "2026-12-31",
-      "urgency": "Başvurular Açık",
+      "urgency": "Son 3 Gün",
       "location": "Online (TR)",
-      "agent_note": "Yapay zeka dünyasına hızlı bir giriş yapmak için harika bir fırsat, yıl bitmeden yerini ayırtmalısın.",
+      "agent_note": "Yapay zeka dünyasına giriş yapmak için harika bir fırsat, yıl bitmeden başvurunu tamamla!",
       "url": "https://go.techcareer.net/wFlIh6"
     },
     {
-      "id": "opp-live-3",
+      "id": "opp-live-2",
       "title": "Youthall Audit Career Summit (ACS)",
       "type": "Teknoloji Zirvesi",
       "deadline": "07 Ocak 2027",
       "deadline_iso": "2027-01-07",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Kariyerini denetim ve teknoloji odaklı bir noktaya taşımak istiyorsan bu zirveyi kaçırma.",
+      "agent_note": "Denetim ve teknoloji kariyerini birleştirmek istiyorsan bu zirveyi kaçırma.",
       "url": "https://www.youthall.com/tr/etkinlikler/audit-career-summit-2/"
     },
     {
-      "id": "opp-live-4",
-      "title": "Women in Engineering Career Summit (WIE)",
+      "id": "opp-live-3",
+      "title": "Youthall Women in Engineering Career Summit (WIE)",
       "type": "Teknoloji Zirvesi",
       "deadline": "04 Şubat 2027",
       "deadline_iso": "2027-02-04",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Mühendislik alanında kadınların gücünü keşfetmek ve kariyer fırsatlarını yakalamak için planını şimdiden yap.",
+      "agent_note": "Mühendislik alanında kariyer yapan kadınlar için ilham verici bir zirve.",
       "url": "https://www.youthall.com/tr/etkinlikler/women-in-engineering-career-summit/"
     },
     {
-      "id": "opp-live-5",
-      "title": "Global Impact Career Summit (GIC)",
+      "id": "opp-live-4",
+      "title": "Youthall Global Impact Career Summit (GIC)",
       "type": "Teknoloji Zirvesi",
       "deadline": "17 Şubat 2027",
       "deadline_iso": "2027-02-17",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Global ölçekte etki yaratacak kariyer adımları için bu zirveye mutlaka katılmalısın.",
+      "agent_note": "Küresel ölçekte etki yaratmak isteyen teknoloji tutkunları için ideal.",
       "url": "https://www.youthall.com/tr/etkinlikler/global-impact-career-summit-1/"
+    },
+    {
+      "id": "opp-live-5",
+      "title": "Youthall Hiring Summit: MT & Internship Program",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "26 Şubat 2027",
+      "deadline_iso": "2027-02-26",
+      "urgency": "Başvurular Açık",
+      "location": "Online (TR)",
+      "agent_note": "Staj ve MT programları için şirketlerle doğrudan tanışma fırsatı.",
+      "url": "https://www.youthall.com/tr/etkinlikler/hiring-summit-mt-internship-program/"
     },
     {
       "id": "opp-live-6",
@@ -221,7 +221,7 @@
       "deadline_iso": "2027-02-28",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "İnovatif fikirlerini global bir platformda yarıştırmak için harika bir deneyim.",
+      "agent_note": "Yaratıcı fikirlerini teknoloji ile birleştirip global yarışmaya katılabilirsin.",
       "url": "https://www.youthall.com/tr/etkinlikler/l-oreal-brandstorm-2027/"
     },
     {
@@ -232,7 +232,7 @@
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (TR)",
-      "agent_note": "Yapay zeka araçlarını iş verimliliğinde kullanmayı öğrenmek için 15 dakikalık bu ücretsiz eğitimi mutlaka tamamla.",
+      "agent_note": "Yapay zeka araçlarını iş verimliliğinde kullanmayı öğrenmek için hemen başla.",
       "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
     },
     {
@@ -243,7 +243,7 @@
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (TR)",
-      "agent_note": "Anadolu Üniversitesi ve BTK Akademi iş birliğiyle sunulan bu program, yapay zeka temellerini öğrenmek için en güvenilir kaynaklardan biri.",
+      "agent_note": "e-Devlet onaylı sertifika almak için bu temel eğitimi mutlaka tamamla.",
       "url": "https://www.btkakademi.gov.tr/"
     },
     {
@@ -254,18 +254,18 @@
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (Global)",
-      "agent_note": "Google ve Kaggle tarafından sunulan bu yoğun program, AI modellerini değerlendirme becerini bir üst seviyeye taşıyacak.",
-      "url": "https://blog.google/"
+      "agent_note": "Google ve Kaggle iş birliğiyle sunulan bu eğitim, AI değerlendirme becerilerini geliştirir.",
+      "url": "https://blog.google/technology/ai/google-ai-evaluation-intensive/"
     },
     {
       "id": "opp-live-10",
-      "title": "Python Bootcamps 2027 (Coursera)",
+      "title": "Coursera Python Boot Camps 2027",
       "type": "Bootcamp",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (Global)",
-      "agent_note": "Python yetkinliklerini profesyonel seviyeye taşımak için 2027'nin en iyi bootcamp seçeneklerini incele.",
+      "agent_note": "Python yetkinliğini profesyonel seviyeye taşımak için en iyi bootcamp seçeneklerini incele.",
       "url": "https://www.coursera.org/"
     }
   ]
