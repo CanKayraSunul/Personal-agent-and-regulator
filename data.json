@@ -1,160 +1,160 @@
 {
-  "last_updated": "01.01.2027 16:03",
-  "daily_briefing": "2027 yılına girerken yapay zeka dünyası, modellerin kendi kendine geliştirdiği matematiksel yetenekler ve yeni yasal düzenlemelerle şekilleniyor. Türkiye'de ise ekonomi ve teknoloji odaklı yeni yıl düzenlemeleri, dijitalleşme ve yerli üretim hedefleriyle gündemin merkezinde yer alıyor.",
+  "last_updated": "02.01.2027 14:41",
+  "daily_briefing": "Teknoloji dünyası, yapay zeka modellerindeki güvenlik açıkları ve veri sızıntılarıyla sarsılırken, jeopolitik arenada İran merkezli tırmanan gerilim küresel piyasaları ve teknoloji stratejilerini doğrudan etkiliyor. 2027'nin ilk günlerinde yapay zeka regülasyonları ve donanım rekabeti, sektörün ana gündem maddeleri olmaya devam ediyor.",
   "tech_ai": [
     {
       "id": "tech-live-1",
-      "title": "Yapay zeka uzmanların bile şaşırdığı yeni matematiksel yöntemler geliştiriyor",
-      "summary": "Yapay zeka modelleri artık sadece mevcut verileri işlemekle kalmıyor, kendi özgün fikirlerini de üretmeye başladı. Araştırmacılar, yapay zekanın daha önce bilinmeyen veya oldukça karmaşık kabul edilen yeni bir matematik türü geliştirdiğini gözlemliyor.",
-      "why_it_matters": "Bu durum, yapay zekanın sadece bir araç değil, bilimsel keşiflerde aktif bir ortak haline gelebileceğini kanıtlıyor.",
-      "tag": "AI Araştırma",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
-      "date": "2027-01-01"
+      "title": "Plaud AI Veri İhlali: Özel Kayıtlar Tehlikede",
+      "summary": "Popüler yapay zeka tabanlı ses kayıt cihazı üreticisi Plaud, sistemlerine sızan bir hackerın kullanıcıların özel görüşme kayıtlarına, transkriptlerine ve AI özetlerine eriştiğini duyurdu. Bu durum, kişisel verilerin yapay zeka cihazlarında saklanmasının güvenlik risklerini bir kez daha gözler önüne serdi.",
+      "why_it_matters": "Kullanıcıların mahremiyetini doğrudan tehdit eden bu olay, AI donanımlarının veri güvenliği standartlarının sorgulanmasına neden oluyor.",
+      "tag": "Güvenlik",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "date": "2027-01-02"
     },
     {
       "id": "tech-live-2",
-      "title": "2027 yılı itibarıyla yeni teknoloji ve yapay zeka yasaları yürürlükte",
-      "summary": "Bugün itibarıyla birçok eyalette yürürlüğe giren yeni yasalar, yapay zeka ve sosyal medya kullanımına katı kurallar getiriyor. Düzenlemeler arasında çocuklara yönelik algoritmik akışların yasaklanması ve yapay zeka tarafından üretilen deepfake içeriklerin şeffaflık zorunluluğu bulunuyor.",
-      "why_it_matters": "Teknoloji şirketleri için uyumluluk maliyetleri artarken, kullanıcı güvenliği ve dijital etik ön plana çıkıyor.",
-      "tag": "Yasal Düzenleme",
+      "title": "Anthropic, Claude Verilerini Yanlışlıkla Üçüncü Taraflara Gönderdi",
+      "summary": "Anthropic, kullanıcıların Claude sohbet başlıklarını ve konum verilerini iki yılı aşkın bir süredir dolandırıcılık önleme platformu Sift'e 'kasıtsız' olarak gönderdiğini itiraf etti. Şirket, bu verilerin Sift tarafından gerekli olmadığını belirterek hatayı kabul etti.",
+      "why_it_matters": "Büyük dil modeli sağlayıcılarının veri işleme süreçlerindeki şeffaflık eksikliği, kullanıcı güvenini zedeleyen kritik bir sorun haline geldi.",
+      "tag": "Büyük Dil Modelleri",
       "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
-      "date": "2027-01-01"
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "date": "2027-01-02"
     },
     {
       "id": "tech-live-3",
-      "title": "XPeng CEO'su: İnsansı robotlar otomobillerden daha karlı olacak",
-      "summary": "XPeng kurucusu He Xiaopeng, şirketin insansı robotik iş kolunun önümüzdeki 3-4 yıl içinde otomotiv sektöründen daha fazla kar getireceğini öngörüyor. Şirket, üretim kapasitesini bu alana kaydırmayı hedefliyor.",
-      "why_it_matters": "Otomotiv devlerinin robotik alanına geçişi, endüstriyel otomasyon ve hizmet sektöründe büyük bir dönüşümün habercisi.",
+      "title": "XPeng'in İnsansı Robot Stratejisi",
+      "summary": "XPeng CEO'su He Xiaopeng, şirketin insansı robotik iş kolunun önümüzdeki üç ila dört yıl içinde otomotiv işinden daha fazla kâr getireceğini öngörüyor. Şirket, otonom sürüş teknolojisindeki birikimini robotik alanına aktarmayı hedefliyor.",
+      "why_it_matters": "Otomotiv devlerinin yapay zeka ve robotik alanına kayması, endüstriyel üretimde yeni bir dönemin habercisi.",
       "tag": "Robotik",
       "source": "TechCrunch AI",
       "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-      "date": "2027-01-01"
+      "date": "2027-01-02"
     },
     {
       "id": "tech-live-4",
-      "title": "Nvidia'nın 2023'ten bu yana en büyük startup yatırımları",
-      "summary": "Yarı iletken devi Nvidia, son yıllarda 100'den fazla yapay zeka startup'ına yatırım yaparak devasa bir ekosistem kurdu. Yatırımlar, özellikle yapay zeka laboratuvarları ve robotik girişimleri üzerinde yoğunlaşıyor.",
-      "why_it_matters": "Nvidia'nın stratejik yatırımları, yapay zeka donanım pazarındaki hakimiyetini pekiştirirken sektörün yönünü belirliyor.",
-      "tag": "Yatırım",
-      "source": "TechCrunch AI",
-      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-      "date": "2027-01-01"
+      "title": "2027'nin Yeni Teknoloji Yasaları Devreye Girdi",
+      "summary": "Birçok eyalette yürürlüğe giren yeni yasalar, sosyal medya algoritmalarının çocuklar üzerindeki etkilerini sınırlamayı ve yapay zeka tarafından üretilen deepfake içeriklerin şeffaflığını zorunlu kılıyor. Bu düzenlemeler, teknoloji şirketlerinin operasyonel süreçlerini kökten değiştiriyor.",
+      "why_it_matters": "Dijital dünyada denetimin artması, yapay zeka geliştiricileri için yeni uyumluluk maliyetleri ve sorumluluklar getiriyor.",
+      "tag": "Regülasyon",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "date": "2027-01-02"
     },
     {
       "id": "tech-live-5",
-      "title": "Anthropic hesaplarında e-posta adresi değiştirilemiyor",
-      "summary": "Kullanıcılar, Anthropic'in Claude platformundaki hesaplarına bağlı e-posta adreslerini değiştirmenin mümkün olmadığını bildiriyor. Bu durum, özellikle e-posta sağlayıcısına erişimini kaybeden aboneler için ciddi bir veri kaybı riski oluşturuyor.",
-      "why_it_matters": "Kullanıcı deneyimi ve hesap yönetimi politikalarının, abonelik tabanlı yapay zeka servislerinde ne kadar kritik olduğunu gösteriyor.",
-      "tag": "AI Araçları",
-      "source": "Hacker News",
-      "url": "https://news.ycombinator.com/item?id=51145835",
-      "date": "2027-01-01"
+      "title": "AI, Uzmanların Bile Anlamakta Zorlandığı Yeni Matematik Geliştiriyor",
+      "summary": "Yapay zeka modelleri, araştırmacıların daha önce keşfetmediği veya anlamlandırmakta zorlandığı özgün matematiksel yöntemler ve teoriler üretmeye başladı. Bu durum, AI'nın sadece bilgi işleme değil, yaratıcı problem çözme kapasitesinin sınırlarını zorladığını gösteriyor.",
+      "why_it_matters": "Bilimsel keşif süreçlerinde AI'nın bir 'iş ortağı' olarak rolü, temel bilimlerde devrim yaratma potansiyeli taşıyor.",
+      "tag": "Yapay Zeka Araştırmaları",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "date": "2027-01-02"
     },
     {
       "id": "tech-live-6",
-      "title": "Codex Desktop'ın analitik verileri sızdırdığı iddiası",
-      "summary": "OpenAI'ın Codex Desktop uygulaması, analitik ayarları devre dışı bırakılmış olsa dahi ham Git farklarını (diffs) sunuculara gönderdiği iddiasıyla gündemde. Geliştiriciler, gizlilik ihlali nedeniyle GitHub üzerinde yoğun tepki gösteriyor.",
-      "why_it_matters": "Geliştirici araçlarında veri gizliliği ve güvenliği, kurumsal kullanım için en büyük bariyerlerden biri olmaya devam ediyor.",
-      "tag": "Güvenlik",
-      "source": "Hacker News",
-      "url": "https://github.com/openai/codex/issues/71902",
-      "date": "2027-01-01"
+      "title": "Google, Pixel 11 Serisinde Fiyat Artışına Gitti",
+      "summary": "Google, Pixel 11 serisinin fiyatlarını 350 dolara varan oranlarda artırdı. Özellikle Pro modellerindeki bu ciddi fiyat yükselişi, donanım pazarındaki maliyet baskılarını ve Google'ın premium segmentteki konumlandırma stratejisini yansıtıyor.",
+      "why_it_matters": "Tüketici elektroniğinde artan üretim maliyetleri, orta ve üst segment cihazların erişilebilirliğini zorlaştırıyor.",
+      "tag": "Donanım",
+      "source": "The Verge AI & Tech",
+      "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+      "date": "2027-01-02"
     },
     {
       "id": "tech-live-7",
-      "title": "Amazon'da satılan oyuncak telefonda gizli casus yazılım bulundu",
-      "summary": "Amazon üzerinden satılan bir çocuk oyuncak telefonunun, arka planda gizlice \"eve telefon etme\" (phone home) protokolü çalıştırdığı ve metin mesajları gönderdiği tespit edildi. Güvenlik araştırmacıları, cihazın verileri izinsiz dışarı aktardığını doğruladı.",
-      "why_it_matters": "IoT cihazlarında ve çocuk oyuncaklarında güvenlik denetimlerinin eksikliği, ciddi bir kişisel veri güvenliği riski oluşturuyor.",
-      "tag": "Güvenlik",
+      "title": "Maple Mono 8: Yeni Nesil Açık Kaynak Yazı Tipi",
+      "summary": "Geliştiriciler için optimize edilen Maple Mono 8, değişken ağırlık desteği ve yuvarlatılmış hatlarıyla dikkat çeken açık kaynaklı bir monospace yazı tipi olarak yayınlandı. Kod yazım deneyimini iyileştirmeyi hedefleyen proje, topluluk tarafından büyük ilgi gördü.",
+      "why_it_matters": "Yazılım geliştirme araçlarında estetik ve okunabilirlik, uzun süreli çalışma verimliliği için kritik öneme sahip.",
+      "tag": "Açık Kaynak",
       "source": "Hacker News",
-      "url": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
-      "date": "2027-01-01"
+      "url": "https://font.subf.dev/?v=8",
+      "date": "2027-01-02"
     },
     {
       "id": "tech-live-8",
-      "title": "Meta'nın yapay zeka veri merkezi enerji kriziyle karşı karşıya",
-      "summary": "Meta'nın Louisiana'daki yeni veri merkezi, New Orleans şehrinin toplam enerji tüketiminin üç katını harcamayı planlıyor. Yerel enerji sağlayıcıları, bu talebi karşılamak için üç yeni doğal gaz santrali kurmayı planlıyor.",
-      "why_it_matters": "Yapay zeka modellerinin devasa enerji ihtiyacı, çevresel sürdürülebilirlik ve yerel enerji altyapısı üzerinde büyük bir baskı yaratıyor.",
-      "tag": "Sürdürülebilirlik",
-      "source": "The Verge AI & Tech",
-      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
-      "date": "2027-01-01"
+      "title": "Polymarket'te İran Saldırısı Öncesi Şüpheli Bahisler",
+      "summary": "İran'a yönelik askeri saldırı öncesinde 174 yeni Polymarket hesabının normalin 18.6 katı üzerinde bahis yaptığı tespit edildi. Bu durum, tahmin piyasalarının içeriden bilgi sızıntısı veya manipülasyon risklerine karşı savunmasızlığını tartışmaya açtı.",
+      "why_it_matters": "Tahmin piyasalarının jeopolitik olayları öngörmedeki başarısı, etik ve güvenlik riskleriyle gölgeleniyor.",
+      "tag": "Tahmin Piyasaları",
+      "source": "Hacker News",
+      "url": "https://www.petervijeh.com/projects/iran-strike",
+      "date": "2027-01-02"
     }
   ],
   "turkey": [
     {
       "id": "tr-live-1",
-      "title": "Alibaba'dan görsel düzenlemede devrim: Qwen-Image-3.5",
-      "summary": "Alibaba, aynı görsel üzerinde 100'den fazla farklı düzenleme yapabilen yeni yapay zeka modeli Qwen-Image-3.5'ı tanıttı. Model, özellikle ardışık düzenlemelerde yüksek tutarlılık sunarak tasarımcıların iş akışını hızlandırmayı hedefliyor.",
+      "title": "Alibaba'dan Görsel Düzenlemede Devrim: Qwen-Image-3.5",
+      "summary": "Alibaba, aynı görsel üzerinde 100'den fazla ardışık düzenleme yapabilen yeni yapay zeka modeli Qwen-Image-3.5'ı tanıttı. Model, karmaşık görsel komutları yüksek doğrulukla işleyerek tasarım süreçlerini hızlandırmayı hedefliyor.",
       "tag": "Teknoloji & Girişim",
       "source": "Webrazzi",
       "url": "https://webrazzi.com/2026/12/31/alibaba-ayni-gorsel-uzerinde-100den-fazla-duzenleme-yapabilen-yapay-zeka-modeli-qwen-image-35i-tanitti/",
-      "date": "2027-01-01"
+      "date": "2027-01-02"
     },
     {
       "id": "tr-live-2",
-      "title": "Grok 5 beta sürümü yayınlandı",
-      "summary": "Elon Musk'ın yapay zeka girişimi Grok'un 5. sürümü beta olarak kullanıma sunuldu. Şimdilik kurumsal ekiplerle sınırlı olan model, yakında Ultra abonelerine açılacak ve API fiyatlarında %50 indirim uygulanacak.",
+      "title": "SpaceX'in Grok Eğitimi İçin Claude'u Kullandığı İddiası",
+      "summary": "Elon Musk'ın şirketi SpaceX'in, kendi yapay zeka modeli Grok'u eğitmek için rakibi Anthropic'in Claude modellerini gizlice kullandığı iddia edildi. Bu durum, yapay zeka şirketleri arasındaki veri rekabetinin etik sınırlarını tartışmaya açtı.",
       "tag": "Teknoloji & Girişim",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/grok-5-beta-yayinlandi-kimler-kullanabilir",
-      "date": "2027-01-01"
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/31/spacexin-groku-egitmek-icin-gizlice-claudeu-kullandigi-ortaya-cikti/",
+      "date": "2027-01-02"
     },
     {
       "id": "tr-live-3",
-      "title": "Ar-Ge amaçlı ithalatta gümrük kolaylığı başladı",
-      "summary": "Bilimsel ve teknolojik projelerde kullanılacak küçük gönderiler için basitleştirilmiş beyan dönemi başladı. Ticaret Bakanlığı tarafından belirlenen kapsamdaki ürünler, tek bir vergi oranıyla daha hızlı ithal edilebilecek.",
-      "tag": "Ekonomi",
-      "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/ar-ge-amacli-ithalat-gumruk-kolayligi",
-      "date": "2027-01-01"
+      "title": "Mustafa Süleyman'dan 2027 İçin 15 Yapay Zeka Öngörüsü",
+      "summary": "Microsoft AI CEO'su Mustafa Süleyman, yapay zeka sistemlerinin 2027 sonuna kadar çok daha otonom ve etkileşimli hale geleceğini öngören 15 maddelik bir rapor yayınladı. Süleyman, AI'nın günlük iş akışlarına entegrasyonunun derinleşeceğini vurguladı.",
+      "tag": "Dijitalleşme",
+      "source": "Webrazzi",
+      "url": "https://webrazzi.com/2026/12/30/microsoft-ai-ceosu-mustafa-suleymanin-2027-yilina-iliskin-15-yapay-zeka-ongorusu/",
+      "date": "2027-01-02"
     },
     {
       "id": "tr-live-4",
-      "title": "Togg'un 2026 üretim rakamları açıklandı",
-      "summary": "Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, Togg'un 2026 yılı üretim verilerini paylaştı. Yollardaki toplam Togg sayısı 150 bini aşarak yerli otomobilin pazardaki etkisini artırdığını gösterdi.",
-      "tag": "Teknoloji & Girişim",
+      "title": "Garanti BBVA'dan Veri Sızıntısı İddialarına Yanıt",
+      "summary": "Garanti BBVA, sosyal medyada dolaşan veri sızıntısı iddialarının gerçeği yansıtmadığını açıkladı. Banka, paylaşılan verilerin müşteri kayıtlarıyla örtüşmediğini ve güvenlik sistemlerinin tam koruma sağladığını belirtti.",
+      "tag": "Gündem",
       "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/togg-2026-uretim-rakami",
-      "date": "2027-01-01"
+      "url": "https://shiftdelete.net/garanti-bbva-veri-sizintisi-iddialarini-yalanladi",
+      "date": "2027-01-02"
     },
     {
       "id": "tr-live-5",
-      "title": "2027 köprü ve otoyol geçiş ücretleri güncellendi",
-      "summary": "Yeni yıl ile birlikte köprü ve otoyol ücretlerine zam yapıldı. Boğaz köprülerinde otomobil geçişi 75 TL'ye, Osmangazi ve 1915 Çanakkale köprülerinde ise 1.290 TL'ye yükseltildi.",
+      "title": "2027 Engelli ÖTV Muafiyeti Limiti Belirlendi",
+      "summary": "2027 yılı için engelli vatandaşlara yönelik ÖTV muafiyeti üst sınırı güncellendi. Togg T10X ve bazı hibrit modellerin kapsama girdiği bu düzenleme, otomobil piyasasında erişilebilirliği artırmayı amaçlıyor.",
       "tag": "Ekonomi",
       "source": "ShiftDelete.Net",
-      "url": "https://shiftdelete.net/kopru-ve-otoyol-gecis-ucretleri-2027",
-      "date": "2027-01-01"
+      "url": "https://shiftdelete.net/engelli-arac-otv-muafiyeti-limiti-2027-otvsiz-otomobiller",
+      "date": "2027-01-02"
     },
     {
       "id": "tr-live-6",
-      "title": "Türkiye ekonomisini 2027'de neler bekliyor?",
-      "summary": "Ekonomistler, 2027 yılına yüksek enflasyon ve yavaşlayan büyüme baskısıyla girildiğini belirtiyor. Sıkı para politikalarının devam edeceği öngörülen yeni yılda, döviz kuru ve faiz oranları kritik takip noktaları olacak.",
-      "tag": "Ekonomi",
+      "title": "İran'da Yeni Dönem: Mücteba Hamaney Dini Lider Oldu",
+      "summary": "ABD ve İsrail'in hava saldırıları sonucunda Ali Hamaney'in hayatını kaybetmesinin ardından, oğlu Mücteba Hamaney İran'ın yeni dini lideri olarak göreve başladı. Bölgedeki askeri gerilim, karşılıklı misillemelerle tırmanmaya devam ediyor.",
+      "tag": "Gündem",
       "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/c6899gdk1zx8o?at_medium=RSS&at_campaign=rss",
-      "date": "2027-01-01"
+      "url": "https://www.bbc.com/turkce/articles/cgjzzqjx4nwo?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-02"
     },
     {
       "id": "tr-live-7",
-      "title": "Gençlerin mobil internet paketi şikayetleri artıyor",
-      "summary": "Türkiye'de mobil internet tüketimi son dört yılda %79 oranında arttı. Gençler, artan veri ihtiyacına karşın paket fiyatlarının yüksekliğinden ve bağlantı kalitesindeki sorunlardan şikayetçi.",
-      "tag": "Dijitalleşme",
+      "title": "ABD'nin İran Operasyonunda 'Bombaların Anası' Kullanıldı",
+      "summary": "ABD Merkez Komutanlığı, İran'a yönelik operasyonda Pentagon envanterindeki en güçlü konvansiyonel silah olan GBU-43/B'nin kullanıldığını doğruladı. Operasyon, bölgedeki askeri dengeleri yeniden şekillendiriyor.",
+      "tag": "Gündem",
       "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/cxg55dr98d9no?at_medium=RSS&at_campaign=rss",
-      "date": "2027-01-01"
+      "url": "https://www.bbc.com/turkce/articles/cmpdd4yl5x7jo?at_medium=RSS&at_campaign=rss",
+      "date": "2027-01-02"
     },
     {
       "id": "tr-live-8",
-      "title": "İstanbul'da Gazze'ye destek yürüyüşü",
-      "summary": "Yeni yılın ilk gününde Galata Köprüsü'nde düzenlenen Gazze'ye destek yürüyüşüne yaklaşık 670 bin kişi katıldı. Etkinlik, çeşitli sivil toplum kuruluşlarının iş birliğiyle gerçekleştirildi.",
-      "tag": "Gündem",
-      "source": "BBC Türkçe",
-      "url": "https://www.bbc.com/turkce/articles/cw4gg70d0x59o?at_medium=RSS&at_campaign=rss",
-      "date": "2027-01-01"
+      "title": "Samsung'un Yeni Android Dizüstü Projesi",
+      "summary": "Samsung, Galaxy telefon uygulamalarının dizüstü bilgisayarlarda doğrudan çalışmasını sağlayacak yeni bir entegrasyon üzerinde çalışıyor. Galaxy AI özelliklerinin de dahil edileceği bu sistem, ekosistemler arası geçişi kolaylaştıracak.",
+      "tag": "Teknoloji & Girişim",
+      "source": "ShiftDelete.Net",
+      "url": "https://shiftdelete.net/samsung-android-dizustu-galaxy-telefon-baglanti-ozellikleri",
+      "date": "2027-01-02"
     }
   ],
   "opportunities": [
@@ -164,153 +164,164 @@
       "type": "Teknoloji Zirvesi",
       "deadline": "07 Ocak 2027",
       "deadline_iso": "2027-01-07",
-      "urgency": "Başvurular Açık",
+      "urgency": "Bu Hafta",
       "location": "Online (TR)",
-      "agent_note": "Denetim ve teknoloji dünyasındaki kariyer fırsatlarını keşfetmek için bu zirveyi kaçırma, ajandana not et.",
+      "agent_note": "Kariyerinde denetim ve teknoloji odaklı bir adım atmak istiyorsan bu zirveyi kaçırma, başvurunu hemen tamamla.",
       "url": "https://www.youthall.com/tr/etkinlikler/audit-career-summit-2/"
     },
     {
       "id": "opp-live-2",
+      "title": "QNBEYOND Beat Coffee Run",
+      "type": "Teknoloji Zirvesi",
+      "deadline": "09 Ocak 2027",
+      "deadline_iso": "2027-01-09",
+      "urgency": "Bu Hafta",
+      "location": "İstanbul",
+      "agent_note": "Girişimcilik ve teknoloji dünyasından isimlerle tanışmak için harika bir networking fırsatı.",
+      "url": "https://lu.ma/istanbul"
+    },
+    {
+      "id": "opp-live-3",
       "title": "Women in Engineering Career Summit",
       "type": "Teknoloji Zirvesi",
       "deadline": "04 Şubat 2027",
       "deadline_iso": "2027-02-04",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Mühendislik alanında kariyer yapan kadınlar için harika bir networking ve gelişim fırsatı.",
+      "agent_note": "Mühendislik alanında kariyer yapan kadınlar için ilham verici bir zirve, ajandana not et.",
       "url": "https://www.youthall.com/tr/etkinlikler/women-in-engineering-career-summit/"
     },
     {
-      "id": "opp-live-3",
+      "id": "opp-live-4",
       "title": "Global Impact Career Summit",
       "type": "Teknoloji Zirvesi",
       "deadline": "17 Şubat 2027",
       "deadline_iso": "2027-02-17",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Global ölçekte etki yaratmak isteyen teknoloji meraklıları için tasarlanmış bir zirve.",
+      "agent_note": "Global ölçekte etki yaratmak isteyen teknoloji meraklıları için önemli bir etkinlik.",
       "url": "https://www.youthall.com/tr/etkinlikler/global-impact-career-summit-1/"
     },
     {
-      "id": "opp-live-4",
+      "id": "opp-live-5",
       "title": "Future Sales Leader Academy Inspire Day",
       "type": "Eğitim",
       "deadline": "19 Şubat 2027",
       "deadline_iso": "2027-02-19",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Satış ve teknoloji odaklı liderlik becerilerini geliştirmek için bu programı incelemelisin.",
+      "agent_note": "Satış ve teknoloji liderliği üzerine vizyon kazanmak için bu akademi gününe mutlaka katıl.",
       "url": "https://www.youthall.com/tr/etkinlikler/future-sales-leader-academy-inspire-day/"
     },
     {
-      "id": "opp-live-5",
+      "id": "opp-live-6",
       "title": "Future Finance Leader Academy Inspire Day",
       "type": "Eğitim",
       "deadline": "23 Şubat 2027",
       "deadline_iso": "2027-02-23",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "Finansal teknolojiler (FinTech) alanında kariyer hedefliyorsan bu etkinlik tam sana göre.",
+      "agent_note": "Fintech dünyasına ilgin varsa bu program senin için harika bir başlangıç olabilir.",
       "url": "https://www.youthall.com/tr/etkinlikler/future-finance-leader-academy-inspire-day/"
     },
     {
-      "id": "opp-live-6",
+      "id": "opp-live-7",
       "title": "Hiring Summit: MT & Internship Program",
       "type": "Teknoloji Zirvesi",
       "deadline": "26 Şubat 2027",
       "deadline_iso": "2027-02-26",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "MT ve staj programlarına başvurmak için şirketlerle doğrudan tanışma fırsatı.",
+      "agent_note": "Staj ve MT programları için şirketlerle doğrudan iletişime geçebileceğin kritik bir zirve.",
       "url": "https://www.youthall.com/tr/etkinlikler/hiring-summit-mt-internship-program/"
     },
     {
-      "id": "opp-live-7",
+      "id": "opp-live-8",
       "title": "L'Oréal Brandstorm 2027",
       "type": "Hackathon",
       "deadline": "28 Şubat 2027",
       "deadline_iso": "2027-02-28",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "İnovasyon ve teknoloji odaklı bu yarışmada projeni sergile ve global fırsatları yakala.",
+      "agent_note": "İnovasyon ve teknoloji odaklı bu yarışma, kariyerinde fark yaratmanı sağlayabilir.",
       "url": "https://www.youthall.com/tr/etkinlikler/l-oreal-brandstorm-2027/"
     },
     {
-      "id": "opp-live-8",
+      "id": "opp-live-9",
       "title": "Inspiring Women Career Summit (Online)",
       "type": "Teknoloji Zirvesi",
       "deadline": "03 Mart 2027",
       "deadline_iso": "2027-03-03",
       "urgency": "Başvurular Açık",
       "location": "Online (TR)",
-      "agent_note": "İlham verici kadın liderlerin teknoloji kariyer hikayelerini dinlemek için mutlaka katıl.",
+      "agent_note": "İlham verici kadın liderleri dinlemek ve kariyer ağını genişletmek için harika bir fırsat.",
       "url": "https://www.youthall.com/tr/etkinlikler/inspiring-women-career-summit-online-1/"
     },
     {
-      "id": "opp-live-9",
+      "id": "opp-live-10",
       "title": "Inspiring Women Career Summit (Fiziksel)",
       "type": "Teknoloji Zirvesi",
       "deadline": "03 Mart 2027",
       "deadline_iso": "2027-03-03",
       "urgency": "Başvurular Açık",
       "location": "İstanbul",
-      "agent_note": "Etiler'de gerçekleşecek bu fiziksel zirve ile network ağını genişletme şansını kaçırma.",
+      "agent_note": "Etiler'de gerçekleşecek bu fiziksel zirve için biletlerini şimdiden kontrol et.",
       "url": "https://www.youthall.com/tr/etkinlikler/inspiring-women-career-summit-fiziksel-1/"
     },
     {
-      "id": "opp-live-10",
-      "title": "YouTalkZ Online Zirve",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "24 Mart 2027",
-      "deadline_iso": "2027-03-24",
-      "urgency": "Başvurular Açık",
-      "location": "Online (TR)",
-      "agent_note": "Teknoloji dünyasındaki güncel trendleri takip etmek için bu zirveyi takvimine ekle.",
-      "url": "https://www.youthall.com/tr/etkinlikler/youtalkz-1/"
-    },
-    {
       "id": "opp-live-11",
-      "title": "Central Career Summit #6",
-      "type": "Teknoloji Zirvesi",
-      "deadline": "25 Mart 2027",
-      "deadline_iso": "2027-03-25",
-      "urgency": "Başvurular Açık",
-      "location": "İstanbul",
-      "agent_note": "Ankara'da gerçekleşecek bu zirveye İstanbul'dan online katılım veya seyahat planı yapabilirsin.",
-      "url": "https://www.youthall.com/tr/etkinlikler/central-career-summit-6/"
-    },
-    {
-      "id": "opp-live-12",
       "title": "Kız Kardeşim Projesi: Üretken Yapay Zekâ Araçları ile İş Verimliliği",
       "type": "Eğitim",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (TR)",
-      "agent_note": "Yapay zeka araçlarını iş süreçlerinde kullanmayı öğrenmek için harika bir başlangıç.",
+      "agent_note": "Yapay zeka araçlarını iş verimliliğinde kullanmayı öğrenmek için 15 dakikalık bu ücretsiz eğitimi tamamla.",
       "url": "https://www.youthall.com/tr/akademi/uretken-yapay-zeka-araclari-ile-is-verimliligi/"
     },
     {
+      "id": "opp-live-12",
+      "title": "Google Gemini at Work 101",
+      "type": "Eğitim",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Hemen Başla",
+      "location": "Online (Global)",
+      "agent_note": "Google'ın yeni AI aracı Gemini'yi profesyonel hayatta kullanmayı öğren ve rozetini kazan.",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcnltU1U1cndJLTlJU0NULXlBVVl5N1hMeGtUQmVOYmpLaTZZajF1cG8taFNaSmVKZG1uUGVqa2tzb2RCOHpPcmQ1WGhEVTN1WTVZT1F3Ym1ydjJqdzcwZklNT1lRSElYRnQtUzd1VVJpVmxsbmQ3RDg1WUJGSEh5QnNtZTZ3c3drY2c?oc=5"
+    },
+    {
       "id": "opp-live-13",
-      "title": "Kız Kardeşim Projesi: Kişisel Markalaşma için LinkedIn Kullanımı",
+      "title": "Free AI Beginner’s Roadmap",
+      "type": "Eğitim",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Hemen Başla",
+      "location": "Online (Global)",
+      "agent_note": "Yapay zeka dünyasına giriş yapmak için harika bir ücretsiz yol haritası.",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5HQ2lNaXNydkVOUHkyaFdaRmhBTnREdVpNYnpVaG84MHFpSGNHUU5SNWtyUUVZMjRNbjZmVmx2UDQ4QWUyNUlEcVhoNDY?oc=5"
+    },
+    {
+      "id": "opp-live-14",
+      "title": "Azure Training: AZ-900 and AZ-104",
+      "type": "Eğitim",
+      "deadline": "Sürekli Açık",
+      "deadline_iso": "evergreen",
+      "urgency": "Hemen Başla",
+      "location": "Online (Global)",
+      "agent_note": "Bulut bilişim kariyeri için Microsoft Azure sertifikasyonlarına ücretsiz hazırlık yap.",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQLVRtM2pzQzd5ZVhLbFVJN2xWd1JCaXJyeFRaZG82aU9QSTNPU3NwV3lQdjFJcy1YNXNvM0liMUxFaFVmYldMNnV6U1poZDRxR0R1ODRJQl9KUUVPV3Z0YWpZdDRxRU5kd0pQZWJPYkxzUVFsZDd6ZlhnNTZMTkdGTHkzZWdTbmVBQ3dQbUx0Nnl0NjV1S19pZmNCbTlRekM2OHliRmI1amtBNVRjX1BCOGo4X1Z1V1VPMTdMbA?oc=5"
+    },
+    {
+      "id": "opp-live-15",
+      "title": "Kız Kardeşim Projesi: Profesyonel İletişim Becerileri",
       "type": "Eğitim",
       "deadline": "Sürekli Açık",
       "deadline_iso": "evergreen",
       "urgency": "Sürekli Açık",
       "location": "Online (TR)",
-      "agent_note": "Teknoloji kariyerinde profesyonel bir profil oluşturmak için bu eğitimi tamamla.",
-      "url": "https://www.youthall.com/tr/akademi/kisisel-markalasma-icin-linkedln-kullanimi/"
-    },
-    {
-      "id": "opp-live-14",
-      "title": "Google Gemini at Work 101",
-      "type": "Sertifika",
-      "deadline": "Sürekli Açık",
-      "deadline_iso": "evergreen",
-      "urgency": "Hemen Başla",
-      "location": "Online (Global)",
-      "agent_note": "Google'ın yeni nesil yapay zeka aracını öğrenerek sertifikanı hemen al.",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcnltU1U1cndJLTlJU0NULXlBVVl5N1hMeGtUQmVOYmpLaTZZajF1cG8taFNaSmVKZG1uUGVqa2tzb2RCOHpPcmQ1WGhEVTN1WTVZT1F3Ym1ydjJqdzcwZklNT1lRSElYRnQtUzd1VVJpVmxsbmQ3RDg1WUJGSEh5QnNtZTZ3c3drY2c?oc=5"
+      "agent_note": "İş dünyasında profesyonel iletişim kurmak için bu kısa ve etkili eğitimi mutlaka incele.",
+      "url": "https://www.youthall.com/tr/akademi/profesyonel-iletisim-becerileri/"
     }
   ]
 }
